@@ -28436,8 +28436,8 @@ function mpRenderQ() {
       <label for="type-in">${quiz ? "Ta réponse" : "Quel artiste ? Le nom de famille suffit"}</label>
       <div class="type-row"><input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
         placeholder="${quiz ? "Pour une personne, le nom de famille suffit" : "Nom de l'artiste ou du groupe"}" value="${esc(q.typed)}" ${canAnswer ? "" : "disabled"} aria-describedby="type-msg">
-        ${rev ? "" : micInBtn()}${rev ? "" : `<button class="btn primary" type="submit" ${canAnswer ? "" : "disabled"}>Valider</button>`}</div>
-      <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Entrée pour valider. Le premier qui trouve gagne le point."}</p>
+        ${rev ? "" : micInBtn()}</div>
+      <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Entrée pour envoyer, ou le micro. Le premier qui trouve gagne le point."}</p>
     </form>`
     : `<ol class="choices ${q.phase === "wait" ? "locked" : ""}" aria-label="${quiz ? "Quelle est la bonne réponse ?" : "Quel est ce morceau ?"}">
       ${q.choices.map((c, i) => {
@@ -28738,7 +28738,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "28/11/2026 à 19h35";
+const APP_VERSION = "28/11/2026 à 19h41";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
@@ -29022,10 +29022,10 @@ function renderGame() {
       <div class="type-row">
         <input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
           placeholder="${quiz ? "Pour une personne, le nom de famille suffit" : "Nom de l'artiste ou du groupe"}" value="${esc(S.typed || "")}" ${answered ? "disabled" : ""} aria-describedby="type-msg">
-        ${answered ? "" : micInBtn()}${answered ? "" : `<button class="btn primary" type="submit" ${live ? "" : "disabled"}>Valider</button>`}
+        ${answered ? "" : micInBtn()}
       </div>
       <div class="type-foot">
-        <p class="type-msg ${S.typeMsg && !answered ? "ko" : ""}" id="type-msg">${answered ? "" : S.typeMsg || (S.tries ? "" : quiz ? "Entrée pour valider. Tu peux réessayer jusqu'à la fin du temps." : "Entrée pour valider. Le titre seul rapporte la moitié des points.")}</p>
+        <p class="type-msg ${S.typeMsg && !answered ? "ko" : ""}" id="type-msg">${answered ? "" : S.typeMsg || (S.tries ? "" : quiz ? "Entrée pour envoyer, ou le micro. Plusieurs essais permis." : "Entrée pour envoyer, ou le micro. Le titre seul rapporte la moitié des points.")}</p>
         ${live ? `<button type="button" class="linkish" id="give-up">Je passe</button>` : ""}
       </div>
     </form>` : `
