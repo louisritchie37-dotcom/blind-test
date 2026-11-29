@@ -291,6 +291,7 @@ p { margin: 0; }
 .install-ico { width: 56px; height: 56px; } .install-ico svg { width: 100%; height: 100%; display: block; }
 .install-t { min-width: 0; } .install h2 { font-size: 20px; } .install p { color: var(--smoke); font-size: 14px; }
 @media (max-width: 480px) { .install { grid-template-columns: 48px 1fr; } .install .btn { grid-column: 1 / -1; } }
+.quiz-card h3, .setlist li, .answer { overflow-wrap: anywhere; }
 .src { font-size: 12px; color: var(--smoke); margin-top: 2px; } .src a { color: var(--lvl); }
 .rank { align-self: flex-start; font-size: 13px; font-weight: 700; color: #15131e; background: var(--lvl); border-radius: 999px; padding: 4px 12px; }
 .demo-note { border: 1px solid var(--brass-deep); border-radius: 14px; padding: 12px 14px; font-size: 14px; color: var(--cream); background: var(--velvet); }
@@ -420,6 +421,18 @@ p { margin: 0; }
 .qimg.wait { min-height: 180px; border-radius: 14px; background: #0d0c14; display: grid; place-items: center; color: var(--smoke); }
 .qimg figcaption { font-size: 12px; color: var(--smoke); overflow-wrap: anywhere; }
 .qimg figcaption a, .feedback a { color: var(--brass); }
+.qmap { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.qmap svg { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; background: #1d2a44; }
+.qmap.wait { aspect-ratio: 16 / 10; border-radius: 14px; background: #1d2a44; display: grid; place-items: center; color: var(--smoke); }
+.qmap .sea { fill: #1d2a44; }
+.qmap path { fill: #3d3556; stroke: #15131e; stroke-linejoin: round; }
+.qmap path.hi { fill: var(--brass); }
+.qmap path.hi.soft { fill: #6b5a3a; }
+.qmap .ring { fill: none; stroke: var(--brass); }
+.qmap .pin { fill: #ee6b73; stroke: #fff; }
+.qmap .pin-halo { fill: #ee6b73; opacity: .25; }
+.qmap figcaption { font-size: 12px; color: var(--smoke); }
+.qmap figcaption a { color: var(--brass); }
 .clue { color: var(--cream); background: var(--velvet); border-radius: 12px; padding: 12px 14px; }
 .qbar { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
 @media (max-width: 560px) { .qbar { grid-template-columns: 1fr; } .qbar .play { justify-self: center; } }
@@ -15692,7 +15705,7 @@ function getImage(wiki) {
 }
 function prefetch(t, audio) {
   if (!t) return;
-  if (t.kind === "quiz") { if (t.img) getImage(t.img.wiki); return; }
+  if (t.kind === "quiz") { if (t.img) getImage(t.img.wiki); if (t.map) loadWorld(); return; }
   const p = getPreview(t);
   if (audio) p.then(c => { if (c && S.screen !== "home") preloadClip(c.url); });
 }
@@ -15814,7 +15827,7 @@ Object.assign(ART, {
     <rect x="34" y="94" width="52" height="10" rx="3" fill="#15131e"/>
     <circle cx="60" cy="42" r="10" fill="${c}"/><rect x="58" y="34" width="3" height="10" fill="#15131e"/><circle cx="57" cy="44" r="3" fill="#15131e"/>
     <path d="M100 14 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#f3e6c8"/></svg>`,
-  globe: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+  mapglobe: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <circle cx="60" cy="58" r="34" fill="#1d3c5e"/>
     <path d="M40 40 C48 36 52 44 58 42 C64 40 62 50 56 54 C50 58 44 52 40 56 C34 52 34 44 40 40 Z" fill="${c}"/>
     <path d="M66 62 C74 58 84 62 86 70 C82 80 74 86 70 80 C66 76 70 70 64 68 Z" fill="${c}"/>
@@ -15822,6 +15835,19 @@ Object.assign(ART, {
     <circle cx="60" cy="58" r="34" fill="none" stroke="#f3e6c8" stroke-width="2"/>
     <path d="M26 58 H94 M60 24 C46 40 46 76 60 92 M60 24 C74 40 74 76 60 92" fill="none" stroke="#f3e6c8" stroke-opacity=".35" stroke-width="1.5"/>
     <rect x="56" y="92" width="8" height="10" fill="#9c7228"/><rect x="42" y="102" width="36" height="6" rx="3" fill="#9c7228"/></svg>`,
+  globe: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <circle cx="60" cy="60" r="38" fill="#1d2a44" stroke="#f3e6c8" stroke-width="3"/>
+    <path d="M40 38 q10 -6 18 0 q4 8 -4 12 q-8 2 -6 10 q-6 4 -10 -4 q-4 -10 2 -18 Z M66 30 q12 2 18 12 q-8 2 -12 -2 q-6 -2 -6 -10 Z M64 62 q10 -4 16 4 q4 12 -6 20 q-8 4 -10 -6 q-4 -10 0 -18 Z" fill="${c}"/>
+    <ellipse cx="60" cy="60" rx="38" ry="14" fill="none" stroke="#f3e6c8" stroke-width="1.5" opacity=".45"/>
+    <ellipse cx="60" cy="60" rx="16" ry="38" fill="none" stroke="#f3e6c8" stroke-width="1.5" opacity=".45"/>
+    <path d="M60 100 L60 110 M44 112 L76 112" stroke="#e0b04f" stroke-width="5" stroke-linecap="round"/>
+    <path d="M92 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#e0b04f"/></svg>`,
+  pin: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <path d="M18 34 L46 24 L74 34 L102 24 L102 90 L74 100 L46 90 L18 100 Z" fill="#f3e6c8"/>
+    <path d="M46 24 L46 90 M74 34 L74 100" stroke="#a8a0ba" stroke-width="2"/>
+    <path d="M28 52 q14 -10 26 2 q10 10 24 -2" fill="none" stroke="#4fb38a" stroke-width="3" stroke-dasharray="4 4"/>
+    <path d="M78 22 C66 22 60 31 60 39 C60 52 78 68 78 68 C78 68 96 52 96 39 C96 31 90 22 78 22 Z" fill="${c}"/>
+    <circle cx="78" cy="39" r="7" fill="#15131e"/></svg>`,
   lightbulb: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <g stroke="${c}" stroke-width="3" stroke-linecap="round"><line x1="60" y1="4" x2="60" y2="12"/><line x1="20" y1="22" x2="26" y2="28"/><line x1="100" y1="22" x2="94" y2="28"/><line x1="10" y1="54" x2="18" y2="54"/><line x1="110" y1="54" x2="102" y2="54"/></g>
     <path d="M60 18 C40 18 28 33 28 50 C28 63 36 70 41 78 L41 88 L79 88 L79 78 C84 70 92 63 92 50 C92 33 80 18 60 18 Z" fill="#f3e6c8"/>
@@ -27664,7 +27690,5816 @@ const CHARTS = [
  }
 ];
 
+/* ===================== Données : Culture générale (Open Trivia DB, CC BY-SA 4.0, traduit de l'anglais) ===================== */
+const CULTURE = [
+ {
+  "id": 1,
+  "tier": 1,
+  "decadeKey": "otdb",
+  "groupTitle": "Open Trivia DB",
+  "groupBlurb": "100 questions de culture générale de la base collaborative Open Trivia DB, traduites en français. Chaque partie tire 10 questions du niveau choisi, en évitant celles déjà vues.",
+  "source": {
+   "label": "Open Trivia DB (opentdb.com), catégorie General Knowledge. Questions traduites et adaptées de l'anglais, sous licence CC BY-SA 4.0",
+   "url": "https://opentdb.com"
+  },
+  "decade": "100 questions",
+  "instrument": "globe",
+  "color": "#73c98f",
+  "name": "Culture générale · Niveau 1",
+  "blurb": "Des classiques pour se lancer. 40 questions.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "En quelle matière sont faits les chapeaux panamas ?",
+    "answer": "Paille",
+    "decoys": [
+     "Soie",
+     "Chanvre",
+     "Lin"
+    ],
+    "fact": "Malgré leur nom, ils sont tressés en Équateur, à partir des feuilles du palmier toquilla. Ils ont été popularisés par les ouvriers du canal de Panama.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "paille"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans « Shrek », quel acteur prête sa voix à l'Âne dans la version originale ?",
+    "answer": "Eddie Murphy",
+    "decoys": [
+     "Chris Rock",
+     "Richard Pryor",
+     "Bernie Mac"
+    ],
+    "fact": "En version française, l'Âne est doublé par Med Hondo, qui était aussi la voix française d'Eddie Murphy.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "On dit d'une personne jalouse qu'elle est… de quelle couleur ?",
+    "answer": "Verte",
+    "decoys": [
+     "Rouge",
+     "Bleue",
+     "Jaune"
+    ],
+    "fact": "« Vert de jalousie » existe aussi en anglais : Shakespeare parle dans « Othello » du « monstre aux yeux verts ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "vert",
+     "verte"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Qu'est-ce que la Tasmanie ?",
+    "answer": "Un État australien",
+    "decoys": [
+     "Un parfum de glace Ben & Jerry's",
+     "Un trouble psychologique",
+     "Un personnage de dessin animé Warner Bros."
+    ],
+    "fact": "C'est une île située au sud-est de l'Australie. Le célèbre diable de Tasmanie y vit encore à l'état sauvage.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "etat australien",
+     "australie",
+     "ile"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Combien de couleurs compte-t-on traditionnellement dans un arc-en-ciel ?",
+    "answer": "7",
+    "decoys": [
+     "8",
+     "9",
+     "10"
+    ],
+    "fact": "Le découpage en sept couleurs vient d'Isaac Newton, qui voulait faire écho aux sept notes de la gamme.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "A3, A4 et B5 sont des formats de quoi ?",
+    "answer": "Papier",
+    "decoys": [
+     "Piles",
+     "Écrans de téléphone",
+     "Valises"
+    ],
+    "fact": "Le format A0 mesure un mètre carré. Chaque format suivant est la moitié du précédent : une feuille A3 pliée en deux donne deux feuilles A4.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "papier",
+     "feuille"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment les marins appellent-ils l'avant d'un bateau ?",
+    "answer": "La proue",
+    "decoys": [
+     "La poupe",
+     "Bâbord",
+     "Tribord"
+    ],
+    "fact": "La poupe est l'arrière. Bâbord et tribord désignent la gauche et la droite quand on regarde vers la proue.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "proue"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "La trypophobie est la peur…",
+    "answer": "Des amas de petits trous",
+    "decoys": [
+     "De nager en eau profonde",
+     "De parler en public",
+     "De trop manger"
+    ],
+    "fact": "Les nids de guêpes, les graines de lotus ou les éponges suffisent à provoquer un malaise chez les personnes concernées.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "trous"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est le symbole du signe astrologique des Gémeaux ?",
+    "answer": "Les jumeaux",
+    "decoys": [
+     "Les poissons",
+     "La balance",
+     "La vierge"
+    ],
+    "fact": "Ils représentent Castor et Pollux, les jumeaux de la mythologie grecque.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "jumeaux"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Que signifie le préfixe « cyno » dans le mot « cynophobie » ?",
+    "answer": "Le chien",
+    "decoys": [
+     "L'oiseau",
+     "Le vol",
+     "Le microbe"
+    ],
+    "fact": "Le mot vient du grec « kuôn », le chien. On le retrouve dans « cynophile » ou « brigade cynophile ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "chien",
+     "chiens"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel pays a mis au point le fusil d'assaut AK-47 ?",
+    "answer": "L'Union soviétique",
+    "decoys": [
+     "L'Iran",
+     "Israël",
+     "La Pologne"
+    ],
+    "fact": "AK signifie « Avtomat Kalachnikova » : il porte le nom de son concepteur, Mikhaïl Kalachnikov, et 47 renvoie à 1947.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "urss",
+     "union sovietique",
+     "russie"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans quelle galaxie se trouve la Terre ?",
+    "answer": "La Voie lactée",
+    "decoys": [
+     "Andromède",
+     "Le Grand Nuage de Magellan",
+     "La galaxie du Triangle"
+    ],
+    "fact": "Le Soleil n'est qu'une étoile parmi 100 à 400 milliards dans la Voie lactée.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "voie lactee"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Selon la Genèse, en combien de jours Dieu a-t-il créé le monde ?",
+    "answer": "6",
+    "decoys": [
+     "7",
+     "1",
+     "12"
+    ],
+    "fact": "Le septième jour est celui du repos, à l'origine du shabbat et du dimanche chômé.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "De quel pays vient le gouda ?",
+    "answer": "Les Pays-Bas",
+    "decoys": [
+     "La Belgique",
+     "L'Allemagne",
+     "La France"
+    ],
+    "fact": "Il porte le nom de la ville de Gouda, au sud de la Hollande, où se tient encore un marché au fromage.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "pays bas",
+     "hollande"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle technologie porte le surnom d'un roi danois et norvégien du Xe siècle ?",
+    "answer": "Bluetooth",
+    "decoys": [
+     "Wi-Fi",
+     "GPS",
+     "Internet"
+    ],
+    "fact": "Harald à la dent bleue a réuni le Danemark et la Norvège. Le logo mêle ses initiales en runes.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la langue officielle du Brésil ?",
+    "answer": "Le portugais",
+    "decoys": [
+     "Le brésilien",
+     "L'espagnol",
+     "L'anglais"
+    ],
+    "fact": "Le Brésil est le pays qui compte le plus de lusophones au monde, devant le Portugal.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "portugais"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Les montres sont la spécialité de quelle marque ?",
+    "answer": "Rolex",
+    "decoys": [
+     "Ferrari",
+     "Nike",
+     "Michelin"
+    ],
+    "fact": "Rolex a été fondée à Londres en 1905 avant de s'installer à Genève.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel vêtement un Écossais porte-t-il traditionnellement à un mariage ?",
+    "answer": "Le kilt",
+    "decoys": [
+     "La jupe-culotte",
+     "La toge",
+     "Le sarouel"
+    ],
+    "fact": "Son motif à carreaux, le tartan, indique souvent le clan auquel appartient la famille.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "kilt"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle forme géométrique ont les panneaux stop ?",
+    "answer": "Un octogone",
+    "decoys": [
+     "Un hexagone",
+     "Un cercle",
+     "Un triangle"
+    ],
+    "fact": "Huit côtés : sa forme est unique pour être reconnue même de dos ou recouverte de neige.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "octogone"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel signe du zodiaque est représenté par un crabe ?",
+    "answer": "Le Cancer",
+    "decoys": [
+     "La Balance",
+     "La Vierge",
+     "Le Sagittaire"
+    ],
+    "fact": "Dans la mythologie, Héra envoie un crabe pour gêner Héraclès face à l'Hydre de Lerne.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "cancer"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle forme a le célèbre casse-tête inventé par le professeur hongrois Ernő Rubik ?",
+    "answer": "Un cube",
+    "decoys": [
+     "Une sphère",
+     "Un cylindre",
+     "Une pyramide"
+    ],
+    "fact": "Inventé en 1974, le Rubik's Cube compte plus de 43 trillions de combinaisons possibles.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "cube"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Avec quels fruits secs fabrique-t-on la pâte d'amande, ou massepain ?",
+    "answer": "Les amandes",
+    "decoys": [
+     "Les cacahuètes",
+     "Les noix",
+     "Les pistaches"
+    ],
+    "fact": "Le massepain est un mélange d'amandes en poudre et de sucre. Lübeck, en Allemagne, et Tolède, en Espagne, en revendiquent la recette.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "amande",
+     "amandes"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la planète la plus proche du Soleil ?",
+    "answer": "Mercure",
+    "decoys": [
+     "Mars",
+     "Jupiter",
+     "La Terre"
+    ],
+    "fact": "Mercure fait le tour du Soleil en 88 jours seulement.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "mercure"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est le plus grand organe du corps humain ?",
+    "answer": "La peau",
+    "decoys": [
+     "Le cœur",
+     "Le gros intestin",
+     "Le foie"
+    ],
+    "fact": "Chez un adulte, la peau couvre près de deux mètres carrés.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "peau"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Combien d'étoiles compte le drapeau de l'Union européenne ?",
+    "answer": "12",
+    "decoys": [
+     "10",
+     "14",
+     "16"
+    ],
+    "fact": "Le nombre d'étoiles ne dépend pas du nombre de pays : douze symbolise la perfection et l'unité.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "Que peut-on voir au musée Madame Tussauds de Londres ?",
+    "answer": "Des statues de cire",
+    "decoys": [
+     "Des vêtements de créateurs",
+     "Des bobines de films inédits",
+     "Des voitures anciennes"
+    ],
+    "fact": "Marie Tussaud a appris à modeler la cire à Paris. Pendant la Révolution, elle a réalisé des masques mortuaires de guillotinés.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "cire"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "De quel pays viennent les sushis et le karaoké ?",
+    "answer": "Le Japon",
+    "decoys": [
+     "La Chine",
+     "La Corée du Sud",
+     "Le Vietnam"
+    ],
+    "fact": "« Karaoké » signifie « orchestre vide » en japonais.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "japon"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel signe du zodiaque est représenté par une balance ?",
+    "answer": "La Balance",
+    "decoys": [
+     "Le Bélier",
+     "Le Capricorne",
+     "Le Sagittaire"
+    ],
+    "fact": "C'est le seul signe du zodiaque représenté par un objet, et non par un être vivant.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "balance"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel élément chimique a pour symbole Kr ?",
+    "answer": "Le krypton",
+    "decoys": [
+     "Le kérosène",
+     "Le curium",
+     "Le kalium"
+    ],
+    "fact": "Ce gaz rare tire son nom du grec « kryptos », caché. La kryptonite de Superman lui doit son nom.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "krypton"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Contre quoi prend-on des antibiotiques ?",
+    "answer": "Les infections bactériennes",
+    "decoys": [
+     "Les virus",
+     "Les migraines",
+     "Les douleurs musculaires"
+    ],
+    "fact": "Les antibiotiques n'ont aucun effet sur les virus, comme celui de la grippe.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "bacterie",
+     "bacteries",
+     "infection bacterienne"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Que rangeait autrefois un gentleman dans la poche de son gilet appelée gousset ?",
+    "answer": "Sa montre",
+    "decoys": [
+     "Son argent",
+     "Ses clés",
+     "Son carnet"
+    ],
+    "fact": "D'où le nom de « montre à gousset », reliée au gilet par une chaîne.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "montre"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel organe produit la bile ?",
+    "answer": "Le foie",
+    "decoys": [
+     "La vésicule biliaire",
+     "Le pancréas",
+     "L'estomac"
+    ],
+    "fact": "La vésicule biliaire ne fait que stocker la bile, que le foie produit en continu.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "foie"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Lequel des trois astronautes d'Apollo 11 n'a pas marché sur la Lune ?",
+    "answer": "Michael Collins",
+    "decoys": [
+     "Buzz Aldrin",
+     "Neil Armstrong",
+     "Aucun des trois"
+    ],
+    "fact": "Collins est resté en orbite à bord du module de commande Columbia pendant que ses deux collègues se posaient.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "collins"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Avec quelle troupe comique britannique l'animateur Terry Gilliam a-t-il travaillé ?",
+    "answer": "Les Monty Python",
+    "decoys": [
+     "The Goodies",
+     "The League of Gentlemen",
+     "The Penny Dreadfuls"
+    ],
+    "fact": "Seul Américain de la troupe, il a signé les animations de « Monty Python's Flying Circus » avant de réaliser « Brazil ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "monty python",
+     "python"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel acteur joue le général Aladeen dans « The Dictator » ?",
+    "answer": "Sacha Baron Cohen",
+    "decoys": [
+     "Johnny Depp",
+     "James Franco",
+     "Leonardo DiCaprio"
+    ],
+    "fact": "Il s'était déjà fait connaître sous les traits d'Ali G et de Borat.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "baron cohen",
+     "cohen"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment dit-on « tomate » en italien ?",
+    "answer": "Pomodoro",
+    "decoys": [
+     "Aglio",
+     "Cipolla",
+     "Peperoncino"
+    ],
+    "fact": "Littéralement « pomme d'or ». Aglio est l'ail, cipolla l'oignon, peperoncino le piment.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "pomodoro"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment les marins appellent-ils le côté droit d'un bateau ?",
+    "answer": "Tribord",
+    "decoys": [
+     "Bâbord",
+     "La poupe",
+     "La proue"
+    ],
+    "fact": "Pour s'en souvenir : « ba-TRI », bâbord à gauche, tribord à droite.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "tribord"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Qui est considéré comme le père de la philosophie moderne ?",
+    "answer": "René Descartes",
+    "decoys": [
+     "Platon",
+     "Albert Einstein",
+     "Antoine Lavoisier"
+    ],
+    "fact": "On lui doit le « Je pense, donc je suis », publié dans le « Discours de la méthode » en 1637.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "descartes"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "De quel côté de la route roule-t-on au Japon ?",
+    "answer": "À gauche",
+    "decoys": [
+     "À droite",
+     "Au milieu",
+     "Ça dépend des régions"
+    ],
+    "fact": "Comme au Royaume-Uni, en Inde ou en Australie. Environ un tiers de la population mondiale roule à gauche.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "gauche"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans quel pays la marque automobile Hyundai a-t-elle été fondée ?",
+    "answer": "La Corée du Sud",
+    "decoys": [
+     "La Russie",
+     "Le Japon",
+     "La Chine"
+    ],
+    "fact": "Hyundai signifie « modernité » en coréen.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "coree",
+     "coree du sud"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "tier": 2,
+  "decadeKey": "otdb",
+  "groupTitle": "Open Trivia DB",
+  "groupBlurb": "100 questions de culture générale de la base collaborative Open Trivia DB, traduites en français. Chaque partie tire 10 questions du niveau choisi, en évitant celles déjà vues.",
+  "source": {
+   "label": "Open Trivia DB (opentdb.com), catégorie General Knowledge. Questions traduites et adaptées de l'anglais, sous licence CC BY-SA 4.0",
+   "url": "https://opentdb.com"
+  },
+  "decade": "100 questions",
+  "instrument": "globe",
+  "color": "#f2b134",
+  "name": "Culture générale · Niveau 2",
+  "blurb": "Il faut un peu de culture et de flair. 36 questions.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Que fabrique et vend une modiste ?",
+    "answer": "Des chapeaux",
+    "decoys": [
+     "Des chaussures",
+     "Des ceintures",
+     "Des chemises"
+    ],
+    "fact": "Le mot anglais « milliner » vient de Milan, d'où venaient au XVIe siècle les rubans et les chapeaux à la mode.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "chapeau",
+     "chapeaux"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la monnaie de la Pologne ?",
+    "answer": "Le złoty",
+    "decoys": [
+     "Le rouble",
+     "L'euro",
+     "La couronne"
+    ],
+    "fact": "« Złoty » veut dire « en or ». La Pologne est dans l'Union européenne mais n'a pas adopté l'euro.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "zloty"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel fleuve traverse la ville écossaise de Glasgow ?",
+    "answer": "La Clyde",
+    "decoys": [
+     "La Tay",
+     "La Dee",
+     "La Tweed"
+    ],
+    "fact": "Ses chantiers navals ont construit des milliers de navires, dont le paquebot Queen Mary.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "clyde"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel signe a longtemps été considéré comme la 27e lettre de l'alphabet anglais ?",
+    "answer": "L'esperluette (&)",
+    "decoys": [
+     "Le point exclamatif-interrogatif (‽)",
+     "Le tilde (~)",
+     "Le pied-de-mouche (¶)"
+    ],
+    "fact": "Les écoliers anglais récitaient l'alphabet en finissant par « and per se and », qui a donné « ampersand ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "esperluette",
+     "et commercial"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment les Néerlandais appellent-ils leur langue ?",
+    "answer": "Nederlands",
+    "decoys": [
+     "Dansk",
+     "Deutsch",
+     "Hollands"
+    ],
+    "fact": "Le néerlandais est aussi une langue officielle de la Belgique, où on l'appelle souvent flamand.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "nederlands"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel architecte, mort en 2019 à 102 ans, a dessiné la pyramide du Louvre ?",
+    "answer": "Ieoh Ming Pei",
+    "decoys": [
+     "Pascale Guédot",
+     "Frank Gehry",
+     "Wang Shu"
+    ],
+    "fact": "Inaugurée en 1989, la pyramide a d'abord été très critiquée avant de devenir un symbole de Paris.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "pei",
+     "i m pei"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans un jeu de cartes classique, quel est le seul roi sans moustache ?",
+    "answer": "Le roi de cœur",
+    "decoys": [
+     "Le roi de pique",
+     "Le roi de carreau",
+     "Le roi de trèfle"
+    ],
+    "fact": "Sur le modèle anglo-américain, sa moustache aurait disparu au fil des copies successives des gravures.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "coeur",
+     "cœur"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment dit-on « cuillère » en allemand ?",
+    "answer": "Löffel",
+    "decoys": [
+     "Gabel",
+     "Messer",
+     "Essstäbchen"
+    ],
+    "fact": "Gabel est la fourchette, Messer le couteau et Essstäbchen les baguettes.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "loffel",
+     "loeffel"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Tous les combien d'années la médaille Fields, grand prix des mathématiques, est-elle décernée ?",
+    "answer": "4",
+    "decoys": [
+     "3",
+     "5",
+     "6"
+    ],
+    "fact": "Elle récompense des mathématiciens de moins de 40 ans. Laurent Schwartz, Alain Connes ou Cédric Villani l'ont reçue.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "Avec quoi le thé Earl Grey est-il parfumé ?",
+    "answer": "La bergamote",
+    "decoys": [
+     "La lavande",
+     "La vanille",
+     "Le miel"
+    ],
+    "fact": "La bergamote est un agrume. Le thé porte le nom de Charles Grey, Premier ministre britannique dans les années 1830.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "bergamote"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la dernière lettre de l'alphabet grec ?",
+    "answer": "Oméga",
+    "decoys": [
+     "Mu",
+     "Epsilon",
+     "Kappa"
+    ],
+    "fact": "D'où l'expression « l'alpha et l'oméga », le début et la fin.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "omega"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel chanteur américain a reçu le prix Nobel de littérature ?",
+    "answer": "Bob Dylan",
+    "decoys": [
+     "Buddy Holly",
+     "Johnny Cash",
+     "Alice Cooper"
+    ],
+    "fact": "Il l'a reçu en 2016 « pour avoir créé de nouvelles formes d'expression poétique » dans la chanson américaine.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "dylan"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est le titre de la toute première vidéo publiée sur YouTube ?",
+    "answer": "Me at the zoo",
+    "decoys": [
+     "Tribute",
+     "Carrie rides a truck",
+     "Her new puppy"
+    ],
+    "fact": "Mise en ligne en avril 2005 par Jawed Karim, cofondateur du site, elle montre des éléphants au zoo de San Diego.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "zoo"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel pays compte le plus de brasseries trappistes ?",
+    "answer": "La Belgique",
+    "decoys": [
+     "Les Pays-Bas",
+     "La France",
+     "Les États-Unis"
+    ],
+    "fact": "Chimay, Orval, Westmalle, Rochefort, Westvleteren… les abbayes belges dominent le label.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "belgique"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Que signifie la formule latine « Veni, vidi, vici » ?",
+    "answer": "Je suis venu, j'ai vu, j'ai vaincu",
+    "decoys": [
+     "Ne rien voir, ne rien entendre, ne rien dire",
+     "La vie, la liberté, le bonheur",
+     "Le passé, le présent, l'avenir"
+    ],
+    "fact": "Jules César l'aurait écrite au Sénat en 47 av. J.-C., après une victoire éclair en Asie Mineure.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "vaincu"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans quel pays se trouve la gare de Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch ?",
+    "answer": "Le pays de Galles",
+    "decoys": [
+     "La Moldavie",
+     "La Tchéquie",
+     "Le Danemark"
+    ],
+    "fact": "C'est l'un des plus longs noms de lieux d'Europe. Il a été allongé au XIXe siècle pour attirer les touristes.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "galles"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Que signifient les lettres GMT ?",
+    "answer": "Greenwich Mean Time",
+    "decoys": [
+     "Global Meridian Time",
+     "General Median Time",
+     "Glasgow Main Time"
+    ],
+    "fact": "C'est l'heure du méridien de Greenwich, à Londres, choisi en 1884 comme méridien de référence.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "greenwich"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle pièce mécanique se trouve au centre d'un hand spinner ?",
+    "answer": "Un roulement à billes",
+    "decoys": [
+     "Un essieu",
+     "Un engrenage",
+     "Une courroie"
+    ],
+    "fact": "Plus le roulement est de bonne qualité, plus le hand spinner tourne longtemps.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "roulement"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel célèbre musée new-yorkais l'architecte Frank Lloyd Wright a-t-il dessiné ?",
+    "answer": "Le musée Guggenheim",
+    "decoys": [
+     "La villa Savoye",
+     "L'Opéra de Sydney",
+     "La Space Needle"
+    ],
+    "fact": "Inauguré en 1959, ses salles s'enroulent autour d'une rampe en spirale. La villa Savoye est signée Le Corbusier.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "guggenheim"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Avec quoi le vrai haggis écossais est-il fait ?",
+    "answer": "Du cœur, du foie et des poumons de mouton",
+    "decoys": [
+     "Du cœur, des reins et des poumons de mouton",
+     "Du foie, des reins et des yeux de mouton",
+     "Un mouton entier"
+    ],
+    "fact": "Les abats sont hachés avec de l'oignon, de l'avoine et des épices, puis cuits dans une panse de mouton.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "poumon",
+     "poumons"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est le plus haut sommet d'Amérique du Sud ?",
+    "answer": "L'Aconcagua (Argentine)",
+    "decoys": [
+     "L'Ojos del Salado (Argentine-Chili)",
+     "Le Monte Pissis (Argentine)",
+     "Le Huascarán (Pérou)"
+    ],
+    "fact": "Avec ses 6 961 mètres, c'est aussi le plus haut sommet hors d'Asie.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "aconcagua"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est le plus haut sommet d'Afrique ?",
+    "answer": "Le Kilimandjaro (Tanzanie)",
+    "decoys": [
+     "Le mont Kenya (Kenya)",
+     "Le mont Stanley (RD Congo-Ouganda)",
+     "Le mont Speke (Ouganda)"
+    ],
+    "fact": "Ce volcan culmine à 5 895 mètres, et ses neiges reculent fortement depuis un siècle.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "kilimandjaro",
+     "kilimanjaro"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "En dehors du Japon, quel pays compte le plus de personnes d'origine japonaise ?",
+    "answer": "Le Brésil",
+    "decoys": [
+     "La Chine",
+     "La Corée du Sud",
+     "Les États-Unis"
+    ],
+    "fact": "L'immigration japonaise au Brésil commence en 1908, surtout vers les plantations de café de São Paulo.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "bresil"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Qui est la plus jeune lauréate d'un prix Nobel ?",
+    "answer": "Malala Yousafzai",
+    "decoys": [
+     "Lawrence Bragg",
+     "Werner Heisenberg",
+     "Yasser Arafat"
+    ],
+    "fact": "Elle a reçu le prix Nobel de la paix en 2014, à 17 ans, pour son combat pour l'éducation des filles.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "malala",
+     "yousafzai"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment les Canadiens surnomment-ils leur pièce d'un dollar ?",
+    "answer": "Le huard (« loonie »)",
+    "decoys": [
+     "Le boolie",
+     "Le foolie",
+     "Le moodie"
+    ],
+    "fact": "Elle porte l'image d'un plongeon huard, « loon » en anglais. La pièce de deux dollars est devenue le « toonie ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "huard",
+     "loonie"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "En quelle année Apple a-t-il lancé le premier iPod ?",
+    "answer": "2001",
+    "decoys": [
+     "2000",
+     "1999",
+     "1998"
+    ],
+    "fact": "Steve Jobs l'a présenté en octobre 2001 avec la promesse de « 1 000 chansons dans votre poche ».",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est l'épice la plus chère au monde, au poids ?",
+    "answer": "Le safran",
+    "decoys": [
+     "La cannelle",
+     "La cardamome",
+     "La vanille"
+    ],
+    "fact": "Il faut cueillir à la main les stigmates d'environ 150 000 fleurs de crocus pour obtenir un kilo de safran.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "safran"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel pays produit environ 40 % de la vanille mondiale ?",
+    "answer": "Madagascar",
+    "decoys": [
+     "L'Indonésie",
+     "La Chine",
+     "Le Mexique"
+    ],
+    "fact": "La vanille vient du Mexique, mais c'est à La Réunion qu'Edmond Albius, un jeune esclave, a inventé en 1841 la pollinisation à la main.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "madagascar"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "En quelle année le Ghana a-t-il obtenu son indépendance ?",
+    "answer": "1957",
+    "decoys": [
+     "1947",
+     "1960",
+     "1958"
+    ],
+    "fact": "Le Ghana est la première colonie d'Afrique subsaharienne à devenir indépendante, sous la conduite de Kwame Nkrumah.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans l'alphabet phonétique de l'OTAN, quel mot représente la lettre M ?",
+    "answer": "Mike",
+    "decoys": [
+     "Matthew",
+     "Mark",
+     "Max"
+    ],
+    "fact": "Alfa, Bravo, Charlie… jusqu'à Zulu : ces mots ont été choisis pour être compris dans toutes les langues.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "mike"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel condiment est aussi appelé raifort japonais ?",
+    "answer": "Le wasabi",
+    "decoys": [
+     "Le mentsuyu",
+     "Le karashi",
+     "Le ponzu"
+    ],
+    "fact": "Le vrai wasabi est rare et cher. Celui des restaurants est souvent du raifort coloré en vert.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "wasabi"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "En quelle année la comète de Halley est-elle passée près de la Terre pour la dernière fois ?",
+    "answer": "1986",
+    "decoys": [
+     "2001",
+     "1942",
+     "1909"
+    ],
+    "fact": "Elle revient environ tous les 76 ans. Son prochain passage est attendu en 2061.",
+    "src": "Open Trivia DB"
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment appelle-t-on l'argument qui attaque la personne plutôt que ses idées ?",
+    "answer": "L'argument ad hominem",
+    "decoys": [
+     "Post hoc ergo propter hoc",
+     "Tu quoque",
+     "L'appel à la majorité"
+    ],
+    "fact": "« Ad hominem » signifie « contre l'homme » en latin.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "ad hominem"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "À quelle date le jeu vidéo Pong est-il sorti ?",
+    "answer": "Le 29 novembre 1972",
+    "decoys": [
+     "Le 29 novembre 1970",
+     "Le 14 décembre 1974",
+     "Le 29 mars 1977"
+    ],
+    "fact": "Le premier grand succès d'Atari. Le jeu imite une partie de ping-pong avec deux raquettes et une balle carrée.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "1972"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la deuxième langue maternelle d'Espagne par le nombre de locuteurs ?",
+    "answer": "Le catalan",
+    "decoys": [
+     "Le portugais",
+     "Le basque",
+     "Le français"
+    ],
+    "fact": "Il est parlé en Catalogne, dans la région de Valence et aux Baléares, mais aussi en Andorre, où il est langue officielle.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "catalan"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "D'où vient l'ananas ?",
+    "answer": "D'Amérique du Sud",
+    "decoys": [
+     "D'Hawaï",
+     "D'Europe",
+     "D'Asie"
+    ],
+    "fact": "Christophe Colomb l'a découvert en Guadeloupe en 1493. Les Tupi du Brésil l'appelaient « nana nana », le parfum des parfums.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "amerique du sud"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "tier": 3,
+  "decadeKey": "otdb",
+  "groupTitle": "Open Trivia DB",
+  "groupBlurb": "100 questions de culture générale de la base collaborative Open Trivia DB, traduites en français. Chaque partie tire 10 questions du niveau choisi, en évitant celles déjà vues.",
+  "source": {
+   "label": "Open Trivia DB (opentdb.com), catégorie General Knowledge. Questions traduites et adaptées de l'anglais, sous licence CC BY-SA 4.0",
+   "url": "https://opentdb.com"
+  },
+  "decade": "100 questions",
+  "instrument": "globe",
+  "color": "#ee6b73",
+  "name": "Culture générale · Niveau 3",
+  "blurb": "Pour les encyclopédies vivantes. 24 questions.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Qui a fabriqué la toute première tablette de chocolat, en 1847 ?",
+    "answer": "Joseph Fry",
+    "decoys": [
+     "Andrew Johnson",
+     "John Cadbury",
+     "John Tyler"
+    ],
+    "fact": "La chocolaterie J. S. Fry & Sons, de Bristol, a eu l'idée de mélanger cacao, sucre et beurre de cacao pour le mouler.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "fry"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la monnaie de l'Éthiopie ?",
+    "answer": "Le birr",
+    "decoys": [
+     "Le dirham",
+     "Le dollar américain",
+     "Le rand"
+    ],
+    "fact": "Le dirham est marocain ou émirien, le rand sud-africain.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "birr"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Les mots anglais « bungalow » et « shampoo » viennent des langues de quel pays ?",
+    "answer": "L'Inde",
+    "decoys": [
+     "La Papouasie-Nouvelle-Guinée",
+     "L'Éthiopie",
+     "La Chine"
+    ],
+    "fact": "« Bungalow » vient d'un mot hindi qui signifie « du Bengale », « shampoo » d'un mot qui veut dire « masser ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "inde"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment dit-on « université » en japonais (en lettres latines) ?",
+    "answer": "Daigaku",
+    "decoys": [
+     "Toshokan",
+     "Jimusho",
+     "Shokudō"
+    ],
+    "fact": "Toshokan est la bibliothèque, jimusho le bureau et shokudō la cantine.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "daigaku"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "La couleur chartreuse se situe entre le jaune et…",
+    "answer": "Le vert",
+    "decoys": [
+     "Le rouge",
+     "Le noir",
+     "Le violet"
+    ],
+    "fact": "Elle tire son nom de la liqueur fabriquée par les moines chartreux, dans le massif de la Chartreuse.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "vert"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Comment dit-on « lune » en arabe (en lettres latines) ?",
+    "answer": "Qamar",
+    "decoys": [
+     "Najma",
+     "Kawkab",
+     "Shams"
+    ],
+    "fact": "Najma signifie « étoile », kawkab « planète » et shams « soleil ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "qamar"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Qu'est-ce que le Quadrangularis Reversum ?",
+    "answer": "Un instrument de percussion",
+    "decoys": [
+     "Un bâtiment de l'université d'Oxford",
+     "Un coup aux échecs",
+     "Un théorème de géométrie"
+    ],
+    "fact": "C'est une sorte de grand marimba inventé par le compositeur américain Harry Partch.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "percussion"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans quelle ville de la province de La Corogne se trouve le siège d'Inditex, maison mère de Zara ?",
+    "answer": "Arteixo",
+    "decoys": [
+     "Sanxenxo",
+     "Muxía",
+     "Ordes"
+    ],
+    "fact": "Inditex est le premier groupe de mode au monde. Son fondateur, Amancio Ortega, a ouvert le premier magasin Zara à La Corogne en 1975.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "arteixo",
+     "arteijo"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle a été la première ligne du métro de Londres ?",
+    "answer": "La Metropolitan line",
+    "decoys": [
+     "La Circle line",
+     "La Bakerloo line",
+     "La Victoria line"
+    ],
+    "fact": "Ouverte en 1863, c'est la plus ancienne ligne de métro du monde. Les trains roulaient alors à la vapeur.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "metropolitan"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle université de l'Ivy League a une devise à la fois en hébreu et en latin ?",
+    "answer": "Yale",
+    "decoys": [
+     "Princeton",
+     "Harvard",
+     "Columbia"
+    ],
+    "fact": "Son blason porte « Urim v'Thummim » en hébreu et « Lux et veritas » (lumière et vérité) en latin.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "yale"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans quel musée londonien trône une statue de Charles Darwin ?",
+    "answer": "Le Natural History Museum",
+    "decoys": [
+     "La Tate",
+     "Le British Museum",
+     "Le Science Museum"
+    ],
+    "fact": "La statue en marbre domine l'escalier du grand hall, sous un squelette de baleine bleue.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "natural history",
+     "histoire naturelle"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans quelle génération des jeux Pokémon le type Fée est-il apparu ?",
+    "answer": "La 6e",
+    "decoys": [
+     "La 2e",
+     "La 7e",
+     "La 4e"
+    ],
+    "fact": "Il a été introduit en 2013 avec Pokémon X et Y, notamment pour affaiblir les Pokémon de type Dragon.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "6",
+     "sixieme"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "À quelle famille de langues appartient le kazakh ?",
+    "answer": "Les langues turques",
+    "decoys": [
+     "Les langues mongoles",
+     "Les langues indo-européennes",
+     "Les langues ouraliennes"
+    ],
+    "fact": "Il est proche du kirghiz et, plus loin, du turc et de l'ouzbek.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "turque",
+     "turc",
+     "turciques"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Les restes de quel explorateur anglais de l'Australie ont été retrouvés en 2019 à Londres, sous la gare d'Euston ?",
+    "answer": "Matthew Flinders",
+    "decoys": [
+     "William Bourke",
+     "Abel Tasman",
+     "Dirk Hartog"
+    ],
+    "fact": "Flinders a été le premier à faire le tour de l'Australie et à populariser son nom. Sa tombe avait été perdue pendant les travaux de la gare.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "flinders"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Que désigne la « néphélococcygie » ?",
+    "answer": "Chercher des formes dans les nuages",
+    "decoys": [
+     "Dormir les yeux ouverts",
+     "Briser du verre avec sa voix",
+     "Nager dans l'eau glacée"
+    ],
+    "fact": "Le mot vient de Néphélococcygie, la cité des oiseaux bâtie dans les nuages dans « Les Oiseaux » d'Aristophane.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "nuages",
+     "nuage"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Que signifie le mot suédois « grunka » ?",
+    "answer": "Un truc",
+    "decoys": [
+     "Des gens",
+     "Un endroit",
+     "Un ananas"
+    ],
+    "fact": "C'est le mot qu'on emploie pour un objet dont on a oublié le nom, comme « bidule » ou « machin ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "truc",
+     "chose",
+     "bidule",
+     "machin"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "De quoi a peur une personne atteinte de sciophobie ?",
+    "answer": "Des ombres",
+    "decoys": [
+     "De manger",
+     "Des lumières vives",
+     "Des transports"
+    ],
+    "fact": "Le mot vient du grec « skia », l'ombre.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "ombre",
+     "ombres"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Linus Pauling a reçu deux prix Nobel : celui de chimie et lequel ?",
+    "answer": "Le prix Nobel de la paix",
+    "decoys": [
+     "Le prix Nobel de physique",
+     "Le prix Nobel d'économie",
+     "Le prix Nobel de médecine"
+    ],
+    "fact": "Chimie en 1954, paix en 1962 pour sa lutte contre les essais nucléaires. Il est le seul à avoir reçu seul deux prix Nobel.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "paix"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Qui a inventé le pastafarisme, la religion parodique du Monstre en spaghettis volant ?",
+    "answer": "Bobby Henderson",
+    "decoys": [
+     "Eric Tignor",
+     "Bill Nye",
+     "Zach Soldi"
+    ],
+    "fact": "En 2005, il écrit au conseil scolaire du Kansas pour réclamer que son dieu soit enseigné à côté du « dessein intelligent ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "henderson"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Laquelle de ces langues n'a pas de genre grammatical ?",
+    "answer": "Le turc",
+    "decoys": [
+     "L'allemand",
+     "Le danois",
+     "Le polonais"
+    ],
+    "fact": "En turc, un même pronom, « o », veut dire à la fois « il » et « elle ».",
+    "src": "Open Trivia DB",
+    "accept": [
+     "turc"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Sous quel nom le Pepsi a-t-il d'abord été vendu ?",
+    "answer": "Brad's Drink",
+    "decoys": [
+     "Pepsin Pop",
+     "Carolina Cola",
+     "Pepsin Syrup"
+    ],
+    "fact": "Le pharmacien Caleb Bradham l'a créé en 1893 en Caroline du Nord et l'a rebaptisé Pepsi-Cola en 1898.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "brad"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Laquelle de ces boissons gazeuses a été créée en premier ?",
+    "answer": "Le Dr Pepper",
+    "decoys": [
+     "Le Coca-Cola",
+     "Le Sprite",
+     "Le Mountain Dew"
+    ],
+    "fact": "Le Dr Pepper est né au Texas en 1885, un an avant le Coca-Cola.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "dr pepper",
+     "pepper"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Dans quel ordre se placent les mots d'une phrase japonaise ?",
+    "answer": "Sujet, objet, verbe",
+    "decoys": [
+     "Sujet, verbe, objet",
+     "Verbe, sujet, objet",
+     "Verbe, objet, sujet"
+    ],
+    "fact": "Le verbe arrive à la fin : on dit « je sushi mange ». C'est l'ordre le plus courant parmi les langues du monde.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "sujet objet verbe",
+     "sov"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle église du Vatican Bramante, Michel-Ange et le Bernin ont-ils conçue ?",
+    "answer": "La basilique Saint-Pierre",
+    "decoys": [
+     "La cathédrale de Catane",
+     "La basilique Saint-Marc",
+     "Le Duomo de Florence"
+    ],
+    "fact": "Le chantier a duré plus d'un siècle, de 1506 à 1626. Michel-Ange en a dessiné la coupole.",
+    "src": "Open Trivia DB",
+    "accept": [
+     "saint pierre"
+    ]
+   }
+  ]
+ }
+];
+
 /* ===================== Thèmes ===================== */
+/* Roi de la carte : niveaux générés depuis Natural Earth (domaine public). map.k = pays surligné, map.pin = ville, map.vb = cadrage. */
+const CARTE = [
+ {
+  "id": 1,
+  "name": "Les pays · Facile",
+  "tier": 1,
+  "decadeKey": "pays",
+  "groupTitle": "Les pays",
+  "decade": "90 pays",
+  "groupBlurb": "Un pays est surligné en or : trouve son nom.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "mapglobe",
+  "color": "#4fb38a",
+  "blurb": "Les grands pays et l'Europe de l'Ouest.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "France",
+    "decoys": [
+     "Belgique",
+     "Suisse",
+     "Pays-Bas"
+    ],
+    "fact": "Capitale : Paris. Frontières terrestres avec : Allemagne, Andorre, Belgique, Brésil, Espagne, Italie, Luxembourg, Monaco, Suisse, Suriname.",
+    "map": {
+     "k": "250",
+     "vb": [
+      466.4,
+      107.6,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Espagne",
+    "decoys": [
+     "Portugal",
+     "France",
+     "Suisse"
+    ],
+    "fact": "Capitale : Madrid. Frontières terrestres avec : Andorre, France, Portugal.",
+    "map": {
+     "k": "724",
+     "vb": [
+      452.4,
+      128,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Italie",
+    "decoys": [
+     "Croatie",
+     "Autriche",
+     "Suisse"
+    ],
+    "fact": "Capitale : Rome. Frontières terrestres avec : Autriche, France, Saint-Marin, Slovénie, Suisse, Vatican.",
+    "map": {
+     "k": "380",
+     "vb": [
+      489.3,
+      119.7,
+      86,
+      53.8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Allemagne",
+    "decoys": [
+     "Autriche",
+     "Pays-Bas",
+     "Tchéquie"
+    ],
+    "fact": "Capitale : Berlin. Frontières terrestres avec : Autriche, Belgique, Danemark, France, Luxembourg, Pays-Bas, Pologne, Suisse, Tchéquie.",
+    "map": {
+     "k": "276",
+     "vb": [
+      485.5,
+      92.2,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Royaume-Uni",
+    "decoys": [
+     "Irlande",
+     "Pays-Bas",
+     "Belgique"
+    ],
+    "fact": "Capitale : Londres. Frontières terrestres avec : Irlande.",
+    "map": {
+     "k": "826",
+     "vb": [
+      452.4,
+      82.2,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Angleterre",
+     "Grande-Bretagne",
+     "UK"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Portugal",
+    "decoys": [
+     "Espagne",
+     "France",
+     "Maroc"
+    ],
+    "fact": "Capitale : Lisbonne. Frontières terrestres avec : Espagne.",
+    "map": {
+     "k": "620",
+     "vb": [
+      439.6,
+      129,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Grèce",
+    "decoys": [
+     "Roumanie",
+     "Croatie",
+     "Turquie"
+    ],
+    "fact": "Capitale : Athènes. Frontières terrestres avec : Albanie, Bulgarie, Macédoine du Nord, Turquie.",
+    "map": {
+     "k": "300",
+     "vb": [
+      523.1,
+      133,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Irlande",
+    "decoys": [
+     "Royaume-Uni",
+     "Belgique",
+     "Pays-Bas"
+    ],
+    "fact": "Capitale : Dublin. Frontières terrestres avec : Royaume-Uni.",
+    "map": {
+     "k": "372",
+     "vb": [
+      440.1,
+      84.9,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Norvège",
+    "decoys": [
+     "Suède",
+     "Finlande",
+     "Danemark"
+    ],
+    "fact": "Capitale : Oslo. Frontières terrestres avec : Finlande, Russie, Suède.",
+    "map": {
+     "k": "578",
+     "vb": [
+      460.2,
+      16.4,
+      156.5,
+      97.8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Suède",
+    "decoys": [
+     "Norvège",
+     "Finlande",
+     "Danemark"
+    ],
+    "fact": "Capitale : Stockholm. Frontières terrestres avec : Finlande, Norvège.",
+    "map": {
+     "k": "752",
+     "vb": [
+      488.4,
+      52,
+      102.3,
+      63.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Finlande",
+    "decoys": [
+     "Suède",
+     "Norvège",
+     "Danemark"
+    ],
+    "fact": "Capitale : Helsinki. Frontières terrestres avec : Norvège, Russie, Suède.",
+    "map": {
+     "k": "246",
+     "vb": [
+      517.5,
+      50.8,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Pologne",
+    "decoys": [
+     "Tchéquie",
+     "Hongrie",
+     "Autriche"
+    ],
+    "fact": "Capitale : Varsovie. Frontières terrestres avec : Allemagne, Biélorussie, Lituanie, Russie, Slovaquie, Tchéquie, Ukraine.",
+    "map": {
+     "k": "616",
+     "vb": [
+      506.7,
+      89.6,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Islande",
+    "decoys": [
+     "Irlande",
+     "Royaume-Uni",
+     "Pays-Bas"
+    ],
+    "fact": "Capitale : Reykjavik. Aucune frontière terrestre.",
+    "map": {
+     "k": "352",
+     "vb": [
+      418.1,
+      50.5,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Turquie",
+    "decoys": [
+     "Grèce",
+     "Irak",
+     "Ukraine"
+    ],
+    "fact": "Capitale : Ankara. Frontières terrestres avec : Arménie, Azerbaïdjan, Bulgarie, Géorgie, Grèce, Irak, Iran, Syrie.",
+    "map": {
+     "k": "792",
+     "vb": [
+      552.3,
+      130.9,
+      80.3,
+      50.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Russie",
+    "decoys": [
+     "Mongolie",
+     "Chine",
+     "Kazakhstan"
+    ],
+    "fact": "Capitale : Moscou. Frontières terrestres avec : Azerbaïdjan, Biélorussie, Chine, Corée du Nord, Estonie, Finlande, Géorgie, Kazakhstan, Lettonie, Lituanie, Mongolie, Norvège, Pologne, Ukraine.",
+    "map": {
+     "k": "643",
+     "vb": [
+      429,
+      -111.1,
+      659.5,
+      412.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "États-Unis",
+    "decoys": [
+     "Mexique",
+     "Cuba",
+     "Canada"
+    ],
+    "fact": "Capitale : Washington. Frontières terrestres avec : Canada, Mexique.",
+    "map": {
+     "k": "840",
+     "vb": [
+      104.2,
+      73.1,
+      287,
+      179.4
+     ]
+    },
+    "accept": [
+     "USA",
+     "Etats Unis d'Amerique",
+     "Amerique"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Canada",
+    "decoys": [
+     "États-Unis",
+     "Cuba",
+     "Mexique"
+    ],
+    "fact": "Capitale : Ottawa. Frontières terrestres avec : États-Unis.",
+    "map": {
+     "k": "124",
+     "vb": [
+      112.7,
+      -17.5,
+      338.1,
+      211.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Mexique",
+    "decoys": [
+     "États-Unis",
+     "Cuba",
+     "Colombie"
+    ],
+    "fact": "Capitale : Mexico. Frontières terrestres avec : Belize, États-Unis, Guatemala.",
+    "map": {
+     "k": "484",
+     "vb": [
+      148.1,
+      158.6,
+      152.2,
+      95.1
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Brésil",
+    "decoys": [
+     "Pérou",
+     "Argentine",
+     "Chili"
+    ],
+    "fact": "Capitale : Brasília. Frontières terrestres avec : Argentine, Bolivie, Colombie, France, Guyana, Paraguay, Pérou, Suriname, Uruguay, Venezuela.",
+    "map": {
+     "k": "076",
+     "vb": [
+      184.5,
+      227.9,
+      325.8,
+      203.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Argentine",
+    "decoys": [
+     "Chili",
+     "Brésil",
+     "Pérou"
+    ],
+    "fact": "Capitale : Buenos Aires. Frontières terrestres avec : Bolivie, Brésil, Chili, Paraguay, Uruguay.",
+    "map": {
+     "k": "032",
+     "vb": [
+      205.8,
+      324.6,
+      253.4,
+      158.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Chili",
+    "decoys": [
+     "Argentine",
+     "Brésil",
+     "Pérou"
+    ],
+    "fact": "Capitale : Santiago. Frontières terrestres avec : Argentine, Bolivie, Pérou.",
+    "map": {
+     "k": "152",
+     "vb": [
+      165.8,
+      304,
+      309.5,
+      193.4
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Égypte",
+    "decoys": [
+     "Irak",
+     "Arabie saoudite",
+     "Turquie"
+    ],
+    "fact": "Capitale : Le Caire. Frontières terrestres avec : Israël, Libye, Palestine, Soudan.",
+    "map": {
+     "k": "818",
+     "vb": [
+      543.4,
+      170.4,
+      81,
+      50.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Maroc",
+    "decoys": [
+     "Algérie",
+     "Portugal",
+     "Espagne"
+    ],
+    "fact": "Capitale : Rabat. Frontières terrestres avec : Algérie, Sahara occidental.",
+    "map": {
+     "k": "504",
+     "vb": [
+      414.4,
+      151.6,
+      121.6,
+      76
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Afrique du Sud",
+    "decoys": [
+     "Madagascar",
+     "RD Congo",
+     "Kenya"
+    ],
+    "fact": "Capitale : Pretoria (siège du gouvernement). Frontières terrestres avec : Botswana, Eswatini, Lesotho, Mozambique, Namibie, Zimbabwe.",
+    "map": {
+     "k": "710",
+     "vb": [
+      513.9,
+      343,
+      106,
+      66.2
+     ]
+    },
+    "accept": [
+     "Afrique du Sud"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Madagascar",
+    "decoys": [
+     "Kenya",
+     "Afrique du Sud",
+     "RD Congo"
+    ],
+    "fact": "Capitale : Antananarivo. Aucune frontière terrestre.",
+    "map": {
+     "k": "450",
+     "vb": [
+      573.2,
+      309.3,
+      112.8,
+      70.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Inde",
+    "decoys": [
+     "Pakistan",
+     "Chine",
+     "Thaïlande"
+    ],
+    "fact": "Capitale : New Delhi. Frontières terrestres avec : Bangladesh, Bhoutan, Birmanie, Chine, Népal, Pakistan.",
+    "map": {
+     "k": "356",
+     "vb": [
+      610.4,
+      140.4,
+      229.4,
+      143.4
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Chine",
+    "decoys": [
+     "Mongolie",
+     "Inde",
+     "Russie"
+    ],
+    "fact": "Capitale : Pékin. Frontières terrestres avec : Afghanistan, Bhoutan, Birmanie, Corée du Nord, Inde, Kazakhstan, Kirghizistan, Laos, Mongolie, Népal, Pakistan, Russie, Tadjikistan, Viêt Nam.",
+    "map": {
+     "k": "156",
+     "vb": [
+      626.3,
+      77.1,
+      275.8,
+      172.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Japon",
+    "decoys": [
+     "Corée du Sud",
+     "Philippines",
+     "Viêt Nam"
+    ],
+    "fact": "Capitale : Tokyo. Aucune frontière terrestre.",
+    "map": {
+     "k": "392",
+     "vb": [
+      777.8,
+      115.8,
+      162,
+      101.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Australie",
+    "decoys": [
+     "Indonésie",
+     "Nouvelle-Zélande",
+     "Philippines"
+    ],
+    "fact": "Capitale : Canberra. Aucune frontière terrestre.",
+    "map": {
+     "k": "036",
+     "vb": [
+      742.1,
+      290.2,
+      238,
+      148.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Nouvelle-Zélande",
+    "decoys": [
+     "Australie",
+     "Indonésie",
+     "Philippines"
+    ],
+    "fact": "Capitale : Wellington. Aucune frontière terrestre.",
+    "map": {
+     "k": "554",
+     "vb": [
+      890.3,
+      383.2,
+      106.4,
+      66.5
+     ]
+    },
+    "accept": [
+     "Nouvelle Zelande"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Les pays · Moyen",
+  "tier": 2,
+  "decadeKey": "pays",
+  "groupTitle": "Les pays",
+  "decade": "90 pays",
+  "groupBlurb": "Un pays est surligné en or : trouve son nom.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "mapglobe",
+  "color": "#4fb38a",
+  "blurb": "Europe centrale, Afrique, Moyen-Orient, Asie.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Belgique",
+    "decoys": [
+     "Luxembourg",
+     "Pays-Bas",
+     "France"
+    ],
+    "fact": "Capitale : Bruxelles. Frontières terrestres avec : Allemagne, France, Luxembourg, Pays-Bas.",
+    "map": {
+     "k": "056",
+     "vb": [
+      470.9,
+      94,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Pays-Bas",
+    "decoys": [
+     "Belgique",
+     "Luxembourg",
+     "Allemagne"
+    ],
+    "fact": "Capitale : Amsterdam. Frontières terrestres avec : Allemagne, Belgique.",
+    "map": {
+     "k": "528",
+     "vb": [
+      472.8,
+      89,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Hollande"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Suisse",
+    "decoys": [
+     "Luxembourg",
+     "Autriche",
+     "Allemagne"
+    ],
+    "fact": "Capitale : Berne. Frontières terrestres avec : Allemagne, Autriche, France, Italie, Liechtenstein.",
+    "map": {
+     "k": "756",
+     "vb": [
+      480.6,
+      105.7,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Autriche",
+    "decoys": [
+     "Slovénie",
+     "Tchéquie",
+     "Suisse"
+    ],
+    "fact": "Capitale : Vienne. Frontières terrestres avec : Allemagne, Hongrie, Italie, Liechtenstein, Slovaquie, Slovénie, Suisse, Tchéquie.",
+    "map": {
+     "k": "040",
+     "vb": [
+      493.3,
+      102.8,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Danemark",
+    "decoys": [
+     "Allemagne",
+     "Pays-Bas",
+     "Suède"
+    ],
+    "fact": "Capitale : Copenhague. Frontières terrestres avec : Allemagne.",
+    "map": {
+     "k": "208",
+     "vb": [
+      487.7,
+      76.4,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Tchéquie",
+    "decoys": [
+     "Autriche",
+     "Pologne",
+     "Slovaquie"
+    ],
+    "fact": "Capitale : Prague. Frontières terrestres avec : Allemagne, Autriche, Pologne, Slovaquie.",
+    "map": {
+     "k": "203",
+     "vb": [
+      498.1,
+      96.2,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Republique tcheque"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Hongrie",
+    "decoys": [
+     "Slovaquie",
+     "Serbie",
+     "Bosnie-Herzégovine"
+    ],
+    "fact": "Capitale : Budapest. Frontières terrestres avec : Autriche, Croatie, Roumanie, Serbie, Slovaquie, Slovénie, Ukraine.",
+    "map": {
+     "k": "348",
+     "vb": [
+      508.7,
+      104.6,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Roumanie",
+    "decoys": [
+     "Moldavie",
+     "Bulgarie",
+     "Serbie"
+    ],
+    "fact": "Capitale : Bucarest. Frontières terrestres avec : Bulgarie, Hongrie, Moldavie, Serbie, Ukraine.",
+    "map": {
+     "k": "642",
+     "vb": [
+      523.1,
+      108.4,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Ukraine",
+    "decoys": [
+     "Moldavie",
+     "Roumanie",
+     "Biélorussie"
+    ],
+    "fact": "Capitale : Kiev. Frontières terrestres avec : Biélorussie, Hongrie, Moldavie, Pologne, Roumanie, Russie, Slovaquie.",
+    "map": {
+     "k": "804",
+     "vb": [
+      537.2,
+      99.5,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Croatie",
+    "decoys": [
+     "Bosnie-Herzégovine",
+     "Slovénie",
+     "Monténégro"
+    ],
+    "fact": "Capitale : Zagreb. Frontières terrestres avec : Bosnie-Herzégovine, Hongrie, Monténégro, Serbie, Slovénie.",
+    "map": {
+     "k": "191",
+     "vb": [
+      501.6,
+      113.1,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Algérie",
+    "decoys": [
+     "Tunisie",
+     "Maroc",
+     "Mali"
+    ],
+    "fact": "Capitale : Alger. Frontières terrestres avec : Libye, Mali, Maroc, Mauritanie, Niger, Sahara occidental, Tunisie.",
+    "map": {
+     "k": "012",
+     "vb": [
+      428.8,
+      144.3,
+      151.7,
+      94.8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Tunisie",
+    "decoys": [
+     "Italie",
+     "Algérie",
+     "Libye"
+    ],
+    "fact": "Capitale : Tunis. Frontières terrestres avec : Algérie, Libye.",
+    "map": {
+     "k": "788",
+     "vb": [
+      485.4,
+      147.9,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Nigeria",
+    "decoys": [
+     "Cameroun",
+     "Bénin",
+     "Togo"
+    ],
+    "fact": "Capitale : Abuja. Frontières terrestres avec : Bénin, Cameroun, Niger, Tchad.",
+    "map": {
+     "k": "566",
+     "vb": [
+      484.2,
+      228.7,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Kenya",
+    "decoys": [
+     "Ouganda",
+     "Tanzanie",
+     "Rwanda"
+    ],
+    "fact": "Capitale : Nairobi. Frontières terrestres avec : Éthiopie, Ouganda, Somalie, Soudan du Sud, Tanzanie.",
+    "map": {
+     "k": "404",
+     "vb": [
+      564.1,
+      255.4,
+      84.8,
+      53
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Éthiopie",
+    "decoys": [
+     "Djibouti",
+     "Érythrée",
+     "Somalie"
+    ],
+    "fact": "Capitale : Addis-Abeba. Frontières terrestres avec : Djibouti, Érythrée, Kenya, Somalie, Soudan, Soudan du Sud.",
+    "map": {
+     "k": "231",
+     "vb": [
+      566,
+      223.7,
+      95,
+      59.4
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "RD Congo",
+    "decoys": [
+     "Congo",
+     "Burundi",
+     "Rwanda"
+    ],
+    "fact": "Capitale : Kinshasa. Frontières terrestres avec : Angola, Burundi, Centrafrique, Congo, Ouganda, Rwanda, Soudan du Sud, Tanzanie, Zambie.",
+    "map": {
+     "k": "180",
+     "vb": [
+      482.9,
+      247.6,
+      156.4,
+      97.7
+     ]
+    },
+    "accept": [
+     "Congo",
+     "Republique democratique du Congo",
+     "Zaire"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Arabie saoudite",
+    "decoys": [
+     "Qatar",
+     "Koweït",
+     "Émirats arabes unis"
+    ],
+    "fact": "Capitale : Riyad. Frontières terrestres avec : Émirats arabes unis, Irak, Jordanie, Koweït, Oman, Qatar, Yémen.",
+    "map": {
+     "k": "682",
+     "vb": [
+      557.3,
+      162.9,
+      132,
+      82.5
+     ]
+    },
+    "accept": [
+     "Arabie"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Iran",
+    "decoys": [
+     "Koweït",
+     "Qatar",
+     "Turkménistan"
+    ],
+    "fact": "Capitale : Téhéran. Frontières terrestres avec : Afghanistan, Arménie, Azerbaïdjan, Irak, Pakistan, Turkménistan, Turquie.",
+    "map": {
+     "k": "364",
+     "vb": [
+      581.8,
+      139,
+      122.8,
+      76.8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Irak",
+    "decoys": [
+     "Syrie",
+     "Koweït",
+     "Jordanie"
+    ],
+    "fact": "Capitale : Bagdad. Frontières terrestres avec : Arabie saoudite, Iran, Jordanie, Koweït, Syrie, Turquie.",
+    "map": {
+     "k": "368",
+     "vb": [
+      577,
+      149.8,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Pakistan",
+    "decoys": [
+     "Afghanistan",
+     "Tadjikistan",
+     "Kirghizistan"
+    ],
+    "fact": "Capitale : Islamabad. Frontières terrestres avec : Afghanistan, Chine, Inde, Iran.",
+    "map": {
+     "k": "586",
+     "vb": [
+      628.2,
+      149.2,
+      111.3,
+      69.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Thaïlande",
+    "decoys": [
+     "Cambodge",
+     "Viêt Nam",
+     "Laos"
+    ],
+    "fact": "Capitale : Bangkok. Frontières terrestres avec : Birmanie, Cambodge, Laos, Malaisie.",
+    "map": {
+     "k": "764",
+     "vb": [
+      719.9,
+      202.2,
+      123.4,
+      77.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Viêt Nam",
+    "decoys": [
+     "Laos",
+     "Cambodge",
+     "Thaïlande"
+    ],
+    "fact": "Capitale : Hanoï. Frontières terrestres avec : Cambodge, Chine, Laos.",
+    "map": {
+     "k": "704",
+     "vb": [
+      731.3,
+      192.6,
+      123.3,
+      77.1
+     ]
+    },
+    "accept": [
+     "Vietnam"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Indonésie",
+    "decoys": [
+     "Timor oriental",
+     "Malaisie",
+     "Philippines"
+    ],
+    "fact": "Capitale : Jakarta. Frontières terrestres avec : Malaisie, Papouasie-Nouvelle-Guinée, Timor oriental.",
+    "map": {
+     "k": "360",
+     "vb": [
+      728.7,
+      227.4,
+      206.3,
+      128.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Philippines",
+    "decoys": [
+     "Taïwan",
+     "Malaisie",
+     "Indonésie"
+    ],
+    "fact": "Capitale : Manille. Aucune frontière terrestre.",
+    "map": {
+     "k": "608",
+     "vb": [
+      785,
+      209.3,
+      113.1,
+      70.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Corée du Sud",
+    "decoys": [
+     "Corée du Nord",
+     "Japon",
+     "Taïwan"
+    ],
+    "fact": "Capitale : Séoul. Frontières terrestres avec : Corée du Nord.",
+    "map": {
+     "k": "410",
+     "vb": [
+      796.7,
+      141,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Coree"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Mongolie",
+    "decoys": [
+     "Chine",
+     "Russie",
+     "Bhoutan"
+    ],
+    "fact": "Capitale : Oulan-Bator. Frontières terrestres avec : Chine, Russie.",
+    "map": {
+     "k": "496",
+     "vb": [
+      692.4,
+      88.9,
+      133.7,
+      83.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Kazakhstan",
+    "decoys": [
+     "Ouzbékistan",
+     "Turkménistan",
+     "Kirghizistan"
+    ],
+    "fact": "Capitale : Astana. Frontières terrestres avec : Chine, Kirghizistan, Ouzbékistan, Russie, Turkménistan.",
+    "map": {
+     "k": "398",
+     "vb": [
+      585.5,
+      76.9,
+      161,
+      100.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Pérou",
+    "decoys": [
+     "Équateur",
+     "Bolivie",
+     "Colombie"
+    ],
+    "fact": "Capitale : Lima. Frontières terrestres avec : Bolivie, Brésil, Chili, Colombie, Équateur.",
+    "map": {
+     "k": "604",
+     "vb": [
+      213.8,
+      265.5,
+      152.7,
+      95.4
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Colombie",
+    "decoys": [
+     "Venezuela",
+     "Équateur",
+     "Panama"
+    ],
+    "fact": "Capitale : Bogota. Frontières terrestres avec : Brésil, Équateur, Panama, Pérou, Venezuela.",
+    "map": {
+     "k": "170",
+     "vb": [
+      225.4,
+      226.5,
+      138.9,
+      86.8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Cuba",
+    "decoys": [
+     "Jamaïque",
+     "Bahamas",
+     "Haïti"
+    ],
+    "fact": "Capitale : La Havane. Aucune frontière terrestre.",
+    "map": {
+     "k": "192",
+     "vb": [
+      241.1,
+      188.1,
+      80,
+      50
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Les pays · Difficile",
+  "tier": 3,
+  "decadeKey": "pays",
+  "groupTitle": "Les pays",
+  "decade": "90 pays",
+  "groupBlurb": "Un pays est surligné en or : trouve son nom.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "mapglobe",
+  "color": "#4fb38a",
+  "blurb": "Petits pays, Caucase, Asie centrale, Balkans.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Slovénie",
+    "decoys": [
+     "Autriche",
+     "Croatie",
+     "Bosnie-Herzégovine"
+    ],
+    "fact": "Capitale : Ljubljana. Frontières terrestres avec : Autriche, Croatie, Hongrie, Italie.",
+    "map": {
+     "k": "705",
+     "vb": [
+      500.1,
+      109.4,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Slovaquie",
+    "decoys": [
+     "Hongrie",
+     "Pologne",
+     "Tchéquie"
+    ],
+    "fact": "Capitale : Bratislava. Frontières terrestres avec : Autriche, Hongrie, Pologne, Tchéquie, Ukraine.",
+    "map": {
+     "k": "703",
+     "vb": [
+      511.4,
+      101.3,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Moldavie",
+    "decoys": [
+     "Ukraine",
+     "Roumanie",
+     "Bulgarie"
+    ],
+    "fact": "Capitale : Chișinău. Frontières terrestres avec : Roumanie, Ukraine.",
+    "map": {
+     "k": "498",
+     "vb": [
+      533.5,
+      106.8,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Macédoine du Nord",
+    "decoys": [
+     "Albanie",
+     "Monténégro",
+     "Serbie"
+    ],
+    "fact": "Capitale : Skopje. Frontières terrestres avec : Albanie, Bulgarie, Grèce, Kosovo, Serbie.",
+    "map": {
+     "k": "807",
+     "vb": [
+      518.5,
+      124,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Macedoine"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Albanie",
+    "decoys": [
+     "Macédoine du Nord",
+     "Monténégro",
+     "Serbie"
+    ],
+    "fact": "Capitale : Tirana. Frontières terrestres avec : Grèce, Kosovo, Macédoine du Nord, Monténégro.",
+    "map": {
+     "k": "008",
+     "vb": [
+      514.5,
+      125.5,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Lituanie",
+    "decoys": [
+     "Lettonie",
+     "Estonie",
+     "Biélorussie"
+    ],
+    "fact": "Capitale : Vilnius. Frontières terrestres avec : Biélorussie, Lettonie, Pologne, Russie.",
+    "map": {
+     "k": "440",
+     "vb": [
+      519.3,
+      81.1,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Lettonie",
+    "decoys": [
+     "Estonie",
+     "Lituanie",
+     "Biélorussie"
+    ],
+    "fact": "Capitale : Riga. Frontières terrestres avec : Biélorussie, Estonie, Lituanie, Russie.",
+    "map": {
+     "k": "428",
+     "vb": [
+      520.7,
+      75.9,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Estonie",
+    "decoys": [
+     "Lettonie",
+     "Lituanie",
+     "Biélorussie"
+    ],
+    "fact": "Capitale : Tallinn. Frontières terrestres avec : Lettonie, Russie.",
+    "map": {
+     "k": "233",
+     "vb": [
+      520.5,
+      70.7,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Luxembourg",
+    "decoys": [
+     "Belgique",
+     "Pays-Bas",
+     "Suisse"
+    ],
+    "fact": "Capitale : Luxembourg. Frontières terrestres avec : Allemagne, Belgique, France.",
+    "map": {
+     "k": "442",
+     "vb": [
+      477.6,
+      97.7,
+      75,
+      46.9
+     ],
+     "ring": [
+      515.1,
+      121.2,
+      3.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Géorgie",
+    "decoys": [
+     "Arménie",
+     "Azerbaïdjan",
+     "Turquie"
+    ],
+    "fact": "Capitale : Tbilissi. Frontières terrestres avec : Arménie, Azerbaïdjan, Russie, Turquie.",
+    "map": {
+     "k": "268",
+     "vb": [
+      573.7,
+      121.7,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Arménie",
+    "decoys": [
+     "Azerbaïdjan",
+     "Géorgie",
+     "Syrie"
+    ],
+    "fact": "Capitale : Erevan. Frontières terrestres avec : Azerbaïdjan, Géorgie, Iran, Turquie.",
+    "map": {
+     "k": "051",
+     "vb": [
+      579.2,
+      128.9,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Azerbaïdjan",
+    "decoys": [
+     "Arménie",
+     "Géorgie",
+     "Irak"
+    ],
+    "fact": "Capitale : Bakou. Frontières terrestres avec : Arménie, Géorgie, Iran, Russie, Turquie.",
+    "map": {
+     "k": "031",
+     "vb": [
+      585.8,
+      128.7,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Ouzbékistan",
+    "decoys": [
+     "Turkménistan",
+     "Kazakhstan",
+     "Tadjikistan"
+    ],
+    "fact": "Capitale : Tachkent. Frontières terrestres avec : Afghanistan, Kazakhstan, Kirghizistan, Tadjikistan, Turkménistan.",
+    "map": {
+     "k": "860",
+     "vb": [
+      627.6,
+      124.6,
+      75.6,
+      47.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Turkménistan",
+    "decoys": [
+     "Ouzbékistan",
+     "Iran",
+     "Afghanistan"
+    ],
+    "fact": "Capitale : Achgabat. Frontières terrestres avec : Afghanistan, Iran, Kazakhstan, Ouzbékistan.",
+    "map": {
+     "k": "795",
+     "vb": [
+      617.3,
+      132.6,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Kirghizistan",
+    "decoys": [
+     "Tadjikistan",
+     "Ouzbékistan",
+     "Afghanistan"
+    ],
+    "fact": "Capitale : Bichkek. Frontières terrestres avec : Chine, Kazakhstan, Ouzbékistan, Tadjikistan.",
+    "map": {
+     "k": "417",
+     "vb": [
+      655.5,
+      125.2,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Tadjikistan",
+    "decoys": [
+     "Kirghizistan",
+     "Afghanistan",
+     "Ouzbékistan"
+    ],
+    "fact": "Capitale : Douchanbé. Frontières terrestres avec : Afghanistan, Chine, Kirghizistan, Ouzbékistan.",
+    "map": {
+     "k": "762",
+     "vb": [
+      648.7,
+      132.9,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Laos",
+    "decoys": [
+     "Viêt Nam",
+     "Thaïlande",
+     "Cambodge"
+    ],
+    "fact": "Capitale : Vientiane. Frontières terrestres avec : Birmanie, Cambodge, Chine, Thaïlande, Viêt Nam.",
+    "map": {
+     "k": "418",
+     "vb": [
+      750.3,
+      200.4,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Cambodge",
+    "decoys": [
+     "Viêt Nam",
+     "Thaïlande",
+     "Laos"
+    ],
+    "fact": "Capitale : Phnom Penh. Frontières terrestres avec : Laos, Thaïlande, Viêt Nam.",
+    "map": {
+     "k": "116",
+     "vb": [
+      755.3,
+      218.9,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Bhoutan",
+    "decoys": [
+     "Bangladesh",
+     "Népal",
+     "Inde"
+    ],
+    "fact": "Capitale : Thimphou. Frontières terrestres avec : Chine, Inde.",
+    "map": {
+     "k": "064",
+     "vb": [
+      707.9,
+      170,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Népal",
+    "decoys": [
+     "Bhoutan",
+     "Inde",
+     "Bangladesh"
+    ],
+    "fact": "Capitale : Katmandou. Frontières terrestres avec : Chine, Inde.",
+    "map": {
+     "k": "524",
+     "vb": [
+      690.4,
+      167.2,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Bangladesh",
+    "decoys": [
+     "Bhoutan",
+     "Inde",
+     "Birmanie"
+    ],
+    "fact": "Capitale : Dacca. Frontières terrestres avec : Birmanie, Inde.",
+    "map": {
+     "k": "050",
+     "vb": [
+      709.9,
+      182.6,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Burkina Faso",
+    "decoys": [
+     "Togo",
+     "Ghana",
+     "Bénin"
+    ],
+    "fact": "Capitale : Ouagadougou. Frontières terrestres avec : Bénin, Côte d'Ivoire, Ghana, Mali, Niger, Togo.",
+    "map": {
+     "k": "854",
+     "vb": [
+      458.1,
+      219.9,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Bénin",
+    "decoys": [
+     "Togo",
+     "Ghana",
+     "Burkina Faso"
+    ],
+    "fact": "Capitale : Porto-Novo. Frontières terrestres avec : Burkina Faso, Niger, Nigeria, Togo.",
+    "map": {
+     "k": "204",
+     "vb": [
+      468.9,
+      229.5,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Togo",
+    "decoys": [
+     "Bénin",
+     "Ghana",
+     "Burkina Faso"
+    ],
+    "fact": "Capitale : Lomé. Frontières terrestres avec : Bénin, Burkina Faso, Ghana.",
+    "map": {
+     "k": "768",
+     "vb": [
+      464.9,
+      231.8,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Malawi",
+    "decoys": [
+     "Zambie",
+     "Mozambique",
+     "Tanzanie"
+    ],
+    "fact": "Capitale : Lilongwe. Frontières terrestres avec : Mozambique, Tanzanie, Zambie.",
+    "map": {
+     "k": "454",
+     "vb": [
+      558,
+      303,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Rwanda",
+    "decoys": [
+     "Burundi",
+     "Ouganda",
+     "Tanzanie"
+    ],
+    "fact": "Capitale : Kigali. Frontières terrestres avec : Burundi, Ouganda, RD Congo, Tanzanie.",
+    "map": {
+     "k": "646",
+     "vb": [
+      546.5,
+      266.1,
+      75,
+      46.9
+     ],
+     "ring": [
+      584,
+      289.5,
+      5.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Érythrée",
+    "decoys": [
+     "Djibouti",
+     "Éthiopie",
+     "Yémen"
+    ],
+    "fact": "Capitale : Asmara. Frontières terrestres avec : Djibouti, Éthiopie, Soudan.",
+    "map": {
+     "k": "232",
+     "vb": [
+      573.3,
+      210.3,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Guyana",
+    "decoys": [
+     "Suriname",
+     "Trinité-et-Tobago",
+     "Venezuela"
+    ],
+    "fact": "Capitale : Georgetown. Frontières terrestres avec : Brésil, Suriname, Venezuela.",
+    "map": {
+     "k": "328",
+     "vb": [
+      296.9,
+      243.9,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Paraguay",
+    "decoys": [
+     "Bolivie",
+     "Brésil",
+     "Uruguay"
+    ],
+    "fact": "Capitale : Asunción. Frontières terrestres avec : Argentine, Bolivie, Brésil.",
+    "map": {
+     "k": "600",
+     "vb": [
+      302.3,
+      336.1,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Uruguay",
+    "decoys": [
+     "Argentine",
+     "Paraguay",
+     "Chili"
+    ],
+    "fact": "Capitale : Montevideo. Frontières terrestres avec : Argentine, Brésil.",
+    "map": {
+     "k": "858",
+     "vb": [
+      313.8,
+      365.9,
+      75,
+      46.9
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "name": "Les villes · Facile",
+  "tier": 1,
+  "decadeKey": "villes",
+  "groupTitle": "Les villes",
+  "decade": "90 villes",
+  "groupBlurb": "Une épingle marque une ville : trouve laquelle.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "pin",
+  "color": "#e46f4f",
+  "blurb": "Capitales et métropoles connues de tous.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Paris",
+    "decoys": [
+     "Lille",
+     "Bruxelles",
+     "Anvers"
+    ],
+    "fact": "Capitale de la France, traversée par la Seine.",
+    "map": {
+     "pin": [
+      505.8,
+      124.2
+     ],
+     "kc": "250",
+     "vb": [
+      460.8,
+      96,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Londres",
+    "decoys": [
+     "Manchester",
+     "Lille",
+     "Paris"
+    ],
+    "fact": "Capitale du Royaume-Uni, sur la Tamise.",
+    "map": {
+     "pin": [
+      499.7,
+      115.8
+     ],
+     "kc": "826",
+     "vb": [
+      454.7,
+      87.7,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "London"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Madrid",
+    "decoys": [
+     "Valence",
+     "Bilbao",
+     "Séville"
+    ],
+    "fact": "Capitale de l'Espagne, au centre du plateau de la Meseta.",
+    "map": {
+     "pin": [
+      490.4,
+      151.3
+     ],
+     "kc": "724",
+     "vb": [
+      445.4,
+      123.1,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Rome",
+    "decoys": [
+     "Naples",
+     "Florence",
+     "Split"
+    ],
+    "fact": "Capitale de l'Italie, sur le Tibre. Elle entoure la cité du Vatican.",
+    "map": {
+     "pin": [
+      532.2,
+      146.5
+     ],
+     "kc": "380",
+     "vb": [
+      487.2,
+      118.3,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Berlin",
+    "decoys": [
+     "Prague",
+     "Hambourg",
+     "Copenhague"
+    ],
+    "fact": "Capitale de l'Allemagne, sur la Spree.",
+    "map": {
+     "pin": [
+      532.5,
+      112.7
+     ],
+     "kc": "276",
+     "vb": [
+      487.5,
+      84.5,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Moscou",
+    "decoys": [
+     "Gomel",
+     "Kiev",
+     "Saint-Pétersbourg"
+    ],
+    "fact": "Capitale de la Russie, sur la Moskova.",
+    "map": {
+     "pin": [
+      589.3,
+      102.7
+     ],
+     "kc": "643",
+     "vb": [
+      544.3,
+      74.6,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "New York",
+    "decoys": [
+     "Boston",
+     "Washington",
+     "Toronto"
+    ],
+    "fact": "Plus grande ville des États-Unis, à l'embouchure de l'Hudson.",
+    "map": {
+     "pin": [
+      308.7,
+      150.3
+     ],
+     "kc": "840",
+     "vb": [
+      263.7,
+      122.2,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Los Angeles",
+    "decoys": [
+     "San Francisco",
+     "Seattle",
+     "Vancouver"
+    ],
+    "fact": "États-Unis. Grande ville de Californie, sur la côte Pacifique.",
+    "map": {
+     "pin": [
+      186,
+      172
+     ],
+     "kc": "840",
+     "vb": [
+      141,
+      143.9,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Tokyo",
+    "decoys": [
+     "Kyoto",
+     "Osaka",
+     "Busan"
+    ],
+    "fact": "Capitale du Japon, sur l'île de Honshū.",
+    "map": {
+     "pin": [
+      868.8,
+      166.7
+     ],
+     "kc": "392",
+     "vb": [
+      823.8,
+      138.5,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Pékin",
+    "decoys": [
+     "Pyongyang",
+     "Séoul",
+     "Shanghai"
+    ],
+    "fact": "Capitale de la Chine, dans le nord du pays.",
+    "map": {
+     "pin": [
+      802.1,
+      152.9
+     ],
+     "kc": "156",
+     "vb": [
+      757.1,
+      124.8,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Beijing"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Sydney",
+    "decoys": [
+     "Canberra",
+     "Brisbane",
+     "Melbourne"
+    ],
+    "fact": "Plus grande ville d'Australie, sur la côte est. Ce n'est pas la capitale : c'est Canberra.",
+    "map": {
+     "pin": [
+      901.9,
+      393.8
+     ],
+     "kc": "036",
+     "vb": [
+      856.9,
+      365.7,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Rio de Janeiro",
+    "decoys": [
+     "São Paulo",
+     "Brasília",
+     "Asunción"
+    ],
+    "fact": "Ville côtière du sud-est du Brésil, capitale du pays jusqu'en 1960.",
+    "map": {
+     "pin": [
+      381.6,
+      357.9
+     ],
+     "kc": "076",
+     "vb": [
+      336.6,
+      329.8,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Rio"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Le Caire",
+    "decoys": [
+     "Tel Aviv",
+     "Beyrouth",
+     "Izmir"
+    ],
+    "fact": "Capitale de l'Égypte, sur le Nil.",
+    "map": {
+     "pin": [
+      584.1,
+      185.2
+     ],
+     "kc": "818",
+     "vb": [
+      539.1,
+      157,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Caire"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Istanbul",
+    "decoys": [
+     "Izmir",
+     "Ankara",
+     "Plovdiv"
+    ],
+    "fact": "Plus grande ville de Turquie, à cheval entre l'Europe et l'Asie sur le Bosphore.",
+    "map": {
+     "pin": [
+      574.8,
+      149.3
+     ],
+     "kc": "792",
+     "vb": [
+      529.8,
+      121.2,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bombay",
+    "decoys": [
+     "Bangalore",
+     "Karachi",
+     "New Delhi"
+    ],
+    "fact": "Grande ville de la côte ouest de l'Inde, appelée Mumbai depuis 1995.",
+    "map": {
+     "pin": [
+      701.5,
+      221
+     ],
+     "kc": "356",
+     "vb": [
+      656.5,
+      192.9,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Mumbai"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Mexico",
+    "decoys": [
+     "Houston",
+     "Miami",
+     "Los Angeles"
+    ],
+    "fact": "Capitale du Mexique, à plus de 2 000 mètres d'altitude.",
+    "map": {
+     "pin": [
+      226.2,
+      219.9
+     ],
+     "kc": "484",
+     "vb": [
+      181.2,
+      191.8,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Buenos Aires",
+    "decoys": [
+     "Montevideo",
+     "Córdoba",
+     "Asunción"
+    ],
+    "fact": "Capitale de l'Argentine, sur le Río de la Plata.",
+    "map": {
+     "pin": [
+      345.3,
+      396.2
+     ],
+     "kc": "032",
+     "vb": [
+      300.3,
+      368.1,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Toronto",
+    "decoys": [
+     "Ottawa",
+     "New York",
+     "Washington"
+    ],
+    "fact": "Plus grande ville du Canada, au bord du lac Ontario.",
+    "map": {
+     "pin": [
+      297.6,
+      140.8
+     ],
+     "kc": "124",
+     "vb": [
+      252.6,
+      112.7,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Athènes",
+    "decoys": [
+     "Izmir",
+     "Thessalonique",
+     "Plovdiv"
+    ],
+    "fact": "Capitale de la Grèce, au pied de l'Acropole.",
+    "map": {
+     "pin": [
+      562.1,
+      159.2
+     ],
+     "kc": "300",
+     "vb": [
+      517.1,
+      131.1,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Lisbonne",
+    "decoys": [
+     "Porto",
+     "Séville",
+     "Madrid"
+    ],
+    "fact": "Capitale du Portugal, à l'embouchure du Tage.",
+    "map": {
+     "pin": [
+      476.2,
+      156.8
+     ],
+     "kc": "620",
+     "vb": [
+      431.2,
+      128.7,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Lisboa"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Amsterdam",
+    "decoys": [
+     "Rotterdam",
+     "Anvers",
+     "Bruxelles"
+    ],
+    "fact": "Capitale des Pays-Bas, célèbre pour ses canaux.",
+    "map": {
+     "pin": [
+      511.9,
+      113.1
+     ],
+     "kc": "528",
+     "vb": [
+      466.9,
+      85,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bruxelles",
+    "decoys": [
+     "Anvers",
+     "Lille",
+     "Rotterdam"
+    ],
+    "fact": "Capitale de la Belgique, siège de plusieurs institutions de l'Union européenne.",
+    "map": {
+     "pin": [
+      510.7,
+      117.9
+     ],
+     "kc": "056",
+     "vb": [
+      465.7,
+      89.8,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Marseille",
+    "decoys": [
+     "Nice",
+     "Lyon",
+     "Turin"
+    ],
+    "fact": "Grand port de la Méditerranée, deuxième ville de France.",
+    "map": {
+     "pin": [
+      513.7,
+      141.9
+     ],
+     "kc": "250",
+     "vb": [
+      468.7,
+      113.8,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Lyon",
+    "decoys": [
+     "Genève",
+     "Turin",
+     "Marseille"
+    ],
+    "fact": "France. Ville française au confluent du Rhône et de la Saône.",
+    "map": {
+     "pin": [
+      512.2,
+      134
+     ],
+     "kc": "250",
+     "vb": [
+      467.2,
+      105.9,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Barcelone",
+    "decoys": [
+     "Toulouse",
+     "Valence",
+     "Marseille"
+    ],
+    "fact": "Espagne. Capitale de la Catalogne, sur la Méditerranée.",
+    "map": {
+     "pin": [
+      505.6,
+      148.1
+     ],
+     "kc": "724",
+     "vb": [
+      460.6,
+      120,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Barcelona"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Venise",
+    "decoys": [
+     "Ljubljana",
+     "Florence",
+     "Milan"
+    ],
+    "fact": "Ville d'Italie bâtie sur une lagune de l'Adriatique.",
+    "map": {
+     "pin": [
+      531.2,
+      135.1
+     ],
+     "kc": "380",
+     "vb": [
+      486.2,
+      106.9,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Venezia"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Dubaï",
+    "decoys": [
+     "Abou Dabi",
+     "Doha",
+     "Riyad"
+    ],
+    "fact": "Plus grande ville des Émirats arabes unis, sur le golfe Persique.",
+    "map": {
+     "pin": [
+      650.8,
+      201
+     ],
+     "kc": "784",
+     "vb": [
+      605.8,
+      172.9,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Dubai"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Shanghai",
+    "decoys": [
+     "Busan",
+     "Taipei",
+     "Séoul"
+    ],
+    "fact": "Plus grande ville de Chine, à l'embouchure du Yangzi.",
+    "map": {
+     "pin": [
+      825.7,
+      181.3
+     ],
+     "kc": "156",
+     "vb": [
+      780.7,
+      153.1,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bangkok",
+    "decoys": [
+     "Vientiane",
+     "Ho Chi Minh-Ville",
+     "Hanoï"
+    ],
+    "fact": "Capitale de la Thaïlande, sur le fleuve Chao Phraya.",
+    "map": {
+     "pin": [
+      780.1,
+      238.4
+     ],
+     "kc": "764",
+     "vb": [
+      735.1,
+      210.3,
+      90,
+      56.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Le Cap",
+    "decoys": [
+     "Port Elizabeth",
+     "Durban",
+     "Johannesburg"
+    ],
+    "fact": "Ville d'Afrique du Sud près du cap de Bonne-Espérance, siège du Parlement.",
+    "map": {
+     "pin": [
+      549,
+      394
+     ],
+     "kc": "710",
+     "vb": [
+      504,
+      365.8,
+      90,
+      56.3
+     ]
+    },
+    "accept": [
+     "Cap",
+     "Cape Town"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Les villes · Moyen",
+  "tier": 2,
+  "decadeKey": "villes",
+  "groupTitle": "Les villes",
+  "decade": "90 villes",
+  "groupBlurb": "Une épingle marque une ville : trouve laquelle.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "pin",
+  "color": "#e46f4f",
+  "blurb": "Capitales européennes et grandes villes du monde.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Vienne",
+    "decoys": [
+     "Bratislava",
+     "Graz",
+     "Budapest"
+    ],
+    "fact": "Capitale de l'Autriche, sur le Danube.",
+    "map": {
+     "pin": [
+      540.8,
+      126.2
+     ],
+     "kc": "040",
+     "vb": [
+      500.8,
+      101.2,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Wien"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Prague",
+    "decoys": [
+     "Vienne",
+     "Berlin",
+     "Munich"
+    ],
+    "fact": "Capitale de la Tchéquie, sur la Vltava.",
+    "map": {
+     "pin": [
+      535.5,
+      120.3
+     ],
+     "kc": "203",
+     "vb": [
+      495.5,
+      95.3,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Praha"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Budapest",
+    "decoys": [
+     "Bratislava",
+     "Vienne",
+     "Novi Sad"
+    ],
+    "fact": "Capitale de la Hongrie, de part et d'autre du Danube (Buda et Pest).",
+    "map": {
+     "pin": [
+      547.6,
+      128.5
+     ],
+     "kc": "348",
+     "vb": [
+      507.6,
+      103.5,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Varsovie",
+    "decoys": [
+     "Cracovie",
+     "Gdańsk",
+     "Kaunas"
+    ],
+    "fact": "Capitale de la Pologne, sur la Vistule.",
+    "map": {
+     "pin": [
+      551.1,
+      113.6
+     ],
+     "kc": "616",
+     "vb": [
+      511.1,
+      88.6,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Warszawa"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Stockholm",
+    "decoys": [
+     "Göteborg",
+     "Gdańsk",
+     "Tallinn"
+    ],
+    "fact": "Capitale de la Suède, bâtie sur quatorze îles.",
+    "map": {
+     "pin": [
+      541.8,
+      91.9
+     ],
+     "kc": "752",
+     "vb": [
+      501.8,
+      66.9,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Oslo",
+    "decoys": [
+     "Göteborg",
+     "Bergen",
+     "Copenhague"
+    ],
+    "fact": "Capitale de la Norvège, au fond d'un fjord.",
+    "map": {
+     "pin": [
+      524.8,
+      90.2
+     ],
+     "kc": "578",
+     "vb": [
+      484.8,
+      65.2,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Copenhague",
+    "decoys": [
+     "Göteborg",
+     "Hambourg",
+     "Berlin"
+    ],
+    "fact": "Capitale du Danemark, sur l'île de Seeland.",
+    "map": {
+     "pin": [
+      529.9,
+      102.9
+     ],
+     "kc": "208",
+     "vb": [
+      489.9,
+      77.9,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Copenhagen"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Helsinki",
+    "decoys": [
+     "Tallinn",
+     "Tartu",
+     "Riga"
+    ],
+    "fact": "Capitale de la Finlande, sur le golfe de Finlande.",
+    "map": {
+     "pin": [
+      557.4,
+      89.4
+     ],
+     "kc": "246",
+     "vb": [
+      517.4,
+      64.4,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Dublin",
+    "decoys": [
+     "Cork",
+     "Glasgow",
+     "Manchester"
+    ],
+    "fact": "Capitale de l'Irlande, sur la Liffey.",
+    "map": {
+     "pin": [
+      484.9,
+      110.1
+     ],
+     "kc": "372",
+     "vb": [
+      444.9,
+      85.1,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Édimbourg",
+    "decoys": [
+     "Glasgow",
+     "Manchester",
+     "Dublin"
+    ],
+    "fact": "Royaume-Uni. Capitale de l'Écosse, au pied d'un château perché sur un ancien volcan.",
+    "map": {
+     "pin": [
+      492.4,
+      102.1
+     ],
+     "kc": "826",
+     "vb": [
+      452.4,
+      77.1,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Edinburgh"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Munich",
+    "decoys": [
+     "Zurich",
+     "Venise",
+     "Prague"
+    ],
+    "fact": "Capitale de la Bavière, dans le sud de l'Allemagne.",
+    "map": {
+     "pin": [
+      528.8,
+      126.4
+     ],
+     "kc": "276",
+     "vb": [
+      488.8,
+      101.4,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Munchen"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Milan",
+    "decoys": [
+     "Turin",
+     "Zurich",
+     "Nice"
+    ],
+    "fact": "Capitale de la Lombardie, dans le nord de l'Italie.",
+    "map": {
+     "pin": [
+      523.2,
+      135
+     ],
+     "kc": "380",
+     "vb": [
+      483.2,
+      110,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Milano"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Naples",
+    "decoys": [
+     "Rome",
+     "Split",
+     "Florence"
+    ],
+    "fact": "Grande ville du sud de l'Italie, au pied du Vésuve.",
+    "map": {
+     "pin": [
+      536.9,
+      149.9
+     ],
+     "kc": "380",
+     "vb": [
+      496.9,
+      124.9,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Napoli"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Séville",
+    "decoys": [
+     "Lisbonne",
+     "Rabat",
+     "Madrid"
+    ],
+    "fact": "Espagne. Capitale de l'Andalousie, sur le Guadalquivir.",
+    "map": {
+     "pin": [
+      484.3,
+      161.1
+     ],
+     "kc": "724",
+     "vb": [
+      444.3,
+      136.1,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Sevilla"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Porto",
+    "decoys": [
+     "Lisbonne",
+     "Madrid",
+     "Séville"
+    ],
+    "fact": "Deuxième ville du Portugal, sur le Douro.",
+    "map": {
+     "pin": [
+      477.8,
+      148.9
+     ],
+     "kc": "620",
+     "vb": [
+      437.8,
+      123.9,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Genève",
+    "decoys": [
+     "Lyon",
+     "Turin",
+     "Zurich"
+    ],
+    "fact": "Suisse. Ville suisse au bout du lac Léman, siège européen de l'ONU.",
+    "map": {
+     "pin": [
+      515.5,
+      132.6
+     ],
+     "kc": "756",
+     "vb": [
+      475.5,
+      107.6,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Saint-Pétersbourg",
+    "decoys": [
+     "Tartu",
+     "Helsinki",
+     "Tallinn"
+    ],
+    "fact": "Ancienne capitale de la Russie, sur la Neva.",
+    "map": {
+     "pin": [
+      569.8,
+      90.1
+     ],
+     "kc": "643",
+     "vb": [
+      529.8,
+      65.1,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Petersbourg",
+     "Leningrad"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Chicago",
+    "decoys": [
+     "Toronto",
+     "Washington",
+     "New York"
+    ],
+    "fact": "Grande ville des États-Unis, au bord du lac Michigan.",
+    "map": {
+     "pin": [
+      274.6,
+      146.5
+     ],
+     "kc": "840",
+     "vb": [
+      234.6,
+      121.5,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "San Francisco",
+    "decoys": [
+     "Los Angeles",
+     "Seattle",
+     "Vancouver"
+    ],
+    "fact": "États-Unis. Ville de Californie célèbre pour le Golden Gate Bridge.",
+    "map": {
+     "pin": [
+      179.4,
+      159.9
+     ],
+     "kc": "840",
+     "vb": [
+      139.4,
+      134.9,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Montréal",
+    "decoys": [
+     "Ottawa",
+     "Québec",
+     "Boston"
+    ],
+    "fact": "Canada. Plus grande ville du Québec, sur une île du Saint-Laurent.",
+    "map": {
+     "pin": [
+      314.1,
+      134.9
+     ],
+     "kc": "124",
+     "vb": [
+      274.1,
+      109.9,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Vancouver",
+    "decoys": [
+     "Seattle",
+     "San Francisco",
+     "Los Angeles"
+    ],
+    "fact": "Grande ville de la côte Pacifique du Canada.",
+    "map": {
+     "pin": [
+      195.4,
+      122.8
+     ],
+     "kc": "124",
+     "vb": [
+      155.4,
+      97.8,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Lima",
+    "decoys": [
+     "Cusco",
+     "La Paz",
+     "Guayaquil"
+    ],
+    "fact": "Capitale du Pérou, sur la côte Pacifique.",
+    "map": {
+     "pin": [
+      284.8,
+      322.4
+     ],
+     "kc": "604",
+     "vb": [
+      244.8,
+      297.4,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Santiago",
+    "decoys": [
+     "Valparaíso",
+     "Córdoba",
+     "Buenos Aires"
+    ],
+    "fact": "Capitale du Chili, au pied de la cordillère des Andes.",
+    "map": {
+     "pin": [
+      311.9,
+      392.4
+     ],
+     "kc": "152",
+     "vb": [
+      271.9,
+      367.4,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Santiago du Chili"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bogota",
+    "decoys": [
+     "Medellín",
+     "Quito",
+     "Guayaquil"
+    ],
+    "fact": "Capitale de la Colombie, à environ 2 600 mètres d'altitude.",
+    "map": {
+     "pin": [
+      291.9,
+      267.9
+     ],
+     "kc": "170",
+     "vb": [
+      251.9,
+      242.9,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Bogota"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Nairobi",
+    "decoys": [
+     "Mombasa",
+     "Kampala",
+     "Dar es Salaam"
+    ],
+    "fact": "Capitale du Kenya, sur les hauts plateaux.",
+    "map": {
+     "pin": [
+      603.5,
+      287.4
+     ],
+     "kc": "404",
+     "vb": [
+      563.5,
+      262.4,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Dakar",
+    "decoys": [
+     "Bamako",
+     "Abidjan",
+     "Accra"
+    ],
+    "fact": "Capitale du Sénégal, à la pointe ouest de l'Afrique.",
+    "map": {
+     "pin": [
+      451.4,
+      235.4
+     ],
+     "kc": "686",
+     "vb": [
+      411.4,
+      210.4,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Casablanca",
+    "decoys": [
+     "Rabat",
+     "Marrakech",
+     "Séville"
+    ],
+    "fact": "Plus grande ville du Maroc, sur l'Atlantique.",
+    "map": {
+     "pin": [
+      479.8,
+      173.6
+     ],
+     "kc": "504",
+     "vb": [
+      439.8,
+      148.6,
+      80,
+      50
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Séoul",
+    "decoys": [
+     "Pyongyang",
+     "Busan",
+     "Shanghai"
+    ],
+    "fact": "Capitale de la Corée du Sud, sur le fleuve Han.",
+    "map": {
+     "pin": [
+      832.8,
+      160.5
+     ],
+     "kc": "410",
+     "vb": [
+      792.8,
+      135.5,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Seoul"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Singapour",
+    "decoys": [
+     "Kuala Lumpur",
+     "Jakarta",
+     "Ho Chi Minh-Ville"
+    ],
+    "fact": "Singapour. Cité-État à la pointe sud de la péninsule malaise.",
+    "map": {
+     "pin": [
+      791.9,
+      278.8
+     ],
+     "kc": "702",
+     "vb": [
+      751.9,
+      253.8,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Singapore"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "New Delhi",
+    "decoys": [
+     "Katmandou",
+     "Karachi",
+     "Bombay"
+    ],
+    "fact": "Capitale de l'Inde, dans l'agglomération de Delhi.",
+    "map": {
+     "pin": [
+      708.7,
+      189.8
+     ],
+     "kc": "356",
+     "vb": [
+      668.7,
+      164.8,
+      80,
+      50
+     ]
+    },
+    "accept": [
+     "Delhi"
+    ]
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "name": "Les villes · Difficile",
+  "tier": 3,
+  "decadeKey": "villes",
+  "groupTitle": "Les villes",
+  "decade": "90 villes",
+  "groupBlurb": "Une épingle marque une ville : trouve laquelle.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "pin",
+  "color": "#e46f4f",
+  "blurb": "Capitales de l'Est, du Caucase, d'Asie et d'Afrique.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Cracovie",
+    "decoys": [
+     "Varsovie",
+     "Budapest",
+     "Bratislava"
+    ],
+    "fact": "Ancienne capitale royale de la Pologne, sur la Vistule.",
+    "map": {
+     "pin": [
+      549.1,
+      120.4
+     ],
+     "kc": "616",
+     "vb": [
+      511.6,
+      96.9,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Krakow"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bratislava",
+    "decoys": [
+     "Vienne",
+     "Graz",
+     "Budapest"
+    ],
+    "fact": "Capitale de la Slovaquie, sur le Danube, près de l'Autriche et de la Hongrie.",
+    "map": {
+     "pin": [
+      542.6,
+      126.4
+     ],
+     "kc": "703",
+     "vb": [
+      505.1,
+      103,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Ljubljana",
+    "decoys": [
+     "Zagreb",
+     "Graz",
+     "Venise"
+    ],
+    "fact": "Capitale de la Slovénie.",
+    "map": {
+     "pin": [
+      536.6,
+      133.1
+     ],
+     "kc": "705",
+     "vb": [
+      499.1,
+      109.6,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Zagreb",
+    "decoys": [
+     "Ljubljana",
+     "Graz",
+     "Split"
+    ],
+    "fact": "Capitale de la Croatie.",
+    "map": {
+     "pin": [
+      540.3,
+      133.9
+     ],
+     "kc": "191",
+     "vb": [
+      502.8,
+      110.4,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Belgrade",
+    "decoys": [
+     "Novi Sad",
+     "Sarajevo",
+     "Podgorica"
+    ],
+    "fact": "Capitale de la Serbie, au confluent de la Save et du Danube.",
+    "map": {
+     "pin": [
+      551.9,
+      137.1
+     ],
+     "kc": "688",
+     "vb": [
+      514.4,
+      113.7,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Beograd"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bucarest",
+    "decoys": [
+     "Plovdiv",
+     "Sofia",
+     "Chișinău"
+    ],
+    "fact": "Capitale de la Roumanie.",
+    "map": {
+     "pin": [
+      566.3,
+      138.3
+     ],
+     "kc": "642",
+     "vb": [
+      528.8,
+      114.9,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Bucuresti"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Sofia",
+    "decoys": [
+     "Plovdiv",
+     "Skopje",
+     "Thessalonique"
+    ],
+    "fact": "Capitale de la Bulgarie, au pied du mont Vitocha.",
+    "map": {
+     "pin": [
+      559.8,
+      143.9
+     ],
+     "kc": "100",
+     "vb": [
+      522.3,
+      120.4,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Kiev",
+    "decoys": [
+     "Gomel",
+     "Chișinău",
+     "Odessa"
+    ],
+    "fact": "Capitale de l'Ukraine, sur le Dniepr.",
+    "map": {
+     "pin": [
+      575,
+      119.1
+     ],
+     "kc": "804",
+     "vb": [
+      537.5,
+      95.7,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Kyiv"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Minsk",
+    "decoys": [
+     "Vilnius",
+     "Kaunas",
+     "Gomel"
+    ],
+    "fact": "Capitale de la Biélorussie.",
+    "map": {
+     "pin": [
+      566.3,
+      108.4
+     ],
+     "kc": "112",
+     "vb": [
+      528.8,
+      85,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Riga",
+    "decoys": [
+     "Kaunas",
+     "Tartu",
+     "Tallinn"
+    ],
+    "fact": "Capitale de la Lettonie, sur le golfe de Riga.",
+    "map": {
+     "pin": [
+      556.8,
+      99.1
+     ],
+     "kc": "428",
+     "vb": [
+      519.3,
+      75.6,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Tallinn",
+    "decoys": [
+     "Helsinki",
+     "Tartu",
+     "Riga"
+    ],
+    "fact": "Capitale de l'Estonie, sur le golfe de Finlande.",
+    "map": {
+     "pin": [
+      557.2,
+      91.6
+     ],
+     "kc": "233",
+     "vb": [
+      519.7,
+      68.1,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Vilnius",
+    "decoys": [
+     "Kaunas",
+     "Minsk",
+     "Riga"
+    ],
+    "fact": "Capitale de la Lituanie.",
+    "map": {
+     "pin": [
+      560.5,
+      106
+     ],
+     "kc": "440",
+     "vb": [
+      523,
+      82.5,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Tbilissi",
+    "decoys": [
+     "Gyumri",
+     "Erevan",
+     "Batoumi"
+    ],
+    "fact": "Capitale de la Géorgie, sur la Koura.",
+    "map": {
+     "pin": [
+      615.3,
+      147
+     ],
+     "kc": "268",
+     "vb": [
+      577.8,
+      123.6,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Tbilisi"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Erevan",
+    "decoys": [
+     "Gyumri",
+     "Tbilissi",
+     "Batoumi"
+    ],
+    "fact": "Capitale de l'Arménie, face au mont Ararat.",
+    "map": {
+     "pin": [
+      615.4,
+      152
+     ],
+     "kc": "051",
+     "vb": [
+      577.9,
+      128.6,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Yerevan"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bakou",
+    "decoys": [
+     "Erevan",
+     "Tbilissi",
+     "Gyumri"
+    ],
+    "fact": "Capitale de l'Azerbaïdjan, sur la mer Caspienne.",
+    "map": {
+     "pin": [
+      629.1,
+      151.3
+     ],
+     "kc": "031",
+     "vb": [
+      591.6,
+      127.8,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Baku"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Tachkent",
+    "decoys": [
+     "Samarcande",
+     "Douchanbé",
+     "Bichkek"
+    ],
+    "fact": "Capitale de l'Ouzbékistan.",
+    "map": {
+     "pin": [
+      678.6,
+      148.4
+     ],
+     "kc": "860",
+     "vb": [
+      641.1,
+      125,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Tashkent"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Almaty",
+    "decoys": [
+     "Bichkek",
+     "Tachkent",
+     "Douchanbé"
+    ],
+    "fact": "Plus grande ville du Kazakhstan, capitale jusqu'en 1997.",
+    "map": {
+     "pin": [
+      696.5,
+      142.1
+     ],
+     "kc": "398",
+     "vb": [
+      659,
+      118.7,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Oulan-Bator",
+    "decoys": [
+     "Irkoutsk",
+     "Pékin",
+     "Lhassa"
+    ],
+    "fact": "Capitale de la Mongolie.",
+    "map": {
+     "pin": [
+      766.6,
+      127.1
+     ],
+     "kc": "496",
+     "vb": [
+      729.1,
+      103.7,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Ulaanbaatar",
+     "Oulan Bator"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Katmandou",
+    "decoys": [
+     "Thimphou",
+     "Lhassa",
+     "Calcutta"
+    ],
+    "fact": "Capitale du Népal, dans une vallée de l'Himalaya.",
+    "map": {
+     "pin": [
+      731.2,
+      192.8
+     ],
+     "kc": "524",
+     "vb": [
+      693.7,
+      169.3,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Kathmandu"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Hanoï",
+    "decoys": [
+     "Vientiane",
+     "Hong Kong",
+     "Bangkok"
+    ],
+    "fact": "Capitale du Viêt Nam, sur le fleuve Rouge.",
+    "map": {
+     "pin": [
+      791.5,
+      214.7
+     ],
+     "kc": "704",
+     "vb": [
+      754,
+      191.2,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Hanoi"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Manille",
+    "decoys": [
+     "Cebu",
+     "Hong Kong",
+     "Taipei"
+    ],
+    "fact": "Capitale des Philippines, sur l'île de Luçon.",
+    "map": {
+     "pin": [
+      836.8,
+      235.7
+     ],
+     "kc": "608",
+     "vb": [
+      799.3,
+      212.2,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Manila"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Jakarta",
+    "decoys": [
+     "Surabaya",
+     "Singapour",
+     "Kuala Lumpur"
+    ],
+    "fact": "Capitale de l'Indonésie, sur l'île de Java.",
+    "map": {
+     "pin": [
+      799.9,
+      303.4
+     ],
+     "kc": "360",
+     "vb": [
+      762.4,
+      280,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Addis-Abeba",
+    "decoys": [
+     "Djibouti",
+     "Khartoum",
+     "Kampala"
+    ],
+    "fact": "Capitale de l'Éthiopie, siège de l'Union africaine.",
+    "map": {
+     "pin": [
+      608.6,
+      253.8
+     ],
+     "kc": "231",
+     "vb": [
+      571.1,
+      230.4,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Addis Ababa"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Lagos",
+    "decoys": [
+     "Accra",
+     "Abuja",
+     "Abidjan"
+    ],
+    "fact": "Plus grande ville du Nigeria, sur le golfe de Guinée. La capitale est Abuja.",
+    "map": {
+     "pin": [
+      509.5,
+      262
+     ],
+     "kc": "566",
+     "vb": [
+      472,
+      238.6,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Kinshasa",
+    "decoys": [
+     "Brazzaville",
+     "Luanda",
+     "Lagos"
+    ],
+    "fact": "Capitale de la RD Congo, sur le fleuve Congo, face à Brazzaville.",
+    "map": {
+     "pin": [
+      542.9,
+      297.7
+     ],
+     "kc": "180",
+     "vb": [
+      505.4,
+      274.2,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Antananarivo",
+    "decoys": [
+     "Toamasina",
+     "Dar es Salaam",
+     "Mombasa"
+    ],
+    "fact": "Capitale de Madagascar, sur les hauts plateaux.",
+    "map": {
+     "pin": [
+      631.4,
+      344.7
+     ],
+     "kc": "450",
+     "vb": [
+      593.9,
+      321.3,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Tananarive"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Quito",
+    "decoys": [
+     "Guayaquil",
+     "Bogota",
+     "Medellín"
+    ],
+    "fact": "Capitale de l'Équateur, à environ 2 850 mètres d'altitude.",
+    "map": {
+     "pin": [
+      279.4,
+      283.8
+     ],
+     "kc": "218",
+     "vb": [
+      241.9,
+      260.4,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "La Paz",
+    "decoys": [
+     "Cusco",
+     "Lima",
+     "Asunción"
+    ],
+    "fact": "Siège du gouvernement de la Bolivie, à plus de 3 600 mètres d'altitude.",
+    "map": {
+     "pin": [
+      310.8,
+      336.9
+     ],
+     "kc": "068",
+     "vb": [
+      273.3,
+      313.5,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Paz"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Montevideo",
+    "decoys": [
+     "Buenos Aires",
+     "Córdoba",
+     "Asunción"
+    ],
+    "fact": "Capitale de l'Uruguay, sur le Río de la Plata.",
+    "map": {
+     "pin": [
+      351.3,
+      397.2
+     ],
+     "kc": "858",
+     "vb": [
+      313.8,
+      373.7,
+      75,
+      46.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Achgabat",
+    "decoys": [
+     "Mashhad",
+     "Téhéran",
+     "Samarcande"
+    ],
+    "fact": "Capitale du Turkménistan.",
+    "map": {
+     "pin": [
+      652.8,
+      159.3
+     ],
+     "kc": "795",
+     "vb": [
+      615.3,
+      135.9,
+      75,
+      46.9
+     ]
+    },
+    "accept": [
+     "Ashgabat"
+    ]
+   }
+  ]
+ }
+];
 const THEMES = [
   { id: "jazz", name: "Jazz Club", eyebrow: "Swing, bebop & free", hero: "trumpet", color: "#e0b04f",
     tagline: "Cinq sets de difficulté croissante, de Benny Goodman à Albert Ayler, et des sets par style : manouche, salsa, bossa nova.",
@@ -27677,7 +33512,13 @@ const THEMES = [
     yearLabel: "sorti en", difficulty: true, bars: 4, chip: `4 niveaux · ${MIX.reduce((n, l) => n + l.tracks.length, 0)} manches`, levels: MIX },
   { id: "charts", name: "Top Charts", eyebrow: "Meilleures ventes depuis 1969", hero: "trophy", color: "#f2b134",
     tagline: "Les singles les plus vendus depuis 1969 : monde, États-Unis, Royaume-Uni, France et Europe. Trois niveaux par classement.",
-    yearLabel: "sorti en", difficulty: false, chip: `5 classements · ${CHARTS.reduce((n, l) => n + l.tracks.length, 0)} titres`, levels: CHARTS }
+    yearLabel: "sorti en", difficulty: false, chip: `5 classements · ${CHARTS.reduce((n, l) => n + l.tracks.length, 0)} titres`, levels: CHARTS },
+  { id: "culture", name: "Culture G", eyebrow: "Culture générale · sans musique", hero: "globe", color: "#73c98f",
+    tagline: "Des questions de culture générale tirées d'Open Trivia DB et traduites en français. Trois niveaux de difficulté, numérotés de 1 à 3, et 10 questions par partie.",
+    yearLabel: "", difficulty: false, chip: `3 niveaux · ${CULTURE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CULTURE },
+  { id: "carte", name: "Roi de la carte", eyebrow: "Pays & villes du monde", hero: "pin", color: "#4fb38a",
+    tagline: "Un pays surligné ou une ville épinglée sur la carte : trouve son nom. Trois niveaux pour les pays, trois pour les villes.",
+    yearLabel: "", difficulty: false, chip: `2 épreuves · ${CARTE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CARTE }
 ].filter(th => th.levels.length);
 THEMES.forEach(th => th.levels.forEach(l => l.tracks.forEach(t => { if (t.kind !== "quiz") t.q = `${t.artist.split(" & ")[0]} ${t.title}`; })));
 const PCOLORS = ["#e0b04f", "#5fc4d6"]; // couleur de chaque joueur en Duo
@@ -27805,8 +33646,11 @@ function numbersIn(input) {
   return out;
 }
 const ARTICLE = /^(le|la|les|l|un|une|des|du)\s+/i;
+const GEO_SKIP = new Set(["le", "la", "les", "l", "du", "de", "des", "d"]);
+const geoToks = s => toks(s).filter(x => !GEO_SKIP.has(x));
 function quizMatch(input, t) {
   const ans = String(t.answer).trim();
+  if (t.map) { const inp = geoToks(input); return inp.length > 0 && [ans, ...(t.accept || [])].some(a => { const k = geoToks(a); return k.length > 0 && hasSeq(inp, k); }); }
   if (/^\d+$/.test(ans)) return numbersIn(input).includes(+ans);
   const inp = toks(input).filter(x => !FILLER.has(x) && !["le", "la", "les", "l", "un", "une"].includes(x));
   if (!inp.length) return false;
@@ -28183,6 +34027,7 @@ function mpOnQuestion(qi) {
   M.view = "q"; V.msg = "";
   const q = M.q;
   if (quiz && t.img) getImage(t.img.wiki).then(info => { if (M && M.q === q) { q.img = info; mpRender(); } });
+  if (quiz && t.map && !window.WORLD) loadWorld().then(() => { if (M && M.q === q) mpRender(); });
   const pv = quiz ? Promise.resolve(null) : getPreview(t);
   pv.then(c => { if (M && M.q === q) q.clip = c; });
   mpRender();
@@ -28424,7 +34269,8 @@ function mpRenderQ() {
       <span class="eyebrow">${th.name} · ${quiz ? "Question" : "Morceau"} ${q.qi + 1} sur ${M.order.length}</span>
       <h2>${l.name}</h2>
     </div>
-    ${quiz ? `<section class="quiz-card" aria-labelledby="qq"><span class="eyebrow">Culture générale</span><h3 id="qq">${t.q}</h3>
+    ${quiz ? `<section class="quiz-card" aria-labelledby="qq"><span class="eyebrow">${quizLabel(t)}</span><h3 id="qq">${t.q}</h3>
+      ${t.map ? mapFig(t, !!rev) : ""}
       ${t.img ? (q.img ? `<figure class="qimg"><img src="${q.img.src}" alt="${esc(t.img.clue)}"><figcaption>${rev ? imgCredit(q.img) : "Image : Wikimedia Commons · crédit complet après la réponse"}</figcaption></figure>`
         : q.img === null ? `<p class="clue"><strong>Indice :</strong> ${t.img.clue}</p>` : `<div class="qimg wait">Chargement de l'image…</div>`) : ""}
       <div class="qbar">${timer}</div></section>`
@@ -28435,7 +34281,7 @@ function mpRenderQ() {
     ${typeMode ? `<form class="type-ans ${rev ? (res.ok ? "is-ok" : "is-ko") : canAnswer ? "" : "locked"}" id="type-form" novalidate>
       <label for="type-in">${quiz ? "Ta réponse" : "Quel artiste ? Le nom de famille suffit"}</label>
       <div class="type-row"><input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
-        placeholder="${quiz ? "Pour une personne, le nom de famille suffit" : "Nom de l'artiste ou du groupe"}" value="${esc(q.typed)}" ${canAnswer ? "" : "disabled"} aria-describedby="type-msg">
+        placeholder="${quiz ? quizPh(t) : "Nom de l'artiste ou du groupe"}" value="${esc(q.typed)}" ${canAnswer ? "" : "disabled"} aria-describedby="type-msg">
         ${rev ? "" : micInBtn()}</div>
       <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Entrée pour envoyer, ou le micro. Le premier qui trouve gagne le point."}</p>
     </form>`
@@ -28452,6 +34298,7 @@ function mpRenderQ() {
         <div class="reveal-t"><p class="answer">${t.title} <span>· ${t.artist}${t.year ? ` · ${th.yearLabel} ${t.year}` : ""}</span></p></div></div>`}
       ${t.rank ? `<p class="rank"><span class="mono">N°${t.rank}</span> des ventes depuis 1969 · ${l.groupTitle}</p>` : ""}
       <p class="fact">${t.fact}</p>
+      ${t.src ? `<p class="src">Source : <a href="https://opentdb.com" target="_blank" rel="noopener">${t.src}</a> · CC BY-SA 4.0, traduit de l'anglais</p>` : ""}
       ${t.film || t.context ? `<dl class="notes">${t.film ? `<div><dt>À l'écran</dt><dd>${t.film}</dd></div>` : ""}${t.context ? `<div><dt>Contexte</dt><dd>${t.context}</dd></div>` : ""}</dl>` : ""}
       ${isHost ? `<button class="next" id="next">${q.qi + 1 < M.order.length ? (M.order[q.qi + 1].kind === "quiz" ? "Question suivante →" : "Morceau suivant →") : "Voir le classement →"}</button>`
         : `<p class="mode-line" role="status">L'hôte passe à la suite…</p>`}
@@ -28568,9 +34415,9 @@ function renderTheme(th) {
         <button class="seg-b ${MODE === "qcm" ? "on" : ""}" id="am-qcm" aria-pressed="${MODE === "qcm"}">QCM</button>
         <button class="seg-b ${MODE === "saisie" ? "on" : ""}" id="am-saisie" aria-pressed="${MODE === "saisie"}">Saisie</button>
       </div>
-      <p class="mode-line">${MODE === "saisie"
+      <p class="mode-line">${th.id === "carte" ? (MODE === "saisie" ? "Tape le nom du pays ou de la ville. Une petite faute de frappe passe, plusieurs essais permis." : "Quatre propositions, un seul essai, 20 secondes par question.") : MODE === "saisie"
         ? `Tape le nom de l'artiste : <strong>le nom de famille suffit</strong>, ou le nom du groupe. Le titre seul rapporte la moitié des points.${th.levels.some(l => l.tracks.some(t => t.kind === "quiz")) ? " Pour les questions, tape la réponse : un nombre en chiffres ou en lettres, le nom de famille pour une personne." : ""} 30 secondes, plusieurs essais permis. Records séparés du QCM.`
-        : "Quatre propositions, un seul essai, 20 secondes par morceau."}</p>
+        : `Quatre propositions, un seul essai, 20 secondes par ${th.id === "culture" ? "question" : "morceau"}.`}</p>
     </section>
     ${groupsOf(th).map((g, gi) => g.tiered ? `<section aria-labelledby="sets-h${gi}" class="stack decade-group" style="--lvl:${g.color}">
       <div class="decade-head">
@@ -28581,7 +34428,7 @@ function renderTheme(th) {
         ${g.levels.map(l => {
           const b = best[bkey(th, l)];
           return `<li><button class="set tier" style="--lvl:${l.color}" data-level="${l.id}">
-            <span class="txt"><span class="num">NIVEAU ${l.tier}</span><h3>${TIER_NAMES[l.tier]}</h3><span class="blurb">${l.blurb}</span></span>
+            <span class="txt"><span class="num">${th.id === "culture" ? `${l.tracks.length} questions` : `NIVEAU ${l.tier}`}</span><h3>${th.id === "culture" ? `Niveau ${l.tier}` : TIER_NAMES[l.tier]}</h3><span class="blurb">${l.blurb}</span></span>
             <span class="meta">
               <span class="diff" aria-label="Difficulté ${l.tier} sur 3">${[1,2,3].map(i => `<i class="${i <= l.tier ? "on" : ""}"></i>`).join("")}</span>
               ${b ? `${starStr(starsFor(b.correct, b.total || 5))}<span class="best mono">${b.points} pts</span>` : `<span class="best">Pas encore joué</span>`}
@@ -28650,6 +34497,7 @@ function newQuestion() {
   renderGame();
   prefetch(S.order[S.qi + 1], true);
   if (quiz) {
+    if (t.map) { if (window.WORLD) beginTimer("", true); else loadWorld().then(() => { if (token === S.token && S.phase === "loading") beginTimer("", true); }); return; }
     if (!t.img) { beginTimer("", true); return; }
     const done = info => { if (token !== S.token || S.phase !== "loading") return; S.img = info; beginTimer("", true); };
     if (IMG_CACHE.has(t.img.wiki)) { done(IMG_CACHE.get(t.img.wiki)); return; }
@@ -28738,7 +34586,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "28/11/2026 à 19h41";
+const APP_VERSION = "29/11/2026 à 22h55";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
@@ -28952,6 +34800,34 @@ function focusPlay() {
   const p = document.getElementById("play"); if (p && !p.disabled) p.focus();
 }
 
+/* Roi de la carte : le fond du monde (carte-monde.js) se charge à la demande, une seule fois. */
+let WORLD_P = null;
+function loadWorld() {
+  if (window.WORLD) return Promise.resolve(window.WORLD);
+  if (!WORLD_P) WORLD_P = new Promise(res => {
+    const sc = document.createElement("script"); sc.src = "carte-monde.js";
+    sc.onload = () => res(window.WORLD || null); sc.onerror = () => { WORLD_P = null; res(null); };
+    document.head.appendChild(sc);
+  });
+  return WORLD_P;
+}
+const MAP_CREDIT = `Carte : <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · domaine public`;
+function mapFig(t, answered) {
+  const m = t.map, W = window.WORLD;
+  if (!W) return `<div class="qmap wait">Chargement de la carte…</div>`;
+  const [x, y, w, h] = m.vb, sw = (w / 420).toFixed(3);
+  const hi = m.k || (answered ? m.kc : null);
+  const paths = Object.entries(W.c).filter(([, c]) => !(c.b[2] < x || c.b[0] > x + w || c.b[3] < y || c.b[1] > y + h))
+    .map(([k, c]) => `<path d="${c.d}"${k === hi ? ` class="${m.k ? "hi" : "hi soft"}"` : ""}/>`).join("");
+  const ring = m.ring ? `<circle class="ring" cx="${m.ring[0]}" cy="${m.ring[1]}" r="${m.ring[2]}" stroke-width="${sw * 2.5}"/>` : "";
+  const pin = m.pin ? `<circle class="pin-halo" cx="${m.pin[0]}" cy="${m.pin[1]}" r="${(w / 28).toFixed(2)}"/><circle class="pin" cx="${m.pin[0]}" cy="${m.pin[1]}" r="${(w / 70).toFixed(2)}" stroke-width="${sw * 2}"/>` : "";
+  const alt = m.k ? "Carte : un pays est surligné." : "Carte : une ville est marquée d'un point.";
+  return `<figure class="qmap"><svg viewBox="${m.vb.join(" ")}" role="img" aria-label="${alt}" preserveAspectRatio="xMidYMid slice">
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" class="sea"/><g stroke-width="${sw}">${paths}</g>${ring}${pin}</svg>
+    <figcaption>${MAP_CREDIT}</figcaption></figure>`;
+}
+const quizLabel = t => t.map ? "Roi de la carte" : "Culture générale";
+const quizPh = t => t.map ? (t.map.pin ? "Nom de la ville" : "Nom du pays") : "Pour une personne, le nom de famille suffit";
 const imgCredit = im => `Image : ${esc(im.author)} · ${esc(im.license)} · <a href="${im.page}" target="_blank" rel="noopener">Wikimedia Commons</a>${im.article ? ` · <a href="${im.article}" target="_blank" rel="noopener">article Wikipédia</a>` : ""}`;
 const itemLine = t => t.kind === "quiz" ? `${t.q} <span>· ${t.answer}</span>` : `${t.title} <span>· ${t.artist}${t.year ? ` (${t.year})` : ""}</span>`;
 
@@ -28995,8 +34871,9 @@ function renderGame() {
     ${S.players && !answered ? `<div class="turn" role="status"><span class="turn-dot" aria-hidden="true"></span><span class="turn-lbl">C'est au tour de</span><strong>${esc(S.players[turn].name)}</strong></div>` : ""}
     ${quiz ? `
     <section class="quiz-card ${S.players ? "duo" : ""}" aria-labelledby="qq">
-      <span class="eyebrow">Culture générale</span>
+      <span class="eyebrow">${quizLabel(t)}</span>
       <h3 id="qq">${t.q}</h3>
+      ${t.map ? mapFig(t, answered) : ""}
       ${t.img ? (S.img
         ? `<figure class="qimg"><img src="${S.img.src}" alt="${esc(t.img.clue)}"><figcaption>${answered ? imgCredit(S.img) : "Image : Wikimedia Commons · crédit complet après la réponse"}</figcaption></figure>`
         : S.img === null ? `<p class="clue"><strong>Indice :</strong> ${t.img.clue}</p>`
@@ -29021,7 +34898,7 @@ function renderGame() {
       <label for="type-in">${quiz ? "Ta réponse" : "Quel artiste ? Le nom de famille suffit"}</label>
       <div class="type-row">
         <input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
-          placeholder="${quiz ? "Pour une personne, le nom de famille suffit" : "Nom de l'artiste ou du groupe"}" value="${esc(S.typed || "")}" ${answered ? "disabled" : ""} aria-describedby="type-msg">
+          placeholder="${quiz ? quizPh(t) : "Nom de l'artiste ou du groupe"}" value="${esc(S.typed || "")}" ${answered ? "disabled" : ""} aria-describedby="type-msg">
         ${answered ? "" : micInBtn()}
       </div>
       <div class="type-foot">
@@ -29053,6 +34930,7 @@ function renderGame() {
         </div>`}
         ${t.rank ? `<p class="rank"><span class="mono">N°${t.rank}</span> des ventes depuis 1969 · ${l.groupTitle}</p>` : ""}
         <p class="fact">${t.fact}</p>
+        ${t.src ? `<p class="src">Source : <a href="https://opentdb.com" target="_blank" rel="noopener">${t.src}</a> · CC BY-SA 4.0, traduit de l'anglais</p>` : ""}
         ${t.film || t.context ? `<dl class="notes">
           ${t.film ? `<div><dt>À l'écran</dt><dd>${t.film}</dd></div>` : ""}
           ${t.context ? `<div><dt>Contexte</dt><dd>${t.context}</dd></div>` : ""}
