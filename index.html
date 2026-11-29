@@ -15842,6 +15842,12 @@ Object.assign(ART, {
     <ellipse cx="60" cy="60" rx="16" ry="38" fill="none" stroke="#f3e6c8" stroke-width="1.5" opacity=".45"/>
     <path d="M60 100 L60 110 M44 112 L76 112" stroke="#e0b04f" stroke-width="5" stroke-linecap="round"/>
     <path d="M92 14 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#e0b04f"/></svg>`,
+  capitale: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <rect x="26" y="92" width="68" height="8" rx="2" fill="#a8a0ba"/><rect x="32" y="56" width="56" height="6" rx="2" fill="#f3e6c8"/>
+    <rect x="36" y="62" width="7" height="30" fill="#f3e6c8"/><rect x="50" y="62" width="7" height="30" fill="#f3e6c8"/>
+    <rect x="63" y="62" width="7" height="30" fill="#f3e6c8"/><rect x="77" y="62" width="7" height="30" fill="#f3e6c8"/>
+    <path d="M38 56 Q60 22 82 56 Z" fill="${c}"/><rect x="59" y="12" width="2.5" height="22" fill="#e0b04f"/>
+    <path d="M61.5 12 L78 17 L61.5 22 Z" fill="#e0b04f"/></svg>`,
   pin: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <path d="M18 34 L46 24 L74 34 L102 24 L102 90 L74 100 L46 90 L18 100 Z" fill="#f3e6c8"/>
     <path d="M46 24 L46 90 M74 34 L74 100" stroke="#a8a0ba" stroke-width="2"/>
@@ -29257,643 +29263,9 @@ const CULTURE = [
 /* Roi de la carte : niveaux générés depuis Natural Earth (domaine public). map.k = pays surligné, map.pin = ville, map.vb = cadrage. */
 const CARTE = [
  {
-  "id": 1,
+  "id": 11,
   "name": "Les pays · Facile",
   "tier": 1,
-  "decadeKey": "pays",
-  "groupTitle": "Les pays",
-  "decade": "90 pays",
-  "groupBlurb": "Un pays est surligné en or : trouve son nom.",
-  "source": {
-   "url": "https://www.naturalearthdata.com/",
-   "label": "Natural Earth (domaine public)"
-  },
-  "instrument": "mapglobe",
-  "color": "#4fb38a",
-  "blurb": "Les grands pays et l'Europe de l'Ouest.",
-  "tracks": [
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "France",
-    "decoys": [
-     "Belgique",
-     "Suisse",
-     "Pays-Bas"
-    ],
-    "fact": "Capitale : Paris. Frontières terrestres avec : Allemagne, Andorre, Belgique, Brésil, Espagne, Italie, Luxembourg, Monaco, Suisse, Suriname.",
-    "map": {
-     "k": "250",
-     "vb": [
-      466.4,
-      107.6,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Espagne",
-    "decoys": [
-     "Portugal",
-     "France",
-     "Suisse"
-    ],
-    "fact": "Capitale : Madrid. Frontières terrestres avec : Andorre, France, Portugal.",
-    "map": {
-     "k": "724",
-     "vb": [
-      452.4,
-      128,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Italie",
-    "decoys": [
-     "Croatie",
-     "Autriche",
-     "Suisse"
-    ],
-    "fact": "Capitale : Rome. Frontières terrestres avec : Autriche, France, Saint-Marin, Slovénie, Suisse, Vatican.",
-    "map": {
-     "k": "380",
-     "vb": [
-      489.3,
-      119.7,
-      86,
-      53.8
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Allemagne",
-    "decoys": [
-     "Autriche",
-     "Pays-Bas",
-     "Tchéquie"
-    ],
-    "fact": "Capitale : Berlin. Frontières terrestres avec : Autriche, Belgique, Danemark, France, Luxembourg, Pays-Bas, Pologne, Suisse, Tchéquie.",
-    "map": {
-     "k": "276",
-     "vb": [
-      485.5,
-      92.2,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Royaume-Uni",
-    "decoys": [
-     "Irlande",
-     "Pays-Bas",
-     "Belgique"
-    ],
-    "fact": "Capitale : Londres. Frontières terrestres avec : Irlande.",
-    "map": {
-     "k": "826",
-     "vb": [
-      452.4,
-      82.2,
-      80,
-      50
-     ]
-    },
-    "accept": [
-     "Angleterre",
-     "Grande-Bretagne",
-     "UK"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Portugal",
-    "decoys": [
-     "Espagne",
-     "France",
-     "Maroc"
-    ],
-    "fact": "Capitale : Lisbonne. Frontières terrestres avec : Espagne.",
-    "map": {
-     "k": "620",
-     "vb": [
-      439.6,
-      129,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Grèce",
-    "decoys": [
-     "Roumanie",
-     "Croatie",
-     "Turquie"
-    ],
-    "fact": "Capitale : Athènes. Frontières terrestres avec : Albanie, Bulgarie, Macédoine du Nord, Turquie.",
-    "map": {
-     "k": "300",
-     "vb": [
-      523.1,
-      133,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Irlande",
-    "decoys": [
-     "Royaume-Uni",
-     "Belgique",
-     "Pays-Bas"
-    ],
-    "fact": "Capitale : Dublin. Frontières terrestres avec : Royaume-Uni.",
-    "map": {
-     "k": "372",
-     "vb": [
-      440.1,
-      84.9,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Norvège",
-    "decoys": [
-     "Suède",
-     "Finlande",
-     "Danemark"
-    ],
-    "fact": "Capitale : Oslo. Frontières terrestres avec : Finlande, Russie, Suède.",
-    "map": {
-     "k": "578",
-     "vb": [
-      460.2,
-      16.4,
-      156.5,
-      97.8
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Suède",
-    "decoys": [
-     "Norvège",
-     "Finlande",
-     "Danemark"
-    ],
-    "fact": "Capitale : Stockholm. Frontières terrestres avec : Finlande, Norvège.",
-    "map": {
-     "k": "752",
-     "vb": [
-      488.4,
-      52,
-      102.3,
-      63.9
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Finlande",
-    "decoys": [
-     "Suède",
-     "Norvège",
-     "Danemark"
-    ],
-    "fact": "Capitale : Helsinki. Frontières terrestres avec : Norvège, Russie, Suède.",
-    "map": {
-     "k": "246",
-     "vb": [
-      517.5,
-      50.8,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Pologne",
-    "decoys": [
-     "Tchéquie",
-     "Hongrie",
-     "Autriche"
-    ],
-    "fact": "Capitale : Varsovie. Frontières terrestres avec : Allemagne, Biélorussie, Lituanie, Russie, Slovaquie, Tchéquie, Ukraine.",
-    "map": {
-     "k": "616",
-     "vb": [
-      506.7,
-      89.6,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Islande",
-    "decoys": [
-     "Irlande",
-     "Royaume-Uni",
-     "Pays-Bas"
-    ],
-    "fact": "Capitale : Reykjavik. Aucune frontière terrestre.",
-    "map": {
-     "k": "352",
-     "vb": [
-      418.1,
-      50.5,
-      80,
-      50
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Turquie",
-    "decoys": [
-     "Grèce",
-     "Irak",
-     "Ukraine"
-    ],
-    "fact": "Capitale : Ankara. Frontières terrestres avec : Arménie, Azerbaïdjan, Bulgarie, Géorgie, Grèce, Irak, Iran, Syrie.",
-    "map": {
-     "k": "792",
-     "vb": [
-      552.3,
-      130.9,
-      80.3,
-      50.2
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Russie",
-    "decoys": [
-     "Mongolie",
-     "Chine",
-     "Kazakhstan"
-    ],
-    "fact": "Capitale : Moscou. Frontières terrestres avec : Azerbaïdjan, Biélorussie, Chine, Corée du Nord, Estonie, Finlande, Géorgie, Kazakhstan, Lettonie, Lituanie, Mongolie, Norvège, Pologne, Ukraine.",
-    "map": {
-     "k": "643",
-     "vb": [
-      429,
-      -111.1,
-      659.5,
-      412.2
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "États-Unis",
-    "decoys": [
-     "Mexique",
-     "Cuba",
-     "Canada"
-    ],
-    "fact": "Capitale : Washington. Frontières terrestres avec : Canada, Mexique.",
-    "map": {
-     "k": "840",
-     "vb": [
-      104.2,
-      73.1,
-      287,
-      179.4
-     ]
-    },
-    "accept": [
-     "USA",
-     "Etats Unis d'Amerique",
-     "Amerique"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Canada",
-    "decoys": [
-     "États-Unis",
-     "Cuba",
-     "Mexique"
-    ],
-    "fact": "Capitale : Ottawa. Frontières terrestres avec : États-Unis.",
-    "map": {
-     "k": "124",
-     "vb": [
-      112.7,
-      -17.5,
-      338.1,
-      211.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Mexique",
-    "decoys": [
-     "États-Unis",
-     "Cuba",
-     "Colombie"
-    ],
-    "fact": "Capitale : Mexico. Frontières terrestres avec : Belize, États-Unis, Guatemala.",
-    "map": {
-     "k": "484",
-     "vb": [
-      148.1,
-      158.6,
-      152.2,
-      95.1
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Brésil",
-    "decoys": [
-     "Pérou",
-     "Argentine",
-     "Chili"
-    ],
-    "fact": "Capitale : Brasília. Frontières terrestres avec : Argentine, Bolivie, Colombie, France, Guyana, Paraguay, Pérou, Suriname, Uruguay, Venezuela.",
-    "map": {
-     "k": "076",
-     "vb": [
-      184.5,
-      227.9,
-      325.8,
-      203.6
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Argentine",
-    "decoys": [
-     "Chili",
-     "Brésil",
-     "Pérou"
-    ],
-    "fact": "Capitale : Buenos Aires. Frontières terrestres avec : Bolivie, Brésil, Chili, Paraguay, Uruguay.",
-    "map": {
-     "k": "032",
-     "vb": [
-      205.8,
-      324.6,
-      253.4,
-      158.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Chili",
-    "decoys": [
-     "Argentine",
-     "Brésil",
-     "Pérou"
-    ],
-    "fact": "Capitale : Santiago. Frontières terrestres avec : Argentine, Bolivie, Pérou.",
-    "map": {
-     "k": "152",
-     "vb": [
-      165.8,
-      304,
-      309.5,
-      193.4
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Égypte",
-    "decoys": [
-     "Irak",
-     "Arabie saoudite",
-     "Turquie"
-    ],
-    "fact": "Capitale : Le Caire. Frontières terrestres avec : Israël, Libye, Palestine, Soudan.",
-    "map": {
-     "k": "818",
-     "vb": [
-      543.4,
-      170.4,
-      81,
-      50.6
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Maroc",
-    "decoys": [
-     "Algérie",
-     "Portugal",
-     "Espagne"
-    ],
-    "fact": "Capitale : Rabat. Frontières terrestres avec : Algérie, Sahara occidental.",
-    "map": {
-     "k": "504",
-     "vb": [
-      414.4,
-      151.6,
-      121.6,
-      76
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Afrique du Sud",
-    "decoys": [
-     "Madagascar",
-     "RD Congo",
-     "Kenya"
-    ],
-    "fact": "Capitale : Pretoria (siège du gouvernement). Frontières terrestres avec : Botswana, Eswatini, Lesotho, Mozambique, Namibie, Zimbabwe.",
-    "map": {
-     "k": "710",
-     "vb": [
-      513.9,
-      343,
-      106,
-      66.2
-     ]
-    },
-    "accept": [
-     "Afrique du Sud"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Madagascar",
-    "decoys": [
-     "Kenya",
-     "Afrique du Sud",
-     "RD Congo"
-    ],
-    "fact": "Capitale : Antananarivo. Aucune frontière terrestre.",
-    "map": {
-     "k": "450",
-     "vb": [
-      573.2,
-      309.3,
-      112.8,
-      70.5
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Inde",
-    "decoys": [
-     "Pakistan",
-     "Chine",
-     "Thaïlande"
-    ],
-    "fact": "Capitale : New Delhi. Frontières terrestres avec : Bangladesh, Bhoutan, Birmanie, Chine, Népal, Pakistan.",
-    "map": {
-     "k": "356",
-     "vb": [
-      610.4,
-      140.4,
-      229.4,
-      143.4
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Chine",
-    "decoys": [
-     "Mongolie",
-     "Inde",
-     "Russie"
-    ],
-    "fact": "Capitale : Pékin. Frontières terrestres avec : Afghanistan, Bhoutan, Birmanie, Corée du Nord, Inde, Kazakhstan, Kirghizistan, Laos, Mongolie, Népal, Pakistan, Russie, Tadjikistan, Viêt Nam.",
-    "map": {
-     "k": "156",
-     "vb": [
-      626.3,
-      77.1,
-      275.8,
-      172.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Japon",
-    "decoys": [
-     "Corée du Sud",
-     "Philippines",
-     "Viêt Nam"
-    ],
-    "fact": "Capitale : Tokyo. Aucune frontière terrestre.",
-    "map": {
-     "k": "392",
-     "vb": [
-      777.8,
-      115.8,
-      162,
-      101.2
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Australie",
-    "decoys": [
-     "Indonésie",
-     "Nouvelle-Zélande",
-     "Philippines"
-    ],
-    "fact": "Capitale : Canberra. Aucune frontière terrestre.",
-    "map": {
-     "k": "036",
-     "vb": [
-      742.1,
-      290.2,
-      238,
-      148.7
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quel est ce pays ?",
-    "answer": "Nouvelle-Zélande",
-    "decoys": [
-     "Australie",
-     "Indonésie",
-     "Philippines"
-    ],
-    "fact": "Capitale : Wellington. Aucune frontière terrestre.",
-    "map": {
-     "k": "554",
-     "vb": [
-      890.3,
-      383.2,
-      106.4,
-      66.5
-     ]
-    },
-    "accept": [
-     "Nouvelle Zelande"
-    ]
-   }
-  ]
- },
- {
-  "id": 2,
-  "name": "Les pays · Moyen",
-  "tier": 2,
   "decadeKey": "pays",
   "groupTitle": "Les pays",
   "decade": "90 pays",
@@ -29919,10 +29291,15 @@ const CARTE = [
     "map": {
      "k": "056",
      "vb": [
-      470.9,
-      94,
-      80,
-      50
+      390.9,
+      44,
+      240,
+      150
+     ],
+     "ring": [
+      510.9,
+      119,
+      7.7
      ]
     }
    },
@@ -29939,10 +29316,15 @@ const CARTE = [
     "map": {
      "k": "528",
      "vb": [
-      472.8,
-      89,
-      80,
-      50
+      392.8,
+      39,
+      240,
+      150
+     ],
+     "ring": [
+      512.8,
+      114,
+      7.6
      ]
     },
     "accept": [
@@ -29962,10 +29344,15 @@ const CARTE = [
     "map": {
      "k": "756",
      "vb": [
-      480.6,
-      105.7,
-      80,
-      50
+      400.6,
+      55.7,
+      240,
+      150
+     ],
+     "ring": [
+      520.6,
+      130.7,
+      8.6
      ]
     }
    },
@@ -29982,10 +29369,10 @@ const CARTE = [
     "map": {
      "k": "040",
      "vb": [
-      493.3,
-      102.8,
-      80,
-      50
+      413.3,
+      52.8,
+      240,
+      150
      ]
     }
    },
@@ -30002,10 +29389,10 @@ const CARTE = [
     "map": {
      "k": "208",
      "vb": [
-      487.7,
-      76.4,
-      80,
-      50
+      407.7,
+      26.4,
+      240,
+      150
      ]
     }
    },
@@ -30022,10 +29409,10 @@ const CARTE = [
     "map": {
      "k": "203",
      "vb": [
-      498.1,
-      96.2,
-      80,
-      50
+      418.1,
+      46.2,
+      240,
+      150
      ]
     },
     "accept": [
@@ -30045,10 +29432,10 @@ const CARTE = [
     "map": {
      "k": "348",
      "vb": [
-      508.7,
-      104.6,
-      80,
-      50
+      428.7,
+      54.6,
+      240,
+      150
      ]
     }
    },
@@ -30065,10 +29452,10 @@ const CARTE = [
     "map": {
      "k": "642",
      "vb": [
-      523.1,
-      108.4,
-      80,
-      50
+      443.1,
+      58.4,
+      240,
+      150
      ]
     }
    },
@@ -30085,10 +29472,10 @@ const CARTE = [
     "map": {
      "k": "804",
      "vb": [
-      537.2,
-      99.5,
-      80,
-      50
+      457.2,
+      49.5,
+      240,
+      150
      ]
     }
    },
@@ -30105,10 +29492,10 @@ const CARTE = [
     "map": {
      "k": "191",
      "vb": [
-      501.6,
-      113.1,
-      80,
-      50
+      421.6,
+      63.1,
+      240,
+      150
      ]
     }
    },
@@ -30125,10 +29512,10 @@ const CARTE = [
     "map": {
      "k": "012",
      "vb": [
-      428.8,
-      144.3,
-      151.7,
-      94.8
+      384.6,
+      116.7,
+      240,
+      150
      ]
     }
    },
@@ -30145,10 +29532,10 @@ const CARTE = [
     "map": {
      "k": "788",
      "vb": [
-      485.4,
-      147.9,
-      80,
-      50
+      405.4,
+      97.9,
+      240,
+      150
      ]
     }
    },
@@ -30165,10 +29552,10 @@ const CARTE = [
     "map": {
      "k": "566",
      "vb": [
-      484.2,
-      228.7,
-      80,
-      50
+      404.2,
+      178.7,
+      240,
+      150
      ]
     }
    },
@@ -30185,10 +29572,10 @@ const CARTE = [
     "map": {
      "k": "404",
      "vb": [
-      564.1,
-      255.4,
-      84.8,
-      53
+      486.5,
+      206.9,
+      240,
+      150
      ]
     }
    },
@@ -30205,10 +29592,10 @@ const CARTE = [
     "map": {
      "k": "231",
      "vb": [
-      566,
-      223.7,
-      95,
-      59.4
+      493.5,
+      178.4,
+      240,
+      150
      ]
     }
    },
@@ -30225,10 +29612,10 @@ const CARTE = [
     "map": {
      "k": "180",
      "vb": [
-      482.9,
-      247.6,
-      156.4,
-      97.7
+      441.1,
+      221.5,
+      240,
+      150
      ]
     },
     "accept": [
@@ -30250,10 +29637,10 @@ const CARTE = [
     "map": {
      "k": "682",
      "vb": [
-      557.3,
-      162.9,
-      132,
-      82.5
+      503.3,
+      129.1,
+      240,
+      150
      ]
     },
     "accept": [
@@ -30273,10 +29660,10 @@ const CARTE = [
     "map": {
      "k": "364",
      "vb": [
-      581.8,
-      139,
-      122.8,
-      76.8
+      523.2,
+      102.4,
+      240,
+      150
      ]
     }
    },
@@ -30293,10 +29680,10 @@ const CARTE = [
     "map": {
      "k": "368",
      "vb": [
-      577,
-      149.8,
-      80,
-      50
+      497,
+      99.8,
+      240,
+      150
      ]
     }
    },
@@ -30313,10 +29700,10 @@ const CARTE = [
     "map": {
      "k": "586",
      "vb": [
-      628.2,
-      149.2,
-      111.3,
-      69.6
+      563.9,
+      109,
+      240,
+      150
      ]
     }
    },
@@ -30333,10 +29720,10 @@ const CARTE = [
     "map": {
      "k": "764",
      "vb": [
-      719.9,
-      202.2,
-      123.4,
-      77.2
+      661.6,
+      165.8,
+      240,
+      150
      ]
     }
    },
@@ -30353,10 +29740,10 @@ const CARTE = [
     "map": {
      "k": "704",
      "vb": [
-      731.3,
-      192.6,
-      123.3,
-      77.1
+      673,
+      156.2,
+      240,
+      150
      ]
     },
     "accept": [
@@ -30376,10 +29763,10 @@ const CARTE = [
     "map": {
      "k": "360",
      "vb": [
-      728.7,
-      227.4,
-      206.3,
-      128.9
+      677.1,
+      195.1,
+      309.4,
+      193.4
      ]
     }
    },
@@ -30396,10 +29783,10 @@ const CARTE = [
     "map": {
      "k": "608",
      "vb": [
-      785,
-      209.3,
-      113.1,
-      70.7
+      721.5,
+      169.7,
+      240,
+      150
      ]
     }
    },
@@ -30416,10 +29803,10 @@ const CARTE = [
     "map": {
      "k": "410",
      "vb": [
-      796.7,
-      141,
-      80,
-      50
+      716.7,
+      91,
+      240,
+      150
      ]
     },
     "accept": [
@@ -30439,10 +29826,10 @@ const CARTE = [
     "map": {
      "k": "496",
      "vb": [
-      692.4,
-      88.9,
-      133.7,
-      83.5
+      639.2,
+      55.7,
+      240,
+      150
      ]
     }
    },
@@ -30459,10 +29846,10 @@ const CARTE = [
     "map": {
      "k": "398",
      "vb": [
-      585.5,
-      76.9,
-      161,
-      100.6
+      545.3,
+      51.8,
+      241.5,
+      150.9
      ]
     }
    },
@@ -30479,10 +29866,10 @@ const CARTE = [
     "map": {
      "k": "604",
      "vb": [
-      213.8,
-      265.5,
-      152.7,
-      95.4
+      170.2,
+      238.2,
+      240,
+      150
      ]
     }
    },
@@ -30499,10 +29886,10 @@ const CARTE = [
     "map": {
      "k": "170",
      "vb": [
-      225.4,
-      226.5,
-      138.9,
-      86.8
+      174.9,
+      194.9,
+      240,
+      150
      ]
     }
    },
@@ -30519,19 +29906,19 @@ const CARTE = [
     "map": {
      "k": "192",
      "vb": [
-      241.1,
-      188.1,
-      80,
-      50
+      161.1,
+      138.1,
+      240,
+      150
      ]
     }
    }
   ]
  },
  {
-  "id": 3,
-  "name": "Les pays · Difficile",
-  "tier": 3,
+  "id": 12,
+  "name": "Les pays · Moyen",
+  "tier": 2,
   "decadeKey": "pays",
   "groupTitle": "Les pays",
   "decade": "90 pays",
@@ -30557,10 +29944,15 @@ const CARTE = [
     "map": {
      "k": "705",
      "vb": [
-      500.1,
-      109.4,
-      75,
-      46.9
+      427.6,
+      64,
+      220,
+      137.5
+     ],
+     "ring": [
+      537.6,
+      132.8,
+      6.9
      ]
     }
    },
@@ -30577,10 +29969,10 @@ const CARTE = [
     "map": {
      "k": "703",
      "vb": [
-      511.4,
-      101.3,
-      75,
-      46.9
+      438.9,
+      56,
+      220,
+      137.5
      ]
     }
    },
@@ -30597,10 +29989,15 @@ const CARTE = [
     "map": {
      "k": "498",
      "vb": [
-      533.5,
-      106.8,
-      75,
-      46.9
+      461,
+      61.4,
+      220,
+      137.5
+     ],
+     "ring": [
+      571,
+      130.2,
+      7.8
      ]
     }
    },
@@ -30617,10 +30014,15 @@ const CARTE = [
     "map": {
      "k": "807",
      "vb": [
-      518.5,
-      124,
-      75,
-      46.9
+      446,
+      78.7,
+      220,
+      137.5
+     ],
+     "ring": [
+      556,
+      147.4,
+      6.3
      ]
     },
     "accept": [
@@ -30640,10 +30042,15 @@ const CARTE = [
     "map": {
      "k": "008",
      "vb": [
-      514.5,
-      125.5,
-      75,
-      46.9
+      442,
+      80.1,
+      220,
+      137.5
+     ],
+     "ring": [
+      552,
+      148.9,
+      7.9
      ]
     }
    },
@@ -30660,10 +30067,10 @@ const CARTE = [
     "map": {
      "k": "440",
      "vb": [
-      519.3,
-      81.1,
-      75,
-      46.9
+      446.8,
+      35.8,
+      220,
+      137.5
      ]
     }
    },
@@ -30680,10 +30087,10 @@ const CARTE = [
     "map": {
      "k": "428",
      "vb": [
-      520.7,
-      75.9,
-      75,
-      46.9
+      448.2,
+      30.6,
+      220,
+      137.5
      ]
     }
    },
@@ -30700,10 +30107,10 @@ const CARTE = [
     "map": {
      "k": "233",
      "vb": [
-      520.5,
-      70.7,
-      75,
-      46.9
+      448,
+      25.4,
+      220,
+      137.5
      ]
     }
    },
@@ -30720,15 +30127,15 @@ const CARTE = [
     "map": {
      "k": "442",
      "vb": [
-      477.6,
-      97.7,
-      75,
-      46.9
+      405.1,
+      52.4,
+      220,
+      137.5
      ],
      "ring": [
       515.1,
       121.2,
-      3.6
+      5.5
      ]
     }
    },
@@ -30745,10 +30152,10 @@ const CARTE = [
     "map": {
      "k": "268",
      "vb": [
-      573.7,
-      121.7,
-      75,
-      46.9
+      501.2,
+      76.4,
+      220,
+      137.5
      ]
     }
    },
@@ -30765,10 +30172,15 @@ const CARTE = [
     "map": {
      "k": "051",
      "vb": [
-      579.2,
-      128.9,
-      75,
-      46.9
+      506.7,
+      83.6,
+      220,
+      137.5
+     ],
+     "ring": [
+      616.7,
+      152.4,
+      7.6
      ]
     }
    },
@@ -30785,10 +30197,10 @@ const CARTE = [
     "map": {
      "k": "031",
      "vb": [
-      585.8,
-      128.7,
-      75,
-      46.9
+      513.3,
+      83.4,
+      220,
+      137.5
      ]
     }
    },
@@ -30805,10 +30217,10 @@ const CARTE = [
     "map": {
      "k": "860",
      "vb": [
-      627.6,
-      124.6,
-      75.6,
-      47.2
+      555.4,
+      79.5,
+      220,
+      137.5
      ]
     }
    },
@@ -30825,10 +30237,10 @@ const CARTE = [
     "map": {
      "k": "795",
      "vb": [
-      617.3,
-      132.6,
-      75,
-      46.9
+      544.8,
+      87.2,
+      220,
+      137.5
      ]
     }
    },
@@ -30845,10 +30257,10 @@ const CARTE = [
     "map": {
      "k": "417",
      "vb": [
-      655.5,
-      125.2,
-      75,
-      46.9
+      583,
+      79.9,
+      220,
+      137.5
      ]
     }
    },
@@ -30865,10 +30277,10 @@ const CARTE = [
     "map": {
      "k": "762",
      "vb": [
-      648.7,
-      132.9,
-      75,
-      46.9
+      576.2,
+      87.6,
+      220,
+      137.5
      ]
     }
    },
@@ -30885,10 +30297,10 @@ const CARTE = [
     "map": {
      "k": "418",
      "vb": [
-      750.3,
-      200.4,
-      75,
-      46.9
+      677.8,
+      155.1,
+      220,
+      137.5
      ]
     }
    },
@@ -30905,10 +30317,10 @@ const CARTE = [
     "map": {
      "k": "116",
      "vb": [
-      755.3,
-      218.9,
-      75,
-      46.9
+      682.8,
+      173.6,
+      220,
+      137.5
      ]
     }
    },
@@ -30925,10 +30337,15 @@ const CARTE = [
     "map": {
      "k": "064",
      "vb": [
-      707.9,
-      170,
-      75,
-      46.9
+      635.4,
+      124.7,
+      220,
+      137.5
+     ],
+     "ring": [
+      745.4,
+      193.5,
+      7.6
      ]
     }
    },
@@ -30945,10 +30362,10 @@ const CARTE = [
     "map": {
      "k": "524",
      "vb": [
-      690.4,
-      167.2,
-      75,
-      46.9
+      617.9,
+      121.9,
+      220,
+      137.5
      ]
     }
    },
@@ -30965,10 +30382,10 @@ const CARTE = [
     "map": {
      "k": "050",
      "vb": [
-      709.9,
-      182.6,
-      75,
-      46.9
+      637.4,
+      137.2,
+      220,
+      137.5
      ]
     }
    },
@@ -30985,10 +30402,10 @@ const CARTE = [
     "map": {
      "k": "854",
      "vb": [
-      458.1,
-      219.9,
-      75,
-      46.9
+      385.6,
+      174.6,
+      220,
+      137.5
      ]
     }
    },
@@ -31005,10 +30422,10 @@ const CARTE = [
     "map": {
      "k": "204",
      "vb": [
-      468.9,
-      229.5,
-      75,
-      46.9
+      396.4,
+      184.2,
+      220,
+      137.5
      ]
     }
    },
@@ -31025,10 +30442,10 @@ const CARTE = [
     "map": {
      "k": "768",
      "vb": [
-      464.9,
-      231.8,
-      75,
-      46.9
+      392.4,
+      186.5,
+      220,
+      137.5
      ]
     }
    },
@@ -31045,10 +30462,10 @@ const CARTE = [
     "map": {
      "k": "454",
      "vb": [
-      558,
-      303,
-      75,
-      46.9
+      485.5,
+      257.6,
+      220,
+      137.5
      ]
     }
    },
@@ -31065,15 +30482,15 @@ const CARTE = [
     "map": {
      "k": "646",
      "vb": [
-      546.5,
-      266.1,
-      75,
-      46.9
+      474,
+      220.8,
+      220,
+      137.5
      ],
      "ring": [
       584,
       289.5,
-      5.3
+      5.8
      ]
     }
    },
@@ -31090,10 +30507,10 @@ const CARTE = [
     "map": {
      "k": "232",
      "vb": [
-      573.3,
-      210.3,
-      75,
-      46.9
+      500.8,
+      165,
+      220,
+      137.5
      ]
     }
    },
@@ -31110,10 +30527,10 @@ const CARTE = [
     "map": {
      "k": "328",
      "vb": [
-      296.9,
-      243.9,
-      75,
-      46.9
+      224.4,
+      198.6,
+      220,
+      137.5
      ]
     }
    },
@@ -31130,10 +30547,10 @@ const CARTE = [
     "map": {
      "k": "600",
      "vb": [
-      302.3,
-      336.1,
-      75,
-      46.9
+      229.8,
+      290.8,
+      220,
+      137.5
      ]
     }
    },
@@ -31150,788 +30567,2811 @@ const CARTE = [
     "map": {
      "k": "858",
      "vb": [
-      313.8,
-      365.9,
-      75,
-      46.9
+      241.3,
+      320.6,
+      220,
+      137.5
      ]
     }
    }
   ]
  },
  {
-  "id": 4,
-  "name": "Les villes · Facile",
-  "tier": 1,
-  "decadeKey": "villes",
-  "groupTitle": "Les villes",
-  "decade": "90 villes",
-  "groupBlurb": "Une épingle marque une ville : trouve laquelle.",
+  "id": 13,
+  "name": "Les pays · Difficile",
+  "tier": 3,
+  "decadeKey": "pays",
+  "groupTitle": "Les pays",
+  "decade": "90 pays",
+  "groupBlurb": "Un pays est surligné en or : trouve son nom.",
   "source": {
    "url": "https://www.naturalearthdata.com/",
    "label": "Natural Earth (domaine public)"
   },
-  "instrument": "pin",
-  "color": "#e46f4f",
-  "blurb": "Capitales et métropoles connues de tous.",
+  "instrument": "mapglobe",
+  "color": "#4fb38a",
+  "blurb": "Micro-États d'Afrique, du Golfe et d'Amérique centrale.",
   "tracks": [
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Paris",
+    "q": "Quel est ce pays ?",
+    "answer": "Burundi",
     "decoys": [
-     "Lille",
-     "Bruxelles",
-     "Anvers"
+     "Rwanda",
+     "Tanzanie",
+     "Ouganda"
     ],
-    "fact": "Capitale de la France, traversée par la Seine.",
+    "fact": "Capitale : Gitega (Bujumbura reste la capitale économique). Frontières terrestres avec : RD Congo, Rwanda, Tanzanie.",
     "map": {
-     "pin": [
-      505.8,
-      124.2
-     ],
-     "kc": "250",
+     "k": "108",
      "vb": [
-      460.8,
-      96,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Londres",
-    "decoys": [
-     "Manchester",
-     "Lille",
-     "Paris"
-    ],
-    "fact": "Capitale du Royaume-Uni, sur la Tamise.",
-    "map": {
-     "pin": [
-      499.7,
-      115.8
+      484.1,
+      231.7,
+      200,
+      125
      ],
-     "kc": "826",
-     "vb": [
-      454.7,
-      87.7,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "London"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Madrid",
-    "decoys": [
-     "Valence",
-     "Bilbao",
-     "Séville"
-    ],
-    "fact": "Capitale de l'Espagne, au centre du plateau de la Meseta.",
-    "map": {
-     "pin": [
-      490.4,
-      151.3
-     ],
-     "kc": "724",
-     "vb": [
-      445.4,
-      123.1,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Rome",
-    "decoys": [
-     "Naples",
-     "Florence",
-     "Split"
-    ],
-    "fact": "Capitale de l'Italie, sur le Tibre. Elle entoure la cité du Vatican.",
-    "map": {
-     "pin": [
-      532.2,
-      146.5
-     ],
-     "kc": "380",
-     "vb": [
-      487.2,
-      118.3,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Berlin",
-    "decoys": [
-     "Prague",
-     "Hambourg",
-     "Copenhague"
-    ],
-    "fact": "Capitale de l'Allemagne, sur la Spree.",
-    "map": {
-     "pin": [
-      532.5,
-      112.7
-     ],
-     "kc": "276",
-     "vb": [
-      487.5,
-      84.5,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Moscou",
-    "decoys": [
-     "Gomel",
-     "Kiev",
-     "Saint-Pétersbourg"
-    ],
-    "fact": "Capitale de la Russie, sur la Moskova.",
-    "map": {
-     "pin": [
-      589.3,
-      102.7
-     ],
-     "kc": "643",
-     "vb": [
-      544.3,
-      74.6,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "New York",
-    "decoys": [
-     "Boston",
-     "Washington",
-     "Toronto"
-    ],
-    "fact": "Plus grande ville des États-Unis, à l'embouchure de l'Hudson.",
-    "map": {
-     "pin": [
-      308.7,
-      150.3
-     ],
-     "kc": "840",
-     "vb": [
-      263.7,
-      122.2,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Los Angeles",
-    "decoys": [
-     "San Francisco",
-     "Seattle",
-     "Vancouver"
-    ],
-    "fact": "États-Unis. Grande ville de Californie, sur la côte Pacifique.",
-    "map": {
-     "pin": [
-      186,
-      172
-     ],
-     "kc": "840",
-     "vb": [
-      141,
-      143.9,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Tokyo",
-    "decoys": [
-     "Kyoto",
-     "Osaka",
-     "Busan"
-    ],
-    "fact": "Capitale du Japon, sur l'île de Honshū.",
-    "map": {
-     "pin": [
-      868.8,
-      166.7
-     ],
-     "kc": "392",
-     "vb": [
-      823.8,
-      138.5,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Pékin",
-    "decoys": [
-     "Pyongyang",
-     "Séoul",
-     "Shanghai"
-    ],
-    "fact": "Capitale de la Chine, dans le nord du pays.",
-    "map": {
-     "pin": [
-      802.1,
-      152.9
-     ],
-     "kc": "156",
-     "vb": [
-      757.1,
-      124.8,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "Beijing"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Sydney",
-    "decoys": [
-     "Canberra",
-     "Brisbane",
-     "Melbourne"
-    ],
-    "fact": "Plus grande ville d'Australie, sur la côte est. Ce n'est pas la capitale : c'est Canberra.",
-    "map": {
-     "pin": [
-      901.9,
-      393.8
-     ],
-     "kc": "036",
-     "vb": [
-      856.9,
-      365.7,
-      90,
-      56.3
-     ]
-    }
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Rio de Janeiro",
-    "decoys": [
-     "São Paulo",
-     "Brasília",
-     "Asunción"
-    ],
-    "fact": "Ville côtière du sud-est du Brésil, capitale du pays jusqu'en 1960.",
-    "map": {
-     "pin": [
-      381.6,
-      357.9
-     ],
-     "kc": "076",
-     "vb": [
-      336.6,
-      329.8,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "Rio"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Le Caire",
-    "decoys": [
-     "Tel Aviv",
-     "Beyrouth",
-     "Izmir"
-    ],
-    "fact": "Capitale de l'Égypte, sur le Nil.",
-    "map": {
-     "pin": [
+     "ring": [
       584.1,
-      185.2
-     ],
-     "kc": "818",
-     "vb": [
-      539.1,
-      157,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "Caire"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Istanbul",
-    "decoys": [
-     "Izmir",
-     "Ankara",
-     "Plovdiv"
-    ],
-    "fact": "Plus grande ville de Turquie, à cheval entre l'Europe et l'Asie sur le Bosphore.",
-    "map": {
-     "pin": [
-      574.8,
-      149.3
-     ],
-     "kc": "792",
-     "vb": [
-      529.8,
-      121.2,
-      90,
-      56.3
+      294.2,
+      6.5
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Bombay",
+    "q": "Quel est ce pays ?",
+    "answer": "Djibouti",
     "decoys": [
-     "Bangalore",
-     "Karachi",
-     "New Delhi"
+     "Éthiopie",
+     "Érythrée",
+     "Yémen"
     ],
-    "fact": "Grande ville de la côte ouest de l'Inde, appelée Mumbai depuis 1995.",
+    "fact": "Capitale : Djibouti. Frontières terrestres avec : Érythrée, Éthiopie.",
     "map": {
-     "pin": [
-      701.5,
-      221
-     ],
-     "kc": "356",
+     "k": "262",
      "vb": [
-      656.5,
-      192.9,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "Mumbai"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Mexico",
-    "decoys": [
-     "Houston",
-     "Miami",
-     "Los Angeles"
-    ],
-    "fact": "Capitale du Mexique, à plus de 2 000 mètres d'altitude.",
-    "map": {
-     "pin": [
-      226.2,
-      219.9
+      519,
+      182.2,
+      200,
+      125
      ],
-     "kc": "484",
-     "vb": [
-      181.2,
-      191.8,
-      90,
-      56.3
+     "ring": [
+      619,
+      244.7,
+      5.9
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Buenos Aires",
+    "q": "Quel est ce pays ?",
+    "answer": "Guinée équatoriale",
     "decoys": [
-     "Montevideo",
-     "Córdoba",
-     "Asunción"
+     "Gabon",
+     "Congo",
+     "Cameroun"
     ],
-    "fact": "Capitale de l'Argentine, sur le Río de la Plata.",
+    "fact": "Capitale : Malabo. Frontières terrestres avec : Cameroun, Gabon.",
     "map": {
-     "pin": [
-      345.3,
-      396.2
-     ],
-     "kc": "032",
+     "k": "226",
      "vb": [
-      300.3,
-      368.1,
-      90,
-      56.3
+      427.8,
+      213,
+      200,
+      125
+     ],
+     "ring": [
+      527.8,
+      275.5,
+      7.6
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Toronto",
+    "q": "Quel est ce pays ?",
+    "answer": "Gabon",
     "decoys": [
-     "Ottawa",
-     "New York",
-     "Washington"
+     "Congo",
+     "Guinée équatoriale",
+     "Cameroun"
     ],
-    "fact": "Plus grande ville du Canada, au bord du lac Ontario.",
+    "fact": "Capitale : Libreville. Frontières terrestres avec : Cameroun, Congo, Guinée équatoriale.",
     "map": {
-     "pin": [
-      297.6,
-      140.8
-     ],
-     "kc": "124",
+     "k": "266",
      "vb": [
-      252.6,
-      112.7,
-      90,
-      56.3
+      432.6,
+      223.3,
+      200,
+      125
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Athènes",
+    "q": "Quel est ce pays ?",
+    "answer": "Guinée-Bissau",
     "decoys": [
-     "Izmir",
-     "Thessalonique",
-     "Plovdiv"
+     "Gambie",
+     "Sénégal",
+     "Guinée"
     ],
-    "fact": "Capitale de la Grèce, au pied de l'Acropole.",
+    "fact": "Capitale : Bissau. Frontières terrestres avec : Guinée, Sénégal.",
     "map": {
-     "pin": [
-      562.1,
-      159.2
-     ],
-     "kc": "300",
+     "k": "624",
      "vb": [
-      517.1,
-      131.1,
-      90,
-      56.3
+      357.6,
+      182.3,
+      200,
+      125
+     ],
+     "ring": [
+      457.6,
+      244.8,
+      7.2
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Lisbonne",
+    "q": "Quel est ce pays ?",
+    "answer": "Gambie",
     "decoys": [
-     "Porto",
-     "Séville",
-     "Madrid"
+     "Sénégal",
+     "Guinée-Bissau",
+     "Guinée"
     ],
-    "fact": "Capitale du Portugal, à l'embouchure du Tage.",
+    "fact": "Capitale : Banjul. Frontières terrestres avec : Sénégal.",
     "map": {
-     "pin": [
-      476.2,
-      156.8
-     ],
-     "kc": "620",
+     "k": "270",
      "vb": [
-      431.2,
-      128.7,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "Lisboa"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Amsterdam",
-    "decoys": [
-     "Rotterdam",
-     "Anvers",
-     "Bruxelles"
-    ],
-    "fact": "Capitale des Pays-Bas, célèbre pour ses canaux.",
-    "map": {
-     "pin": [
-      511.9,
-      113.1
+      357.3,
+      177,
+      200,
+      125
      ],
-     "kc": "528",
-     "vb": [
-      466.9,
-      85,
-      90,
-      56.3
+     "ring": [
+      457.3,
+      239.5,
+      7.2
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
+    "q": "Quel est ce pays ?",
+    "answer": "Sierra Leone",
+    "decoys": [
+     "Guinée",
+     "Liberia",
+     "Guinée-Bissau"
+    ],
+    "fact": "Capitale : Freetown. Frontières terrestres avec : Guinée, Liberia.",
+    "map": {
+     "k": "694",
+     "vb": [
+      367,
+      193.2,
+      200,
+      125
+     ],
+     "ring": [
+      467,
+      255.7,
+      8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Liberia",
+    "decoys": [
+     "Sierra Leone",
+     "Côte d'Ivoire",
+     "Guinée"
+    ],
+    "fact": "Capitale : Monrovia. Frontières terrestres avec : Côte d'Ivoire, Guinée, Sierra Leone.",
+    "map": {
+     "k": "430",
+     "vb": [
+      373.5,
+      199.7,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Eswatini",
+    "decoys": [
+     "Lesotho",
+     "Afrique du Sud",
+     "Botswana"
+    ],
+    "fact": "Capitale : Mbabane (Lobamba est la capitale législative). Frontières terrestres avec : Afrique du Sud, Mozambique.",
+    "map": {
+     "k": "748",
+     "vb": [
+      485.5,
+      307.2,
+      200,
+      125
+     ],
+     "ring": [
+      585.5,
+      369.7,
+      5.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Lesotho",
+    "decoys": [
+     "Afrique du Sud",
+     "Eswatini",
+     "Botswana"
+    ],
+    "fact": "Capitale : Maseru. Frontières terrestres avec : Afrique du Sud.",
+    "map": {
+     "k": "426",
+     "vb": [
+      476.1,
+      317.3,
+      200,
+      125
+     ],
+     "ring": [
+      576.1,
+      379.8,
+      6.4
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Botswana",
+    "decoys": [
+     "Namibie",
+     "Zimbabwe",
+     "Afrique du Sud"
+    ],
+    "fact": "Capitale : Gaborone. Frontières terrestres avec : Afrique du Sud, Namibie, Zimbabwe.",
+    "map": {
+     "k": "072",
+     "vb": [
+      467.6,
+      293.5,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Namibie",
+    "decoys": [
+     "Botswana",
+     "Afrique du Sud",
+     "Zimbabwe"
+    ],
+    "fact": "Capitale : Windhoek. Frontières terrestres avec : Afrique du Sud, Angola, Botswana, Zambie.",
+    "map": {
+     "k": "516",
+     "vb": [
+      451.2,
+      295.6,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Centrafrique",
+    "decoys": [
+     "Cameroun",
+     "Soudan du Sud",
+     "Congo"
+    ],
+    "fact": "Capitale : Bangui. Frontières terrestres avec : Cameroun, Congo, RD Congo, Soudan, Soudan du Sud, Tchad.",
+    "map": {
+     "k": "140",
+     "vb": [
+      458.7,
+      199.1,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Soudan du Sud",
+    "decoys": [
+     "Ouganda",
+     "Soudan",
+     "Centrafrique"
+    ],
+    "fact": "Capitale : Djouba. Frontières terrestres avec : Centrafrique, Éthiopie, Kenya, Ouganda, RD Congo, Soudan.",
+    "map": {
+     "k": "728",
+     "vb": [
+      483.4,
+      195.1,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Mauritanie",
+    "decoys": [
+     "Mali",
+     "Sénégal",
+     "Maroc"
+    ],
+    "fact": "Capitale : Nouakchott. Frontières terrestres avec : Algérie, Mali, Sahara occidental, Sénégal.",
+    "map": {
+     "k": "478",
+     "vb": [
+      369.9,
+      152.2,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Tchad",
+    "decoys": [
+     "Centrafrique",
+     "Niger",
+     "Cameroun"
+    ],
+    "fact": "Capitale : N'Djamena. Frontières terrestres avec : Cameroun, Centrafrique, Libye, Niger, Nigeria, Soudan.",
+    "map": {
+     "k": "148",
+     "vb": [
+      452,
+      170.3,
+      200.1,
+      125.1
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Qatar",
+    "decoys": [
+     "Émirats arabes unis",
+     "Arabie saoudite",
+     "Koweït"
+    ],
+    "fact": "Capitale : Doha. Frontières terrestres avec : Arabie saoudite.",
+    "map": {
+     "k": "634",
+     "vb": [
+      539.6,
+      138,
+      200,
+      125
+     ],
+     "ring": [
+      639.6,
+      200.5,
+      5.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Koweït",
+    "decoys": [
+     "Irak",
+     "Qatar",
+     "Arabie saoudite"
+    ],
+    "fact": "Capitale : Koweït. Frontières terrestres avec : Arabie saoudite, Irak.",
+    "map": {
+     "k": "414",
+     "vb": [
+      528.3,
+      125,
+      200,
+      125
+     ],
+     "ring": [
+      628.3,
+      187.5,
+      5.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Oman",
+    "decoys": [
+     "Émirats arabes unis",
+     "Qatar",
+     "Yémen"
+    ],
+    "fact": "Capitale : Mascate. Frontières terrestres avec : Arabie saoudite, Émirats arabes unis, Yémen.",
+    "map": {
+     "k": "512",
+     "vb": [
+      554,
+      152.9,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Liban",
+    "decoys": [
+     "Israël",
+     "Syrie",
+     "Chypre"
+    ],
+    "fact": "Capitale : Beyrouth. Frontières terrestres avec : Israël, Syrie.",
+    "map": {
+     "k": "422",
+     "vb": [
+      495.3,
+      110.1,
+      200,
+      125
+     ],
+     "ring": [
+      595.3,
+      172.6,
+      5.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Jordanie",
+    "decoys": [
+     "Israël",
+     "Liban",
+     "Syrie"
+    ],
+    "fact": "Capitale : Amman. Frontières terrestres avec : Arabie saoudite, Irak, Israël, Palestine, Syrie.",
+    "map": {
+     "k": "400",
+     "vb": [
+      499.6,
+      118.6,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Monténégro",
+    "decoys": [
+     "Albanie",
+     "Serbie",
+     "Bosnie-Herzégovine"
+    ],
+    "fact": "Capitale : Podgorica. Frontières terrestres avec : Albanie, Bosnie-Herzégovine, Croatie, Kosovo, Serbie.",
+    "map": {
+     "k": "499",
+     "vb": [
+      449.7,
+      81.4,
+      200,
+      125
+     ],
+     "ring": [
+      549.7,
+      143.9,
+      5.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Bosnie-Herzégovine",
+    "decoys": [
+     "Croatie",
+     "Monténégro",
+     "Serbie"
+    ],
+    "fact": "Capitale : Sarajevo. Frontières terrestres avec : Croatie, Monténégro, Serbie.",
+    "map": {
+     "k": "070",
+     "vb": [
+      444.9,
+      77.4,
+      200,
+      125
+     ],
+     "ring": [
+      544.9,
+      139.9,
+      8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Belize",
+    "decoys": [
+     "Guatemala",
+     "Honduras",
+     "Salvador"
+    ],
+    "fact": "Capitale : Belmopan. Frontières terrestres avec : Guatemala, Mexique.",
+    "map": {
+     "k": "084",
+     "vb": [
+      154.1,
+      164.7,
+      200,
+      125
+     ],
+     "ring": [
+      254.1,
+      227.2,
+      7.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Salvador",
+    "decoys": [
+     "Guatemala",
+     "Honduras",
+     "Nicaragua"
+    ],
+    "fact": "Capitale : San Salvador. Frontières terrestres avec : Guatemala, Honduras.",
+    "map": {
+     "k": "222",
+     "vb": [
+      152.2,
+      175.8,
+      200,
+      125
+     ],
+     "ring": [
+      252.2,
+      238.3,
+      6.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Costa Rica",
+    "decoys": [
+     "Nicaragua",
+     "Panama",
+     "Honduras"
+    ],
+    "fact": "Capitale : San José. Frontières terrestres avec : Nicaragua, Panama.",
+    "map": {
+     "k": "188",
+     "vb": [
+      164.3,
+      189.4,
+      200,
+      125
+     ],
+     "ring": [
+      264.3,
+      251.9,
+      8.1
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Suriname",
+    "decoys": [
+     "Guyana",
+     "Trinité-et-Tobago",
+     "Venezuela"
+    ],
+    "fact": "Capitale : Paramaribo. Frontières terrestres avec : Brésil, France, Guyana.",
+    "map": {
+     "k": "740",
+     "vb": [
+      242.6,
+      208,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Panama",
+    "decoys": [
+     "Costa Rica",
+     "Nicaragua",
+     "Colombie"
+    ],
+    "fact": "Capitale : Panama. Frontières terrestres avec : Colombie, Costa Rica.",
+    "map": {
+     "k": "591",
+     "vb": [
+      175.4,
+      193.3,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Timor oriental",
+    "decoys": [
+     "Indonésie",
+     "Australie",
+     "Malaisie"
+    ],
+    "fact": "Capitale : Dili. Frontières terrestres avec : Indonésie.",
+    "map": {
+     "k": "626",
+     "vb": [
+      752.1,
+      249.7,
+      200,
+      125
+     ],
+     "ring": [
+      852.1,
+      312.2,
+      7.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quel est ce pays ?",
+    "answer": "Papouasie-Nouvelle-Guinée",
+    "decoys": [
+     "Îles Salomon",
+     "Vanuatu",
+     "Timor oriental"
+    ],
+    "fact": "Capitale : Port Moresby. Frontières terrestres avec : Indonésie.",
+    "map": {
+     "k": "598",
+     "vb": [
+      816.3,
+      242.2,
+      200,
+      125
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "name": "Les capitales · Facile",
+  "tier": 1,
+  "decadeKey": "capitales",
+  "groupTitle": "Les capitales",
+  "decade": "90 capitales",
+  "groupBlurb": "Un pays est surligné en or : trouve sa capitale.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "capitale",
+  "color": "#c98be0",
+  "blurb": "Capitales d'Europe centrale, d'Afrique, du Moyen-Orient et d'Asie.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
     "answer": "Bruxelles",
     "decoys": [
-     "Anvers",
-     "Lille",
-     "Rotterdam"
+     "Luxembourg",
+     "Amsterdam",
+     "Paris"
     ],
-    "fact": "Capitale de la Belgique, siège de plusieurs institutions de l'Union européenne.",
+    "fact": "Pays : Belgique. Frontières terrestres avec : Allemagne, France, Luxembourg, Pays-Bas.",
     "map": {
-     "pin": [
-      510.7,
-      117.9
-     ],
-     "kc": "056",
+     "k": "056",
      "vb": [
-      465.7,
-      89.8,
-      90,
-      56.3
+      390.9,
+      44,
+      240,
+      150
+     ],
+     "ring": [
+      510.9,
+      119,
+      7.7
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Marseille",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Amsterdam",
     "decoys": [
-     "Nice",
-     "Lyon",
-     "Turin"
+     "Bruxelles",
+     "Luxembourg",
+     "Berlin"
     ],
-    "fact": "Grand port de la Méditerranée, deuxième ville de France.",
+    "fact": "Pays : Pays-Bas. Frontières terrestres avec : Allemagne, Belgique.",
     "map": {
-     "pin": [
-      513.7,
-      141.9
-     ],
-     "kc": "250",
+     "k": "528",
      "vb": [
-      468.7,
-      113.8,
-      90,
-      56.3
+      392.8,
+      39,
+      240,
+      150
+     ],
+     "ring": [
+      512.8,
+      114,
+      7.6
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Lyon",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Berne",
     "decoys": [
-     "Genève",
-     "Turin",
-     "Marseille"
+     "Luxembourg",
+     "Vienne",
+     "Berlin"
     ],
-    "fact": "France. Ville française au confluent du Rhône et de la Saône.",
+    "fact": "Pays : Suisse. Frontières terrestres avec : Allemagne, Autriche, France, Italie, Liechtenstein.",
     "map": {
-     "pin": [
-      512.2,
-      134
-     ],
-     "kc": "250",
+     "k": "756",
      "vb": [
-      467.2,
-      105.9,
-      90,
-      56.3
+      400.6,
+      55.7,
+      240,
+      150
+     ],
+     "ring": [
+      520.6,
+      130.7,
+      8.6
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Barcelone",
-    "decoys": [
-     "Toulouse",
-     "Valence",
-     "Marseille"
-    ],
-    "fact": "Espagne. Capitale de la Catalogne, sur la Méditerranée.",
-    "map": {
-     "pin": [
-      505.6,
-      148.1
-     ],
-     "kc": "724",
-     "vb": [
-      460.6,
-      120,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "Barcelona"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Venise",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Vienne",
     "decoys": [
      "Ljubljana",
-     "Florence",
-     "Milan"
+     "Prague",
+     "Berne"
     ],
-    "fact": "Ville d'Italie bâtie sur une lagune de l'Adriatique.",
+    "fact": "Pays : Autriche. Frontières terrestres avec : Allemagne, Hongrie, Italie, Liechtenstein, Slovaquie, Slovénie, Suisse, Tchéquie.",
     "map": {
-     "pin": [
-      531.2,
-      135.1
-     ],
-     "kc": "380",
+     "k": "040",
      "vb": [
-      486.2,
-      106.9,
-      90,
-      56.3
+      413.3,
+      52.8,
+      240,
+      150
      ]
     },
     "accept": [
-     "Venezia"
+     "Wien"
     ]
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Dubaï",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Copenhague",
     "decoys": [
-     "Abou Dabi",
-     "Doha",
-     "Riyad"
+     "Berlin",
+     "Amsterdam",
+     "Stockholm"
     ],
-    "fact": "Plus grande ville des Émirats arabes unis, sur le golfe Persique.",
+    "fact": "Pays : Danemark. Frontières terrestres avec : Allemagne.",
     "map": {
-     "pin": [
-      650.8,
-      201
-     ],
-     "kc": "784",
+     "k": "208",
      "vb": [
-      605.8,
-      172.9,
-      90,
-      56.3
-     ]
-    },
-    "accept": [
-     "Dubai"
-    ]
-   },
-   {
-    "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Shanghai",
-    "decoys": [
-     "Busan",
-     "Taipei",
-     "Séoul"
-    ],
-    "fact": "Plus grande ville de Chine, à l'embouchure du Yangzi.",
-    "map": {
-     "pin": [
-      825.7,
-      181.3
-     ],
-     "kc": "156",
-     "vb": [
-      780.7,
-      153.1,
-      90,
-      56.3
+      407.7,
+      26.4,
+      240,
+      150
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Prague",
+    "decoys": [
+     "Vienne",
+     "Varsovie",
+     "Bratislava"
+    ],
+    "fact": "Pays : Tchéquie. Frontières terrestres avec : Allemagne, Autriche, Pologne, Slovaquie.",
+    "map": {
+     "k": "203",
+     "vb": [
+      418.1,
+      46.2,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Praha"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Budapest",
+    "decoys": [
+     "Bratislava",
+     "Sarajevo",
+     "Zagreb"
+    ],
+    "fact": "Pays : Hongrie. Frontières terrestres avec : Autriche, Croatie, Roumanie, Serbie, Slovaquie, Slovénie, Ukraine.",
+    "map": {
+     "k": "348",
+     "vb": [
+      428.7,
+      54.6,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bucarest",
+    "decoys": [
+     "Chișinău",
+     "Budapest",
+     "Skopje"
+    ],
+    "fact": "Pays : Roumanie. Frontières terrestres avec : Bulgarie, Hongrie, Moldavie, Serbie, Ukraine.",
+    "map": {
+     "k": "642",
+     "vb": [
+      443.1,
+      58.4,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Kiev",
+    "decoys": [
+     "Chișinău",
+     "Bucarest",
+     "Bratislava"
+    ],
+    "fact": "Pays : Ukraine. Frontières terrestres avec : Biélorussie, Hongrie, Moldavie, Pologne, Roumanie, Russie, Slovaquie.",
+    "map": {
+     "k": "804",
+     "vb": [
+      457.2,
+      49.5,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Kyiv"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Zagreb",
+    "decoys": [
+     "Sarajevo",
+     "Ljubljana",
+     "Podgorica"
+    ],
+    "fact": "Pays : Croatie. Frontières terrestres avec : Bosnie-Herzégovine, Hongrie, Monténégro, Serbie, Slovénie.",
+    "map": {
+     "k": "191",
+     "vb": [
+      421.6,
+      63.1,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Alger",
+    "decoys": [
+     "Tunis",
+     "Rabat",
+     "Madrid"
+    ],
+    "fact": "Pays : Algérie. Frontières terrestres avec : Libye, Mali, Maroc, Mauritanie, Niger, Sahara occidental, Tunisie.",
+    "map": {
+     "k": "012",
+     "vb": [
+      384.6,
+      116.7,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Tunis",
+    "decoys": [
+     "Rome",
+     "Alger",
+     "Tirana"
+    ],
+    "fact": "Pays : Tunisie. Frontières terrestres avec : Algérie, Libye.",
+    "map": {
+     "k": "788",
+     "vb": [
+      405.4,
+      97.9,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Abuja",
+    "decoys": [
+     "Porto-Novo",
+     "Lomé",
+     "Malabo"
+    ],
+    "fact": "Pays : Nigeria. Frontières terrestres avec : Bénin, Cameroun, Niger, Tchad.",
+    "map": {
+     "k": "566",
+     "vb": [
+      404.2,
+      178.7,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Nairobi",
+    "decoys": [
+     "Kigali",
+     "Gitega",
+     "Addis-Abeba"
+    ],
+    "fact": "Pays : Kenya. Frontières terrestres avec : Éthiopie, Ouganda, Somalie, Soudan du Sud, Tanzanie.",
+    "map": {
+     "k": "404",
+     "vb": [
+      486.5,
+      206.9,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Nairobi"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Addis-Abeba",
+    "decoys": [
+     "Djibouti",
+     "Asmara",
+     "Nairobi"
+    ],
+    "fact": "Pays : Éthiopie. Frontières terrestres avec : Djibouti, Érythrée, Kenya, Somalie, Soudan, Soudan du Sud.",
+    "map": {
+     "k": "231",
+     "vb": [
+      493.5,
+      178.4,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Addis Ababa"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Kinshasa",
+    "decoys": [
+     "Gitega",
+     "Kigali",
+     "Libreville"
+    ],
+    "fact": "Pays : RD Congo. Frontières terrestres avec : Angola, Burundi, Centrafrique, Congo, Ouganda, Rwanda, Soudan du Sud, Tanzanie, Zambie.",
+    "map": {
+     "k": "180",
+     "vb": [
+      441.1,
+      221.5,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Kinshasa"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Riyad",
+    "decoys": [
+     "Doha",
+     "Koweït",
+     "Bagdad"
+    ],
+    "fact": "Pays : Arabie saoudite. Frontières terrestres avec : Émirats arabes unis, Irak, Jordanie, Koweït, Oman, Qatar, Yémen.",
+    "map": {
+     "k": "682",
+     "vb": [
+      503.3,
+      129.1,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Riyadh"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Téhéran",
+    "decoys": [
+     "Koweït",
+     "Doha",
+     "Achgabat"
+    ],
+    "fact": "Pays : Iran. Frontières terrestres avec : Afghanistan, Arménie, Azerbaïdjan, Irak, Pakistan, Turkménistan, Turquie.",
+    "map": {
+     "k": "364",
+     "vb": [
+      523.2,
+      102.4,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Teheran"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bagdad",
+    "decoys": [
+     "Koweït",
+     "Amman",
+     "Beyrouth"
+    ],
+    "fact": "Pays : Irak. Frontières terrestres avec : Arabie saoudite, Iran, Jordanie, Koweït, Syrie, Turquie.",
+    "map": {
+     "k": "368",
+     "vb": [
+      497,
+      99.8,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Baghdad"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Islamabad",
+    "decoys": [
+     "Douchanbé",
+     "Bichkek",
+     "Tachkent"
+    ],
+    "fact": "Pays : Pakistan. Frontières terrestres avec : Afghanistan, Chine, Inde, Iran.",
+    "map": {
+     "k": "586",
+     "vb": [
+      563.9,
+      109,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
     "answer": "Bangkok",
     "decoys": [
-     "Vientiane",
-     "Ho Chi Minh-Ville",
-     "Hanoï"
+     "Phnom Penh",
+     "Hanoï",
+     "Vientiane"
     ],
-    "fact": "Capitale de la Thaïlande, sur le fleuve Chao Phraya.",
+    "fact": "Pays : Thaïlande. Frontières terrestres avec : Birmanie, Cambodge, Laos, Malaisie.",
     "map": {
-     "pin": [
-      780.1,
-      238.4
-     ],
-     "kc": "764",
+     "k": "764",
      "vb": [
-      735.1,
-      210.3,
-      90,
-      56.3
+      661.6,
+      165.8,
+      240,
+      150
      ]
     }
    },
    {
     "kind": "quiz",
-    "q": "Quelle est cette ville ?",
-    "answer": "Le Cap",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Hanoï",
     "decoys": [
-     "Port Elizabeth",
-     "Durban",
-     "Johannesburg"
+     "Vientiane",
+     "Phnom Penh",
+     "Bangkok"
     ],
-    "fact": "Ville d'Afrique du Sud près du cap de Bonne-Espérance, siège du Parlement.",
+    "fact": "Pays : Viêt Nam. Frontières terrestres avec : Cambodge, Chine, Laos.",
     "map": {
-     "pin": [
-      549,
-      394
-     ],
-     "kc": "710",
+     "k": "704",
      "vb": [
-      504,
-      365.8,
-      90,
-      56.3
+      673,
+      156.2,
+      240,
+      150
      ]
     },
     "accept": [
-     "Cap",
-     "Cape Town"
+     "Hanoi"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Jakarta",
+    "decoys": [
+     "Dili",
+     "Manille",
+     "Phnom Penh"
+    ],
+    "fact": "Pays : Indonésie. Frontières terrestres avec : Malaisie, Papouasie-Nouvelle-Guinée, Timor oriental.",
+    "map": {
+     "k": "360",
+     "vb": [
+      677.1,
+      195.1,
+      309.4,
+      193.4
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Manille",
+    "decoys": [
+     "Jakarta",
+     "Phnom Penh",
+     "Hanoï"
+    ],
+    "fact": "Pays : Philippines. Aucune frontière terrestre.",
+    "map": {
+     "k": "608",
+     "vb": [
+      721.5,
+      169.7,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Séoul",
+    "decoys": [
+     "Tokyo",
+     "Pékin",
+     "Vientiane"
+    ],
+    "fact": "Pays : Corée du Sud. Frontières terrestres avec : Corée du Nord.",
+    "map": {
+     "k": "410",
+     "vb": [
+      716.7,
+      91,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Seoul"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Oulan-Bator",
+    "decoys": [
+     "Pékin",
+     "Moscou",
+     "Thimphou"
+    ],
+    "fact": "Pays : Mongolie. Frontières terrestres avec : Chine, Russie.",
+    "map": {
+     "k": "496",
+     "vb": [
+      639.2,
+      55.7,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Ulaanbaatar",
+     "Oulan Bator"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Astana",
+    "decoys": [
+     "Tachkent",
+     "Achgabat",
+     "Bichkek"
+    ],
+    "fact": "Pays : Kazakhstan. Frontières terrestres avec : Chine, Kirghizistan, Ouzbékistan, Russie, Turkménistan.",
+    "map": {
+     "k": "398",
+     "vb": [
+      545.3,
+      51.8,
+      241.5,
+      150.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Lima",
+    "decoys": [
+     "Sucre",
+     "Bogota",
+     "Panama"
+    ],
+    "fact": "Pays : Pérou. Frontières terrestres avec : Bolivie, Brésil, Chili, Colombie, Équateur.",
+    "map": {
+     "k": "604",
+     "vb": [
+      170.2,
+      238.2,
+      240,
+      150
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bogota",
+    "decoys": [
+     "Panama",
+     "San José",
+     "Georgetown"
+    ],
+    "fact": "Pays : Colombie. Frontières terrestres avec : Brésil, Équateur, Panama, Pérou, Venezuela.",
+    "map": {
+     "k": "170",
+     "vb": [
+      174.9,
+      194.9,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Bogota"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "La Havane",
+    "decoys": [
+     "Belmopan",
+     "Managua",
+     "San Salvador"
+    ],
+    "fact": "Pays : Cuba. Aucune frontière terrestre.",
+    "map": {
+     "k": "192",
+     "vb": [
+      161.1,
+      138.1,
+      240,
+      150
+     ]
+    },
+    "accept": [
+     "Havane"
     ]
    }
   ]
  },
  {
-  "id": 5,
-  "name": "Les villes · Moyen",
+  "id": 22,
+  "name": "Les capitales · Moyen",
   "tier": 2,
+  "decadeKey": "capitales",
+  "groupTitle": "Les capitales",
+  "decade": "90 capitales",
+  "groupBlurb": "Un pays est surligné en or : trouve sa capitale.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "capitale",
+  "color": "#c98be0",
+  "blurb": "Capitales des Balkans, du Caucase et d'Asie centrale.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Ljubljana",
+    "decoys": [
+     "Vienne",
+     "Zagreb",
+     "Sarajevo"
+    ],
+    "fact": "Pays : Slovénie. Frontières terrestres avec : Autriche, Croatie, Hongrie, Italie.",
+    "map": {
+     "k": "705",
+     "vb": [
+      427.6,
+      64,
+      220,
+      137.5
+     ],
+     "ring": [
+      537.6,
+      132.8,
+      6.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bratislava",
+    "decoys": [
+     "Budapest",
+     "Varsovie",
+     "Prague"
+    ],
+    "fact": "Pays : Slovaquie. Frontières terrestres avec : Autriche, Hongrie, Pologne, Tchéquie, Ukraine.",
+    "map": {
+     "k": "703",
+     "vb": [
+      438.9,
+      56,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Chișinău",
+    "decoys": [
+     "Kiev",
+     "Bucarest",
+     "Budapest"
+    ],
+    "fact": "Pays : Moldavie. Frontières terrestres avec : Roumanie, Ukraine.",
+    "map": {
+     "k": "498",
+     "vb": [
+      461,
+      61.4,
+      220,
+      137.5
+     ],
+     "ring": [
+      571,
+      130.2,
+      7.8
+     ]
+    },
+    "accept": [
+     "Chisinau"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Skopje",
+    "decoys": [
+     "Tirana",
+     "Podgorica",
+     "Athènes"
+    ],
+    "fact": "Pays : Macédoine du Nord. Frontières terrestres avec : Albanie, Bulgarie, Grèce, Kosovo, Serbie.",
+    "map": {
+     "k": "807",
+     "vb": [
+      446,
+      78.7,
+      220,
+      137.5
+     ],
+     "ring": [
+      556,
+      147.4,
+      6.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Tirana",
+    "decoys": [
+     "Skopje",
+     "Podgorica",
+     "Sarajevo"
+    ],
+    "fact": "Pays : Albanie. Frontières terrestres avec : Grèce, Kosovo, Macédoine du Nord, Monténégro.",
+    "map": {
+     "k": "008",
+     "vb": [
+      442,
+      80.1,
+      220,
+      137.5
+     ],
+     "ring": [
+      552,
+      148.9,
+      7.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Vilnius",
+    "decoys": [
+     "Riga",
+     "Tallinn",
+     "Varsovie"
+    ],
+    "fact": "Pays : Lituanie. Frontières terrestres avec : Biélorussie, Lettonie, Pologne, Russie.",
+    "map": {
+     "k": "440",
+     "vb": [
+      446.8,
+      35.8,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Riga",
+    "decoys": [
+     "Tallinn",
+     "Vilnius",
+     "Varsovie"
+    ],
+    "fact": "Pays : Lettonie. Frontières terrestres avec : Biélorussie, Estonie, Lituanie, Russie.",
+    "map": {
+     "k": "428",
+     "vb": [
+      448.2,
+      30.6,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Tallinn",
+    "decoys": [
+     "Riga",
+     "Vilnius",
+     "Helsinki"
+    ],
+    "fact": "Pays : Estonie. Frontières terrestres avec : Lettonie, Russie.",
+    "map": {
+     "k": "233",
+     "vb": [
+      448,
+      25.4,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Luxembourg",
+    "decoys": [
+     "Bruxelles",
+     "Amsterdam",
+     "Berne"
+    ],
+    "fact": "Pays : Luxembourg. Frontières terrestres avec : Allemagne, Belgique, France.",
+    "map": {
+     "k": "442",
+     "vb": [
+      405.1,
+      52.4,
+      220,
+      137.5
+     ],
+     "ring": [
+      515.1,
+      121.2,
+      5.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Tbilissi",
+    "decoys": [
+     "Erevan",
+     "Bakou",
+     "Ankara"
+    ],
+    "fact": "Pays : Géorgie. Frontières terrestres avec : Arménie, Azerbaïdjan, Russie, Turquie.",
+    "map": {
+     "k": "268",
+     "vb": [
+      501.2,
+      76.4,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Tbilisi"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Erevan",
+    "decoys": [
+     "Bakou",
+     "Tbilissi",
+     "Bagdad"
+    ],
+    "fact": "Pays : Arménie. Frontières terrestres avec : Azerbaïdjan, Géorgie, Iran, Turquie.",
+    "map": {
+     "k": "051",
+     "vb": [
+      506.7,
+      83.6,
+      220,
+      137.5
+     ],
+     "ring": [
+      616.7,
+      152.4,
+      7.6
+     ]
+    },
+    "accept": [
+     "Yerevan"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bakou",
+    "decoys": [
+     "Erevan",
+     "Tbilissi",
+     "Bagdad"
+    ],
+    "fact": "Pays : Azerbaïdjan. Frontières terrestres avec : Arménie, Géorgie, Iran, Russie, Turquie.",
+    "map": {
+     "k": "031",
+     "vb": [
+      513.3,
+      83.4,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Baku"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Tachkent",
+    "decoys": [
+     "Achgabat",
+     "Astana",
+     "Douchanbé"
+    ],
+    "fact": "Pays : Ouzbékistan. Frontières terrestres avec : Afghanistan, Kazakhstan, Kirghizistan, Tadjikistan, Turkménistan.",
+    "map": {
+     "k": "860",
+     "vb": [
+      555.4,
+      79.5,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Tashkent"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Achgabat",
+    "decoys": [
+     "Tachkent",
+     "Téhéran",
+     "Astana"
+    ],
+    "fact": "Pays : Turkménistan. Frontières terrestres avec : Afghanistan, Iran, Kazakhstan, Ouzbékistan.",
+    "map": {
+     "k": "795",
+     "vb": [
+      544.8,
+      87.2,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Ashgabat"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bichkek",
+    "decoys": [
+     "Douchanbé",
+     "Tachkent",
+     "Astana"
+    ],
+    "fact": "Pays : Kirghizistan. Frontières terrestres avec : Chine, Kazakhstan, Ouzbékistan, Tadjikistan.",
+    "map": {
+     "k": "417",
+     "vb": [
+      583,
+      79.9,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Bishkek"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Douchanbé",
+    "decoys": [
+     "Bichkek",
+     "Tachkent",
+     "Islamabad"
+    ],
+    "fact": "Pays : Tadjikistan. Frontières terrestres avec : Afghanistan, Chine, Kirghizistan, Ouzbékistan.",
+    "map": {
+     "k": "762",
+     "vb": [
+      576.2,
+      87.6,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Dushanbe"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Vientiane",
+    "decoys": [
+     "Hanoï",
+     "Bangkok",
+     "Phnom Penh"
+    ],
+    "fact": "Pays : Laos. Frontières terrestres avec : Birmanie, Cambodge, Chine, Thaïlande, Viêt Nam.",
+    "map": {
+     "k": "418",
+     "vb": [
+      677.8,
+      155.1,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Phnom Penh",
+    "decoys": [
+     "Hanoï",
+     "Bangkok",
+     "Vientiane"
+    ],
+    "fact": "Pays : Cambodge. Frontières terrestres avec : Laos, Thaïlande, Viêt Nam.",
+    "map": {
+     "k": "116",
+     "vb": [
+      682.8,
+      173.6,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Thimphou",
+    "decoys": [
+     "Dacca",
+     "Katmandou",
+     "New Delhi"
+    ],
+    "fact": "Pays : Bhoutan. Frontières terrestres avec : Chine, Inde.",
+    "map": {
+     "k": "064",
+     "vb": [
+      635.4,
+      124.7,
+      220,
+      137.5
+     ],
+     "ring": [
+      745.4,
+      193.5,
+      7.6
+     ]
+    },
+    "accept": [
+     "Thimphu"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Katmandou",
+    "decoys": [
+     "Thimphou",
+     "New Delhi",
+     "Dacca"
+    ],
+    "fact": "Pays : Népal. Frontières terrestres avec : Chine, Inde.",
+    "map": {
+     "k": "524",
+     "vb": [
+      617.9,
+      121.9,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Kathmandu"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Dacca",
+    "decoys": [
+     "Thimphou",
+     "New Delhi",
+     "Katmandou"
+    ],
+    "fact": "Pays : Bangladesh. Frontières terrestres avec : Birmanie, Inde.",
+    "map": {
+     "k": "050",
+     "vb": [
+      637.4,
+      137.2,
+      220,
+      137.5
+     ]
+    },
+    "accept": [
+     "Dhaka",
+     "Dacca"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Ouagadougou",
+    "decoys": [
+     "Lomé",
+     "Porto-Novo",
+     "Monrovia"
+    ],
+    "fact": "Pays : Burkina Faso. Frontières terrestres avec : Bénin, Côte d'Ivoire, Ghana, Mali, Niger, Togo.",
+    "map": {
+     "k": "854",
+     "vb": [
+      385.6,
+      174.6,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Porto-Novo",
+    "decoys": [
+     "Lomé",
+     "Ouagadougou",
+     "Abuja"
+    ],
+    "fact": "Pays : Bénin. Frontières terrestres avec : Burkina Faso, Niger, Nigeria, Togo.",
+    "map": {
+     "k": "204",
+     "vb": [
+      396.4,
+      184.2,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Lomé",
+    "decoys": [
+     "Porto-Novo",
+     "Ouagadougou",
+     "Abuja"
+    ],
+    "fact": "Pays : Togo. Frontières terrestres avec : Bénin, Burkina Faso, Ghana.",
+    "map": {
+     "k": "768",
+     "vb": [
+      392.4,
+      186.5,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Lilongwe",
+    "decoys": [
+     "Gitega",
+     "Kigali",
+     "Antananarivo"
+    ],
+    "fact": "Pays : Malawi. Frontières terrestres avec : Mozambique, Tanzanie, Zambie.",
+    "map": {
+     "k": "454",
+     "vb": [
+      485.5,
+      257.6,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Kigali",
+    "decoys": [
+     "Gitega",
+     "Nairobi",
+     "Kinshasa"
+    ],
+    "fact": "Pays : Rwanda. Frontières terrestres avec : Burundi, Ouganda, RD Congo, Tanzanie.",
+    "map": {
+     "k": "646",
+     "vb": [
+      474,
+      220.8,
+      220,
+      137.5
+     ],
+     "ring": [
+      584,
+      289.5,
+      5.8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Asmara",
+    "decoys": [
+     "Djibouti",
+     "Addis-Abeba",
+     "Riyad"
+    ],
+    "fact": "Pays : Érythrée. Frontières terrestres avec : Djibouti, Éthiopie, Soudan.",
+    "map": {
+     "k": "232",
+     "vb": [
+      500.8,
+      165,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Georgetown",
+    "decoys": [
+     "Paramaribo",
+     "Bogota",
+     "Panama"
+    ],
+    "fact": "Pays : Guyana. Frontières terrestres avec : Brésil, Suriname, Venezuela.",
+    "map": {
+     "k": "328",
+     "vb": [
+      224.4,
+      198.6,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Asunción",
+    "decoys": [
+     "Sucre",
+     "Brasília",
+     "Montevideo"
+    ],
+    "fact": "Pays : Paraguay. Frontières terrestres avec : Argentine, Bolivie, Brésil.",
+    "map": {
+     "k": "600",
+     "vb": [
+      229.8,
+      290.8,
+      220,
+      137.5
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Montevideo",
+    "decoys": [
+     "Buenos Aires",
+     "Asunción",
+     "Santiago"
+    ],
+    "fact": "Pays : Uruguay. Frontières terrestres avec : Argentine, Brésil.",
+    "map": {
+     "k": "858",
+     "vb": [
+      241.3,
+      320.6,
+      220,
+      137.5
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "name": "Les capitales · Difficile",
+  "tier": 3,
+  "decadeKey": "capitales",
+  "groupTitle": "Les capitales",
+  "decade": "90 capitales",
+  "groupBlurb": "Un pays est surligné en or : trouve sa capitale.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "capitale",
+  "color": "#c98be0",
+  "blurb": "Capitales d'Afrique, du Golfe et d'Amérique centrale.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Gitega",
+    "decoys": [
+     "Kigali",
+     "Kinshasa",
+     "Nairobi"
+    ],
+    "fact": "Pays : Burundi. Bujumbura reste la capitale économique. Frontières terrestres avec : RD Congo, Rwanda, Tanzanie.",
+    "map": {
+     "k": "108",
+     "vb": [
+      484.1,
+      231.7,
+      200,
+      125
+     ],
+     "ring": [
+      584.1,
+      294.2,
+      6.5
+     ]
+    },
+    "accept": [
+     "Bujumbura"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Djibouti",
+    "decoys": [
+     "Addis-Abeba",
+     "Asmara",
+     "Djouba"
+    ],
+    "fact": "Pays : Djibouti. Frontières terrestres avec : Érythrée, Éthiopie.",
+    "map": {
+     "k": "262",
+     "vb": [
+      519,
+      182.2,
+      200,
+      125
+     ],
+     "ring": [
+      619,
+      244.7,
+      5.9
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Malabo",
+    "decoys": [
+     "Libreville",
+     "Abuja",
+     "Porto-Novo"
+    ],
+    "fact": "Pays : Guinée équatoriale. Frontières terrestres avec : Cameroun, Gabon.",
+    "map": {
+     "k": "226",
+     "vb": [
+      427.8,
+      213,
+      200,
+      125
+     ],
+     "ring": [
+      527.8,
+      275.5,
+      7.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Libreville",
+    "decoys": [
+     "Malabo",
+     "Kinshasa",
+     "Abuja"
+    ],
+    "fact": "Pays : Gabon. Frontières terrestres avec : Cameroun, Congo, Guinée équatoriale.",
+    "map": {
+     "k": "266",
+     "vb": [
+      432.6,
+      223.3,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bissau",
+    "decoys": [
+     "Banjul",
+     "Freetown",
+     "Monrovia"
+    ],
+    "fact": "Pays : Guinée-Bissau. Frontières terrestres avec : Guinée, Sénégal.",
+    "map": {
+     "k": "624",
+     "vb": [
+      357.6,
+      182.3,
+      200,
+      125
+     ],
+     "ring": [
+      457.6,
+      244.8,
+      7.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Banjul",
+    "decoys": [
+     "Bissau",
+     "Freetown",
+     "Nouakchott"
+    ],
+    "fact": "Pays : Gambie. Frontières terrestres avec : Sénégal.",
+    "map": {
+     "k": "270",
+     "vb": [
+      357.3,
+      177,
+      200,
+      125
+     ],
+     "ring": [
+      457.3,
+      239.5,
+      7.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Freetown",
+    "decoys": [
+     "Monrovia",
+     "Bissau",
+     "Banjul"
+    ],
+    "fact": "Pays : Sierra Leone. Frontières terrestres avec : Guinée, Liberia.",
+    "map": {
+     "k": "694",
+     "vb": [
+      367,
+      193.2,
+      200,
+      125
+     ],
+     "ring": [
+      467,
+      255.7,
+      8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Monrovia",
+    "decoys": [
+     "Freetown",
+     "Bissau",
+     "Banjul"
+    ],
+    "fact": "Pays : Liberia. Frontières terrestres avec : Côte d'Ivoire, Guinée, Sierra Leone.",
+    "map": {
+     "k": "430",
+     "vb": [
+      373.5,
+      199.7,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Mbabane",
+    "decoys": [
+     "Maseru",
+     "Pretoria",
+     "Gaborone"
+    ],
+    "fact": "Pays : Eswatini. Lobamba est la capitale législative. Frontières terrestres avec : Afrique du Sud, Mozambique.",
+    "map": {
+     "k": "748",
+     "vb": [
+      485.5,
+      307.2,
+      200,
+      125
+     ],
+     "ring": [
+      585.5,
+      369.7,
+      5.6
+     ]
+    },
+    "accept": [
+     "Lobamba"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Maseru",
+    "decoys": [
+     "Pretoria",
+     "Mbabane",
+     "Gaborone"
+    ],
+    "fact": "Pays : Lesotho. Frontières terrestres avec : Afrique du Sud.",
+    "map": {
+     "k": "426",
+     "vb": [
+      476.1,
+      317.3,
+      200,
+      125
+     ],
+     "ring": [
+      576.1,
+      379.8,
+      6.4
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Gaborone",
+    "decoys": [
+     "Windhoek",
+     "Pretoria",
+     "Mbabane"
+    ],
+    "fact": "Pays : Botswana. Frontières terrestres avec : Afrique du Sud, Namibie, Zimbabwe.",
+    "map": {
+     "k": "072",
+     "vb": [
+      467.6,
+      293.5,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Windhoek",
+    "decoys": [
+     "Gaborone",
+     "Pretoria",
+     "Maseru"
+    ],
+    "fact": "Pays : Namibie. Frontières terrestres avec : Afrique du Sud, Angola, Botswana, Zambie.",
+    "map": {
+     "k": "516",
+     "vb": [
+      451.2,
+      295.6,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Bangui",
+    "decoys": [
+     "Djouba",
+     "N'Djamena",
+     "Malabo"
+    ],
+    "fact": "Pays : Centrafrique. Frontières terrestres avec : Cameroun, Congo, RD Congo, Soudan, Soudan du Sud, Tchad.",
+    "map": {
+     "k": "140",
+     "vb": [
+      458.7,
+      199.1,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Djouba",
+    "decoys": [
+     "Bangui",
+     "Addis-Abeba",
+     "Kigali"
+    ],
+    "fact": "Pays : Soudan du Sud. Frontières terrestres avec : Centrafrique, Éthiopie, Kenya, Ouganda, RD Congo, Soudan.",
+    "map": {
+     "k": "728",
+     "vb": [
+      483.4,
+      195.1,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Juba"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Nouakchott",
+    "decoys": [
+     "Rabat",
+     "Banjul",
+     "Bissau"
+    ],
+    "fact": "Pays : Mauritanie. Frontières terrestres avec : Algérie, Mali, Sahara occidental, Sénégal.",
+    "map": {
+     "k": "478",
+     "vb": [
+      369.9,
+      152.2,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "N'Djamena",
+    "decoys": [
+     "Bangui",
+     "Abuja",
+     "Djouba"
+    ],
+    "fact": "Pays : Tchad. Frontières terrestres avec : Cameroun, Centrafrique, Libye, Niger, Nigeria, Soudan.",
+    "map": {
+     "k": "148",
+     "vb": [
+      452,
+      170.3,
+      200.1,
+      125.1
+     ]
+    },
+    "accept": [
+     "Ndjamena"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Doha",
+    "decoys": [
+     "Riyad",
+     "Koweït",
+     "Mascate"
+    ],
+    "fact": "Pays : Qatar. Frontières terrestres avec : Arabie saoudite.",
+    "map": {
+     "k": "634",
+     "vb": [
+      539.6,
+      138,
+      200,
+      125
+     ],
+     "ring": [
+      639.6,
+      200.5,
+      5.6
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Koweït",
+    "decoys": [
+     "Bagdad",
+     "Doha",
+     "Riyad"
+    ],
+    "fact": "Pays : Koweït. Frontières terrestres avec : Arabie saoudite, Irak.",
+    "map": {
+     "k": "414",
+     "vb": [
+      528.3,
+      125,
+      200,
+      125
+     ],
+     "ring": [
+      628.3,
+      187.5,
+      5.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Mascate",
+    "decoys": [
+     "Doha",
+     "Riyad",
+     "Koweït"
+    ],
+    "fact": "Pays : Oman. Frontières terrestres avec : Arabie saoudite, Émirats arabes unis, Yémen.",
+    "map": {
+     "k": "512",
+     "vb": [
+      554,
+      152.9,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Muscat"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Beyrouth",
+    "decoys": [
+     "Amman",
+     "Ankara",
+     "Bagdad"
+    ],
+    "fact": "Pays : Liban. Frontières terrestres avec : Israël, Syrie.",
+    "map": {
+     "k": "422",
+     "vb": [
+      495.3,
+      110.1,
+      200,
+      125
+     ],
+     "ring": [
+      595.3,
+      172.6,
+      5.6
+     ]
+    },
+    "accept": [
+     "Beirut"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Amman",
+    "decoys": [
+     "Beyrouth",
+     "Bagdad",
+     "Le Caire"
+    ],
+    "fact": "Pays : Jordanie. Frontières terrestres avec : Arabie saoudite, Irak, Israël, Palestine, Syrie.",
+    "map": {
+     "k": "400",
+     "vb": [
+      499.6,
+      118.6,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Podgorica",
+    "decoys": [
+     "Tirana",
+     "Sarajevo",
+     "Skopje"
+    ],
+    "fact": "Pays : Monténégro. Frontières terrestres avec : Albanie, Bosnie-Herzégovine, Croatie, Kosovo, Serbie.",
+    "map": {
+     "k": "499",
+     "vb": [
+      449.7,
+      81.4,
+      200,
+      125
+     ],
+     "ring": [
+      549.7,
+      143.9,
+      5.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Sarajevo",
+    "decoys": [
+     "Zagreb",
+     "Podgorica",
+     "Ljubljana"
+    ],
+    "fact": "Pays : Bosnie-Herzégovine. Frontières terrestres avec : Croatie, Monténégro, Serbie.",
+    "map": {
+     "k": "070",
+     "vb": [
+      444.9,
+      77.4,
+      200,
+      125
+     ],
+     "ring": [
+      544.9,
+      139.9,
+      8
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Belmopan",
+    "decoys": [
+     "San Salvador",
+     "Managua",
+     "San José"
+    ],
+    "fact": "Pays : Belize. Frontières terrestres avec : Guatemala, Mexique.",
+    "map": {
+     "k": "084",
+     "vb": [
+      154.1,
+      164.7,
+      200,
+      125
+     ],
+     "ring": [
+      254.1,
+      227.2,
+      7.2
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "San Salvador",
+    "decoys": [
+     "Managua",
+     "Belmopan",
+     "San José"
+    ],
+    "fact": "Pays : Salvador. Frontières terrestres avec : Guatemala, Honduras.",
+    "map": {
+     "k": "222",
+     "vb": [
+      152.2,
+      175.8,
+      200,
+      125
+     ],
+     "ring": [
+      252.2,
+      238.3,
+      6.3
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "San José",
+    "decoys": [
+     "Managua",
+     "Panama",
+     "San Salvador"
+    ],
+    "fact": "Pays : Costa Rica. Frontières terrestres avec : Nicaragua, Panama.",
+    "map": {
+     "k": "188",
+     "vb": [
+      164.3,
+      189.4,
+      200,
+      125
+     ],
+     "ring": [
+      264.3,
+      251.9,
+      8.1
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Paramaribo",
+    "decoys": [
+     "Georgetown",
+     "Bogota",
+     "Brasília"
+    ],
+    "fact": "Pays : Suriname. Frontières terrestres avec : Brésil, France, Guyana.",
+    "map": {
+     "k": "740",
+     "vb": [
+      242.6,
+      208,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Panama",
+    "decoys": [
+     "San José",
+     "Managua",
+     "Bogota"
+    ],
+    "fact": "Pays : Panama. Frontières terrestres avec : Colombie, Costa Rica.",
+    "map": {
+     "k": "591",
+     "vb": [
+      175.4,
+      193.3,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Dili",
+    "decoys": [
+     "Jakarta",
+     "Canberra",
+     "Port Moresby"
+    ],
+    "fact": "Pays : Timor oriental. Frontières terrestres avec : Indonésie.",
+    "map": {
+     "k": "626",
+     "vb": [
+      752.1,
+      249.7,
+      200,
+      125
+     ],
+     "ring": [
+      852.1,
+      312.2,
+      7.7
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est la capitale de ce pays ?",
+    "answer": "Port Moresby",
+    "decoys": [
+     "Dili",
+     "Canberra",
+     "Jakarta"
+    ],
+    "fact": "Pays : Papouasie-Nouvelle-Guinée. Frontières terrestres avec : Indonésie.",
+    "map": {
+     "k": "598",
+     "vb": [
+      816.3,
+      242.2,
+      200,
+      125
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "name": "Les villes · Facile",
+  "tier": 1,
   "decadeKey": "villes",
   "groupTitle": "Les villes",
   "decade": "90 villes",
@@ -31961,10 +33401,10 @@ const CARTE = [
      ],
      "kc": "040",
      "vb": [
-      500.8,
-      101.2,
-      80,
-      50
+      420.8,
+      51.2,
+      240,
+      150
      ]
     },
     "accept": [
@@ -31977,8 +33417,8 @@ const CARTE = [
     "answer": "Prague",
     "decoys": [
      "Vienne",
-     "Berlin",
-     "Munich"
+     "Munich",
+     "Bratislava"
     ],
     "fact": "Capitale de la Tchéquie, sur la Vltava.",
     "map": {
@@ -31988,10 +33428,10 @@ const CARTE = [
      ],
      "kc": "203",
      "vb": [
-      495.5,
-      95.3,
-      80,
-      50
+      415.5,
+      45.3,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32015,10 +33455,10 @@ const CARTE = [
      ],
      "kc": "348",
      "vb": [
-      507.6,
-      103.5,
-      80,
-      50
+      427.6,
+      53.5,
+      240,
+      150
      ]
     }
    },
@@ -32039,10 +33479,10 @@ const CARTE = [
      ],
      "kc": "616",
      "vb": [
-      511.1,
-      88.6,
-      80,
-      50
+      431.1,
+      38.6,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32066,10 +33506,10 @@ const CARTE = [
      ],
      "kc": "752",
      "vb": [
-      501.8,
-      66.9,
-      80,
-      50
+      421.8,
+      16.9,
+      240,
+      150
      ]
     }
    },
@@ -32090,10 +33530,10 @@ const CARTE = [
      ],
      "kc": "578",
      "vb": [
-      484.8,
-      65.2,
-      80,
-      50
+      404.8,
+      15.2,
+      240,
+      150
      ]
     }
    },
@@ -32104,7 +33544,7 @@ const CARTE = [
     "decoys": [
      "Göteborg",
      "Hambourg",
-     "Berlin"
+     "Oslo"
     ],
     "fact": "Capitale du Danemark, sur l'île de Seeland.",
     "map": {
@@ -32114,10 +33554,10 @@ const CARTE = [
      ],
      "kc": "208",
      "vb": [
-      489.9,
-      77.9,
-      80,
-      50
+      409.9,
+      27.9,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32141,10 +33581,10 @@ const CARTE = [
      ],
      "kc": "246",
      "vb": [
-      517.4,
-      64.4,
-      80,
-      50
+      437.4,
+      14.4,
+      240,
+      150
      ]
     }
    },
@@ -32165,10 +33605,10 @@ const CARTE = [
      ],
      "kc": "372",
      "vb": [
-      444.9,
-      85.1,
-      80,
-      50
+      364.9,
+      35.1,
+      240,
+      150
      ]
     }
    },
@@ -32189,10 +33629,10 @@ const CARTE = [
      ],
      "kc": "826",
      "vb": [
-      452.4,
-      77.1,
-      80,
-      50
+      372.4,
+      27.1,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32205,8 +33645,8 @@ const CARTE = [
     "answer": "Munich",
     "decoys": [
      "Zurich",
-     "Venise",
-     "Prague"
+     "Prague",
+     "Strasbourg"
     ],
     "fact": "Capitale de la Bavière, dans le sud de l'Allemagne.",
     "map": {
@@ -32216,10 +33656,10 @@ const CARTE = [
      ],
      "kc": "276",
      "vb": [
-      488.8,
-      101.4,
-      80,
-      50
+      408.8,
+      51.4,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32243,10 +33683,10 @@ const CARTE = [
      ],
      "kc": "380",
      "vb": [
-      483.2,
-      110,
-      80,
-      50
+      403.2,
+      60,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32258,9 +33698,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Naples",
     "decoys": [
-     "Rome",
      "Split",
-     "Florence"
+     "Florence",
+     "Podgorica"
     ],
     "fact": "Grande ville du sud de l'Italie, au pied du Vésuve.",
     "map": {
@@ -32270,10 +33710,10 @@ const CARTE = [
      ],
      "kc": "380",
      "vb": [
-      496.9,
-      124.9,
-      80,
-      50
+      416.9,
+      74.9,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32285,9 +33725,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Séville",
     "decoys": [
-     "Lisbonne",
      "Rabat",
-     "Madrid"
+     "Casablanca",
+     "Porto"
     ],
     "fact": "Espagne. Capitale de l'Andalousie, sur le Guadalquivir.",
     "map": {
@@ -32297,10 +33737,10 @@ const CARTE = [
      ],
      "kc": "724",
      "vb": [
-      444.3,
-      136.1,
-      80,
-      50
+      364.3,
+      86.1,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32312,9 +33752,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Porto",
     "decoys": [
-     "Lisbonne",
-     "Madrid",
-     "Séville"
+     "Séville",
+     "Bilbao",
+     "Valence"
     ],
     "fact": "Deuxième ville du Portugal, sur le Douro.",
     "map": {
@@ -32324,10 +33764,10 @@ const CARTE = [
      ],
      "kc": "620",
      "vb": [
-      437.8,
-      123.9,
-      80,
-      50
+      357.8,
+      73.9,
+      240,
+      150
      ]
     }
    },
@@ -32336,9 +33776,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Genève",
     "decoys": [
-     "Lyon",
      "Turin",
-     "Zurich"
+     "Zurich",
+     "Milan"
     ],
     "fact": "Suisse. Ville suisse au bout du lac Léman, siège européen de l'ONU.",
     "map": {
@@ -32348,10 +33788,10 @@ const CARTE = [
      ],
      "kc": "756",
      "vb": [
-      475.5,
-      107.6,
-      80,
-      50
+      395.5,
+      57.6,
+      240,
+      150
      ]
     }
    },
@@ -32372,10 +33812,10 @@ const CARTE = [
      ],
      "kc": "643",
      "vb": [
-      529.8,
-      65.1,
-      80,
-      50
+      449.8,
+      15.1,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32388,9 +33828,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Chicago",
     "decoys": [
-     "Toronto",
      "Washington",
-     "New York"
+     "Ottawa",
+     "Montréal"
     ],
     "fact": "Grande ville des États-Unis, au bord du lac Michigan.",
     "map": {
@@ -32400,10 +33840,10 @@ const CARTE = [
      ],
      "kc": "840",
      "vb": [
-      234.6,
-      121.5,
-      80,
-      50
+      154.6,
+      71.5,
+      240,
+      150
      ]
     }
    },
@@ -32412,9 +33852,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "San Francisco",
     "decoys": [
-     "Los Angeles",
      "Seattle",
-     "Vancouver"
+     "Vancouver",
+     "Houston"
     ],
     "fact": "États-Unis. Ville de Californie célèbre pour le Golden Gate Bridge.",
     "map": {
@@ -32424,10 +33864,10 @@ const CARTE = [
      ],
      "kc": "840",
      "vb": [
-      139.4,
-      134.9,
-      80,
-      50
+      59.4,
+      84.9,
+      240,
+      150
      ]
     }
    },
@@ -32448,10 +33888,10 @@ const CARTE = [
      ],
      "kc": "124",
      "vb": [
-      274.1,
-      109.9,
-      80,
-      50
+      194.1,
+      59.9,
+      240,
+      150
      ]
     }
    },
@@ -32462,7 +33902,7 @@ const CARTE = [
     "decoys": [
      "Seattle",
      "San Francisco",
-     "Los Angeles"
+     "Houston"
     ],
     "fact": "Grande ville de la côte Pacifique du Canada.",
     "map": {
@@ -32472,10 +33912,10 @@ const CARTE = [
      ],
      "kc": "124",
      "vb": [
-      155.4,
-      97.8,
-      80,
-      50
+      75.4,
+      47.8,
+      240,
+      150
      ]
     }
    },
@@ -32496,10 +33936,10 @@ const CARTE = [
      ],
      "kc": "604",
      "vb": [
-      244.8,
-      297.4,
-      80,
-      50
+      164.8,
+      247.4,
+      240,
+      150
      ]
     }
    },
@@ -32510,7 +33950,7 @@ const CARTE = [
     "decoys": [
      "Valparaíso",
      "Córdoba",
-     "Buenos Aires"
+     "Montevideo"
     ],
     "fact": "Capitale du Chili, au pied de la cordillère des Andes.",
     "map": {
@@ -32520,10 +33960,10 @@ const CARTE = [
      ],
      "kc": "152",
      "vb": [
-      271.9,
-      367.4,
-      80,
-      50
+      191.9,
+      317.4,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32536,8 +33976,8 @@ const CARTE = [
     "answer": "Bogota",
     "decoys": [
      "Medellín",
-     "Quito",
-     "Guayaquil"
+     "Panama",
+     "Quito"
     ],
     "fact": "Capitale de la Colombie, à environ 2 600 mètres d'altitude.",
     "map": {
@@ -32547,10 +33987,10 @@ const CARTE = [
      ],
      "kc": "170",
      "vb": [
-      251.9,
-      242.9,
-      80,
-      50
+      171.9,
+      192.9,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32574,10 +34014,10 @@ const CARTE = [
      ],
      "kc": "404",
      "vb": [
-      563.5,
-      262.4,
-      80,
-      50
+      483.5,
+      212.4,
+      240,
+      150
      ]
     }
    },
@@ -32586,9 +34026,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Dakar",
     "decoys": [
-     "Bamako",
-     "Abidjan",
-     "Accra"
+     "Nouakchott",
+     "Conakry",
+     "Bamako"
     ],
     "fact": "Capitale du Sénégal, à la pointe ouest de l'Afrique.",
     "map": {
@@ -32598,10 +34038,10 @@ const CARTE = [
      ],
      "kc": "686",
      "vb": [
-      411.4,
-      210.4,
-      80,
-      50
+      331.4,
+      160.4,
+      240,
+      150
      ]
     }
    },
@@ -32622,10 +34062,10 @@ const CARTE = [
      ],
      "kc": "504",
      "vb": [
-      439.8,
-      148.6,
-      80,
-      50
+      359.8,
+      98.6,
+      240,
+      150
      ]
     }
    },
@@ -32636,7 +34076,7 @@ const CARTE = [
     "decoys": [
      "Pyongyang",
      "Busan",
-     "Shanghai"
+     "Vladivostok"
     ],
     "fact": "Capitale de la Corée du Sud, sur le fleuve Han.",
     "map": {
@@ -32646,10 +34086,10 @@ const CARTE = [
      ],
      "kc": "410",
      "vb": [
-      792.8,
-      135.5,
-      80,
-      50
+      712.8,
+      85.5,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32662,8 +34102,8 @@ const CARTE = [
     "answer": "Singapour",
     "decoys": [
      "Kuala Lumpur",
-     "Jakarta",
-     "Ho Chi Minh-Ville"
+     "Penang",
+     "Jakarta"
     ],
     "fact": "Singapour. Cité-État à la pointe sud de la péninsule malaise.",
     "map": {
@@ -32673,10 +34113,10 @@ const CARTE = [
      ],
      "kc": "702",
      "vb": [
-      751.9,
-      253.8,
-      80,
-      50
+      671.9,
+      203.8,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32690,7 +34130,7 @@ const CARTE = [
     "decoys": [
      "Katmandou",
      "Karachi",
-     "Bombay"
+     "Thimphou"
     ],
     "fact": "Capitale de l'Inde, dans l'agglomération de Delhi.",
     "map": {
@@ -32700,10 +34140,10 @@ const CARTE = [
      ],
      "kc": "356",
      "vb": [
-      668.7,
-      164.8,
-      80,
-      50
+      588.7,
+      114.8,
+      240,
+      150
      ]
     },
     "accept": [
@@ -32713,9 +34153,9 @@ const CARTE = [
   ]
  },
  {
-  "id": 6,
-  "name": "Les villes · Difficile",
-  "tier": 3,
+  "id": 32,
+  "name": "Les villes · Moyen",
+  "tier": 2,
   "decadeKey": "villes",
   "groupTitle": "Les villes",
   "decade": "90 villes",
@@ -32745,10 +34185,10 @@ const CARTE = [
      ],
      "kc": "616",
      "vb": [
-      511.6,
-      96.9,
-      75,
-      46.9
+      439.1,
+      51.6,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -32772,10 +34212,10 @@ const CARTE = [
      ],
      "kc": "703",
      "vb": [
-      505.1,
-      103,
-      75,
-      46.9
+      432.6,
+      57.7,
+      220,
+      137.5
      ]
     }
    },
@@ -32786,7 +34226,7 @@ const CARTE = [
     "decoys": [
      "Zagreb",
      "Graz",
-     "Venise"
+     "Vienne"
     ],
     "fact": "Capitale de la Slovénie.",
     "map": {
@@ -32796,10 +34236,10 @@ const CARTE = [
      ],
      "kc": "705",
      "vb": [
-      499.1,
-      109.6,
-      75,
-      46.9
+      426.6,
+      64.3,
+      220,
+      137.5
      ]
     }
    },
@@ -32820,10 +34260,10 @@ const CARTE = [
      ],
      "kc": "191",
      "vb": [
-      502.8,
-      110.4,
-      75,
-      46.9
+      430.3,
+      65.1,
+      220,
+      137.5
      ]
     }
    },
@@ -32844,10 +34284,10 @@ const CARTE = [
      ],
      "kc": "688",
      "vb": [
-      514.4,
-      113.7,
-      75,
-      46.9
+      441.9,
+      68.4,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -32871,10 +34311,10 @@ const CARTE = [
      ],
      "kc": "642",
      "vb": [
-      528.8,
-      114.9,
-      75,
-      46.9
+      456.3,
+      69.5,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -32898,10 +34338,10 @@ const CARTE = [
      ],
      "kc": "100",
      "vb": [
-      522.3,
-      120.4,
-      75,
-      46.9
+      449.8,
+      75.1,
+      220,
+      137.5
      ]
     }
    },
@@ -32922,10 +34362,10 @@ const CARTE = [
      ],
      "kc": "804",
      "vb": [
-      537.5,
-      95.7,
-      75,
-      46.9
+      465,
+      50.4,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -32949,10 +34389,10 @@ const CARTE = [
      ],
      "kc": "112",
      "vb": [
-      528.8,
-      85,
-      75,
-      46.9
+      456.3,
+      39.6,
+      220,
+      137.5
      ]
     }
    },
@@ -32973,10 +34413,10 @@ const CARTE = [
      ],
      "kc": "428",
      "vb": [
-      519.3,
-      75.6,
-      75,
-      46.9
+      446.8,
+      30.3,
+      220,
+      137.5
      ]
     }
    },
@@ -32997,10 +34437,10 @@ const CARTE = [
      ],
      "kc": "233",
      "vb": [
-      519.7,
-      68.1,
-      75,
-      46.9
+      447.2,
+      22.8,
+      220,
+      137.5
      ]
     }
    },
@@ -33021,10 +34461,10 @@ const CARTE = [
      ],
      "kc": "440",
      "vb": [
-      523,
-      82.5,
-      75,
-      46.9
+      450.5,
+      37.2,
+      220,
+      137.5
      ]
     }
    },
@@ -33045,10 +34485,10 @@ const CARTE = [
      ],
      "kc": "268",
      "vb": [
-      577.8,
-      123.6,
-      75,
-      46.9
+      505.3,
+      78.3,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33072,10 +34512,10 @@ const CARTE = [
      ],
      "kc": "051",
      "vb": [
-      577.9,
-      128.6,
-      75,
-      46.9
+      505.4,
+      83.3,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33099,10 +34539,10 @@ const CARTE = [
      ],
      "kc": "031",
      "vb": [
-      591.6,
-      127.8,
-      75,
-      46.9
+      519.1,
+      82.5,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33126,10 +34566,10 @@ const CARTE = [
      ],
      "kc": "860",
      "vb": [
-      641.1,
-      125,
-      75,
-      46.9
+      568.6,
+      79.7,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33153,10 +34593,10 @@ const CARTE = [
      ],
      "kc": "398",
      "vb": [
-      659,
-      118.7,
-      75,
-      46.9
+      586.5,
+      73.4,
+      220,
+      137.5
      ]
     }
    },
@@ -33166,8 +34606,8 @@ const CARTE = [
     "answer": "Oulan-Bator",
     "decoys": [
      "Irkoutsk",
-     "Pékin",
-     "Lhassa"
+     "Krasnoïarsk",
+     "Chengdu"
     ],
     "fact": "Capitale de la Mongolie.",
     "map": {
@@ -33177,10 +34617,10 @@ const CARTE = [
      ],
      "kc": "496",
      "vb": [
-      729.1,
-      103.7,
-      75,
-      46.9
+      656.6,
+      58.4,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33205,10 +34645,10 @@ const CARTE = [
      ],
      "kc": "524",
      "vb": [
-      693.7,
-      169.3,
-      75,
-      46.9
+      621.2,
+      124,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33221,8 +34661,8 @@ const CARTE = [
     "answer": "Hanoï",
     "decoys": [
      "Vientiane",
-     "Hong Kong",
-     "Bangkok"
+     "Kunming",
+     "Hong Kong"
     ],
     "fact": "Capitale du Viêt Nam, sur le fleuve Rouge.",
     "map": {
@@ -33232,10 +34672,10 @@ const CARTE = [
      ],
      "kc": "704",
      "vb": [
-      754,
-      191.2,
-      75,
-      46.9
+      681.5,
+      145.9,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33259,10 +34699,10 @@ const CARTE = [
      ],
      "kc": "608",
      "vb": [
-      799.3,
-      212.2,
-      75,
-      46.9
+      726.8,
+      166.9,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33286,10 +34726,10 @@ const CARTE = [
      ],
      "kc": "360",
      "vb": [
-      762.4,
-      280,
-      75,
-      46.9
+      689.9,
+      234.7,
+      220,
+      137.5
      ]
     }
    },
@@ -33310,10 +34750,10 @@ const CARTE = [
      ],
      "kc": "231",
      "vb": [
-      571.1,
-      230.4,
-      75,
-      46.9
+      498.6,
+      185.1,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33325,9 +34765,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Lagos",
     "decoys": [
+     "Lomé",
      "Accra",
-     "Abuja",
-     "Abidjan"
+     "Abuja"
     ],
     "fact": "Plus grande ville du Nigeria, sur le golfe de Guinée. La capitale est Abuja.",
     "map": {
@@ -33337,10 +34777,10 @@ const CARTE = [
      ],
      "kc": "566",
      "vb": [
-      472,
-      238.6,
-      75,
-      46.9
+      399.5,
+      193.2,
+      220,
+      137.5
      ]
     }
    },
@@ -33351,7 +34791,7 @@ const CARTE = [
     "decoys": [
      "Brazzaville",
      "Luanda",
-     "Lagos"
+     "Yaoundé"
     ],
     "fact": "Capitale de la RD Congo, sur le fleuve Congo, face à Brazzaville.",
     "map": {
@@ -33361,10 +34801,10 @@ const CARTE = [
      ],
      "kc": "180",
      "vb": [
-      505.4,
-      274.2,
-      75,
-      46.9
+      432.9,
+      228.9,
+      220,
+      137.5
      ]
     }
    },
@@ -33375,7 +34815,7 @@ const CARTE = [
     "decoys": [
      "Toamasina",
      "Dar es Salaam",
-     "Mombasa"
+     "Harare"
     ],
     "fact": "Capitale de Madagascar, sur les hauts plateaux.",
     "map": {
@@ -33385,10 +34825,10 @@ const CARTE = [
      ],
      "kc": "450",
      "vb": [
-      593.9,
-      321.3,
-      75,
-      46.9
+      521.4,
+      276,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33412,10 +34852,10 @@ const CARTE = [
      ],
      "kc": "218",
      "vb": [
-      241.9,
-      260.4,
-      75,
-      46.9
+      169.4,
+      215,
+      220,
+      137.5
      ]
     }
    },
@@ -33424,9 +34864,9 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "La Paz",
     "decoys": [
+     "Santa Cruz",
      "Cusco",
-     "Lima",
-     "Asunción"
+     "Lima"
     ],
     "fact": "Siège du gouvernement de la Bolivie, à plus de 3 600 mètres d'altitude.",
     "map": {
@@ -33436,10 +34876,10 @@ const CARTE = [
      ],
      "kc": "068",
      "vb": [
-      273.3,
-      313.5,
-      75,
-      46.9
+      200.8,
+      268.2,
+      220,
+      137.5
      ]
     },
     "accept": [
@@ -33451,8 +34891,8 @@ const CARTE = [
     "q": "Quelle est cette ville ?",
     "answer": "Montevideo",
     "decoys": [
-     "Buenos Aires",
      "Córdoba",
+     "Ciudad del Este",
      "Asunción"
     ],
     "fact": "Capitale de l'Uruguay, sur le Río de la Plata.",
@@ -33463,10 +34903,10 @@ const CARTE = [
      ],
      "kc": "858",
      "vb": [
-      313.8,
-      373.7,
-      75,
-      46.9
+      241.3,
+      328.4,
+      220,
+      137.5
      ]
     }
    },
@@ -33487,15 +34927,786 @@ const CARTE = [
      ],
      "kc": "795",
      "vb": [
-      615.3,
-      135.9,
-      75,
-      46.9
+      542.8,
+      90.5,
+      220,
+      137.5
      ]
     },
     "accept": [
      "Ashgabat"
     ]
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "name": "Les villes · Difficile",
+  "tier": 3,
+  "decadeKey": "villes",
+  "groupTitle": "Les villes",
+  "decade": "90 villes",
+  "groupBlurb": "Une épingle marque une ville : trouve laquelle.",
+  "source": {
+   "url": "https://www.naturalearthdata.com/",
+   "label": "Natural Earth (domaine public)"
+  },
+  "instrument": "pin",
+  "color": "#e46f4f",
+  "blurb": "Sibérie, Asie du Sud-Est, Afrique et Amérique latine.",
+  "tracks": [
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bichkek",
+    "decoys": [
+     "Almaty",
+     "Tachkent",
+     "Douchanbé"
+    ],
+    "fact": "Capitale du Kirghizistan, au pied des monts Tian Shan.",
+    "map": {
+     "pin": [
+      691,
+      143.3
+     ],
+     "kc": "417",
+     "vb": [
+      591,
+      80.8,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Bishkek"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Douchanbé",
+    "decoys": [
+     "Samarcande",
+     "Tachkent",
+     "Bichkek"
+    ],
+    "fact": "Capitale du Tadjikistan.",
+    "map": {
+     "pin": [
+      679.5,
+      157.3
+     ],
+     "kc": "762",
+     "vb": [
+      579.5,
+      94.8,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Dushanbe"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Samarcande",
+    "decoys": [
+     "Douchanbé",
+     "Tachkent",
+     "Bichkek"
+    ],
+    "fact": "Ville d'Ouzbékistan, étape majeure de la route de la soie.",
+    "map": {
+     "pin": [
+      674,
+      153.8
+     ],
+     "kc": "860",
+     "vb": [
+      574,
+      91.3,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Samarkand"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Lhassa",
+    "decoys": [
+     "Thimphou",
+     "Katmandou",
+     "Dacca"
+    ],
+    "fact": "Ville du Tibet, en Chine, à plus de 3 600 mètres d'altitude.",
+    "map": {
+     "pin": [
+      745.7,
+      186.4
+     ],
+     "kc": "156",
+     "vb": [
+      645.7,
+      123.9,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Lhasa"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Thimphou",
+    "decoys": [
+     "Lhassa",
+     "Katmandou",
+     "Dacca"
+    ],
+    "fact": "Capitale du Bhoutan, dans l'Himalaya.",
+    "map": {
+     "pin": [
+      743.1,
+      193.6
+     ],
+     "kc": "064",
+     "vb": [
+      643.1,
+      131.1,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Thimphu"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Dacca",
+    "decoys": [
+     "Calcutta",
+     "Chittagong",
+     "Thimphou"
+    ],
+    "fact": "Capitale du Bangladesh, dans le delta du Gange.",
+    "map": {
+     "pin": [
+      747.5,
+      205.6
+     ],
+     "kc": "050",
+     "vb": [
+      647.5,
+      143.1,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Dhaka"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Vientiane",
+    "decoys": [
+     "Hanoï",
+     "Rangoun",
+     "Phnom Penh"
+    ],
+    "fact": "Capitale du Laos, sur le Mékong, face à la Thaïlande.",
+    "map": {
+     "pin": [
+      784.2,
+      224.6
+     ],
+     "kc": "418",
+     "vb": [
+      684.2,
+      162.1,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Phnom Penh",
+    "decoys": [
+     "Ho Chi Minh-Ville",
+     "Vientiane",
+     "Penang"
+    ],
+    "fact": "Capitale du Cambodge, au confluent du Mékong et du Tonlé Sap.",
+    "map": {
+     "pin": [
+      793.2,
+      245.6
+     ],
+     "kc": "116",
+     "vb": [
+      693.2,
+      183.1,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Kuala Lumpur",
+    "decoys": [
+     "Singapour",
+     "Penang",
+     "Ho Chi Minh-Ville"
+    ],
+    "fact": "Capitale de la Malaisie, célèbre pour ses tours Petronas.",
+    "map": {
+     "pin": [
+      785.8,
+      273
+     ],
+     "kc": "458",
+     "vb": [
+      685.8,
+      210.5,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Pyongyang",
+    "decoys": [
+     "Séoul",
+     "Vladivostok",
+     "Busan"
+    ],
+    "fact": "Capitale de la Corée du Nord, sur le fleuve Taedong.",
+    "map": {
+     "pin": [
+      827.6,
+      155.7
+     ],
+     "kc": "408",
+     "vb": [
+      727.6,
+      93.2,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Busan",
+    "decoys": [
+     "Séoul",
+     "Osaka",
+     "Kyoto"
+    ],
+    "fact": "Grand port du sud-est de la Corée du Sud.",
+    "map": {
+     "pin": [
+      841.4,
+      168.3
+     ],
+     "kc": "410",
+     "vb": [
+      741.4,
+      105.8,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Pusan"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Irkoutsk",
+    "decoys": [
+     "Oulan-Bator",
+     "Krasnoïarsk",
+     "Novossibirsk"
+    ],
+    "fact": "Russie. Ville de Sibérie près du lac Baïkal, sur le Transsibérien.",
+    "map": {
+     "pin": [
+      753.4,
+      113.4
+     ],
+     "kc": "643",
+     "vb": [
+      653.4,
+      50.9,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Irkutsk"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Novossibirsk",
+    "decoys": [
+     "Krasnoïarsk",
+     "Omsk",
+     "Astana"
+    ],
+    "fact": "Russie. Plus grande ville de Sibérie, sur l'Ob.",
+    "map": {
+     "pin": [
+      697.9,
+      104.9
+     ],
+     "kc": "643",
+     "vb": [
+      597.9,
+      42.4,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Novosibirsk"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Vladivostok",
+    "decoys": [
+     "Pyongyang",
+     "Khabarovsk",
+     "Séoul"
+    ],
+    "fact": "Russie. Port russe sur le Pacifique, terminus du Transsibérien.",
+    "map": {
+     "pin": [
+      837.2,
+      142.5
+     ],
+     "kc": "643",
+     "vb": [
+      737.2,
+      80,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Kampala",
+    "decoys": [
+     "Kigali",
+     "Nairobi",
+     "Mombasa"
+    ],
+    "fact": "Capitale de l'Ouganda, près du lac Victoria.",
+    "map": {
+     "pin": [
+      591.6,
+      282.1
+     ],
+     "kc": "800",
+     "vb": [
+      491.6,
+      219.6,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Dar es Salaam",
+    "decoys": [
+     "Mombasa",
+     "Nairobi",
+     "Kampala"
+    ],
+    "fact": "Plus grande ville de Tanzanie, sur l'océan Indien.",
+    "map": {
+     "pin": [
+      610.2,
+      305.3
+     ],
+     "kc": "834",
+     "vb": [
+      510.2,
+      242.8,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Luanda",
+    "decoys": [
+     "Kinshasa",
+     "Brazzaville",
+     "Yaoundé"
+    ],
+    "fact": "Capitale de l'Angola, sur l'Atlantique.",
+    "map": {
+     "pin": [
+      537.1,
+      312
+     ],
+     "kc": "024",
+     "vb": [
+      437.1,
+      249.5,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Bamako",
+    "decoys": [
+     "Ouagadougou",
+     "Conakry",
+     "Abidjan"
+    ],
+    "fact": "Capitale du Mali, sur le fleuve Niger.",
+    "map": {
+     "pin": [
+      477.7,
+      242.1
+     ],
+     "kc": "466",
+     "vb": [
+      377.7,
+      179.6,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Khartoum",
+    "decoys": [
+     "Addis-Abeba",
+     "Djibouti",
+     "Riyad"
+    ],
+    "fact": "Capitale du Soudan, au confluent du Nil Blanc et du Nil Bleu.",
+    "map": {
+     "pin": [
+      590.5,
+      232.7
+     ],
+     "kc": "729",
+     "vb": [
+      490.5,
+      170.2,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Abuja",
+    "decoys": [
+     "Kano",
+     "Lagos",
+     "Douala"
+    ],
+    "fact": "Capitale du Nigeria depuis 1991, à la place de Lagos.",
+    "map": {
+     "pin": [
+      521,
+      253.7
+     ],
+     "kc": "566",
+     "vb": [
+      421,
+      191.2,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Accra",
+    "decoys": [
+     "Lomé",
+     "Lagos",
+     "Abidjan"
+    ],
+    "fact": "Capitale du Ghana, sur le golfe de Guinée.",
+    "map": {
+     "pin": [
+      499.5,
+      265
+     ],
+     "kc": "288",
+     "vb": [
+      399.5,
+      202.5,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Abidjan",
+    "decoys": [
+     "Accra",
+     "Lomé",
+     "Lagos"
+    ],
+    "fact": "Plus grande ville de Côte d'Ivoire, sur une lagune. La capitale est Yamoussoukro.",
+    "map": {
+     "pin": [
+      488.7,
+      265.8
+     ],
+     "kc": "384",
+     "vb": [
+      388.7,
+      203.3,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Niamey",
+    "decoys": [
+     "Ouagadougou",
+     "Kano",
+     "Abuja"
+    ],
+    "fact": "Capitale du Niger, sur le fleuve Niger.",
+    "map": {
+     "pin": [
+      505.9,
+      239.2
+     ],
+     "kc": "562",
+     "vb": [
+      405.9,
+      176.7,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Asunción",
+    "decoys": [
+     "Ciudad del Este",
+     "Córdoba",
+     "São Paulo"
+    ],
+    "fact": "Capitale du Paraguay, sur le fleuve Paraguay.",
+    "map": {
+     "pin": [
+      343,
+      365.6
+     ],
+     "kc": "600",
+     "vb": [
+      243,
+      303.1,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Asuncion"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Caracas",
+    "decoys": [
+     "Maracaibo",
+     "Barranquilla",
+     "Bogota"
+    ],
+    "fact": "Capitale du Venezuela, dans une vallée proche de la mer des Caraïbes.",
+    "map": {
+     "pin": [
+      312.8,
+      249.1
+     ],
+     "kc": "862",
+     "vb": [
+      212.8,
+      186.6,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Panama",
+    "decoys": [
+     "San José",
+     "Medellín",
+     "Barranquilla"
+    ],
+    "fact": "Capitale du Panama, à l'entrée du canal côté Pacifique.",
+    "map": {
+     "pin": [
+      277.2,
+      254
+     ],
+     "kc": "591",
+     "vb": [
+      177.2,
+      191.5,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Guayaquil",
+    "decoys": [
+     "Quito",
+     "Bogota",
+     "Medellín"
+    ],
+    "fact": "Plus grande ville et premier port de l'Équateur.",
+    "map": {
+     "pin": [
+      275.4,
+      290.3
+     ],
+     "kc": "218",
+     "vb": [
+      175.4,
+      227.8,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Medellín",
+    "decoys": [
+     "Bogota",
+     "Panama",
+     "Barranquilla"
+    ],
+    "fact": "Deuxième ville de Colombie, dans la cordillère des Andes.",
+    "map": {
+     "pin": [
+      287.9,
+      262.9
+     ],
+     "kc": "170",
+     "vb": [
+      187.9,
+      200.4,
+      200,
+      125
+     ]
+    },
+    "accept": [
+     "Medellin"
+    ]
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Perth",
+    "decoys": [
+     "Adélaïde",
+     "Melbourne",
+     "Surabaya"
+    ],
+    "fact": "Grande ville de la côte ouest de l'Australie.",
+    "map": {
+     "pin": [
+      809.9,
+      387.5
+     ],
+     "kc": "036",
+     "vb": [
+      709.9,
+      325,
+      200,
+      125
+     ]
+    }
+   },
+   {
+    "kind": "quiz",
+    "q": "Quelle est cette ville ?",
+    "answer": "Wellington",
+    "decoys": [
+     "Christchurch",
+     "Auckland",
+     "Brisbane"
+    ],
+    "fact": "Capitale de la Nouvelle-Zélande, au sud de l'île du Nord.",
+    "map": {
+     "pin": [
+      950.8,
+      418
+     ],
+     "kc": "554",
+     "vb": [
+      850.8,
+      355.5,
+      200,
+      125
+     ]
+    }
    }
   ]
  }
@@ -33517,8 +35728,8 @@ const THEMES = [
     tagline: "Des questions de culture générale tirées d'Open Trivia DB et traduites en français. Trois niveaux de difficulté, numérotés de 1 à 3, et 10 questions par partie.",
     yearLabel: "", difficulty: false, chip: `3 niveaux · ${CULTURE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CULTURE },
   { id: "carte", name: "Roi de la carte", eyebrow: "Pays & villes du monde", hero: "pin", color: "#4fb38a",
-    tagline: "Un pays surligné ou une ville épinglée sur la carte : trouve son nom. Trois niveaux pour les pays, trois pour les villes.",
-    yearLabel: "", difficulty: false, chip: `2 épreuves · ${CARTE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CARTE }
+    tagline: "Un pays surligné ou une ville épinglée sur la carte : trouve son nom ou sa capitale. Trois épreuves, pays, capitales et villes, de trois niveaux chacune.",
+    yearLabel: "", difficulty: false, chip: `3 épreuves · ${CARTE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CARTE }
 ].filter(th => th.levels.length);
 THEMES.forEach(th => th.levels.forEach(l => l.tracks.forEach(t => { if (t.kind !== "quiz") t.q = `${t.artist.split(" & ")[0]} ${t.title}`; })));
 const PCOLORS = ["#e0b04f", "#5fc4d6"]; // couleur de chaque joueur en Duo
@@ -34586,7 +36797,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "29/11/2026 à 22h55";
+const APP_VERSION = "29/11/2026 à 23h25";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
@@ -34827,7 +37038,7 @@ function mapFig(t, answered) {
     <figcaption>${MAP_CREDIT}</figcaption></figure>`;
 }
 const quizLabel = t => t.map ? "Roi de la carte" : "Culture générale";
-const quizPh = t => t.map ? (t.map.pin ? "Nom de la ville" : "Nom du pays") : "Pour une personne, le nom de famille suffit";
+const quizPh = t => t.map ? (t.map.pin ? "Nom de la ville" : /capitale/.test(t.q) ? "Nom de la capitale" : "Nom du pays") : "Pour une personne, le nom de famille suffit";
 const imgCredit = im => `Image : ${esc(im.author)} · ${esc(im.license)} · <a href="${im.page}" target="_blank" rel="noopener">Wikimedia Commons</a>${im.article ? ` · <a href="${im.article}" target="_blank" rel="noopener">article Wikipédia</a>` : ""}`;
 const itemLine = t => t.kind === "quiz" ? `${t.q} <span>· ${t.answer}</span>` : `${t.title} <span>· ${t.artist}${t.year ? ` (${t.year})` : ""}</span>`;
 

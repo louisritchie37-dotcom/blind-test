@@ -6,7 +6,7 @@ Blind test musical en une page : un extrait de 30 secondes, quatre titres, vingt
 - **Le Mix** : chansons et questions de culture générale (dont certaines en images, issues de Wikimedia Commons avec crédit auteur et licence), 4 niveaux de 10 manches.
 - **Mode Duo** : deux joueurs sur un même appareil, chacun son tour.
 - **Culture G** : 100 questions de culture générale d'[Open Trivia DB](https://opentdb.com), traduites en français (CC BY-SA 4.0), 3 niveaux, 10 questions par partie.
-- **Roi de la carte** : un pays surligné ou une ville épinglée sur la carte, trouve son nom. 3 niveaux de pays et 3 niveaux de villes (180 questions). Fond de carte : [Natural Earth](https://www.naturalearthdata.com/) 1:50m, domaine public, via world-atlas ; il est dans `carte-monde.js` (chargé à la demande) et en SVG autonome dans `carte-monde.svg`.
+- **Roi de la carte** : un pays surligné ou une ville épinglée sur la carte, trouve son nom ou sa capitale. 3 épreuves (pays, capitales, villes) de 3 niveaux chacune (270 questions). Fond de carte : [Natural Earth](https://www.naturalearthdata.com/) 1:50m, domaine public, via world-atlas ; il est dans `carte-monde.js` (chargé à la demande) et en SVG autonome dans `carte-monde.svg`.
 - **Rétro Club** : 3 niveaux (Facile, Moyen, Difficile) par décennie, des années 60 aux années 2000, dont 30 % de titres hispaniques.
 
 Les extraits viennent de l'API publique de Deezer, appelée directement en JSONP : aucun serveur n'est nécessaire. Les records sont gardés dans le navigateur (localStorage).
