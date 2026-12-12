@@ -391,9 +391,20 @@ p { margin: 0; }
 .type-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .type-foot .linkish { white-space: nowrap; flex: none; }
 .skip-row { display: flex; justify-content: flex-end; }
-.add-link { background: none; border: none; padding: 6px 4px; margin-left: auto; color: var(--brass); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.topbar { position: relative; }
+.gear-wrap { margin-left: auto; }
+.gear { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--velvet); border: 1px solid var(--line); color: var(--cream); }
+.gear svg { width: 20px; height: 20px; }
+.gear[aria-expanded="true"] { border-color: var(--brass); color: var(--brass); }
+.gear-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: min(300px, 86vw); display: flex; flex-direction: column; gap: 14px;
+  padding: 16px; border-radius: 16px; background: var(--velvet); border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+.gear-menu[hidden] { display: none; }
+.gm-row { display: flex; flex-direction: column; gap: 6px; }
+.gm-l { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--smoke); }
+.gear-menu select { font: inherit; color: var(--cream); background: var(--night); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+.gm-link { align-self: flex-start; background: none; border: none; padding: 0; color: var(--brass); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.gm-note { margin: 0; font-size: 13px; color: var(--smoke); }
 .top-r { display: flex; align-items: center; gap: 10px; }
-.mode-pick { margin-top: 10px; }
 .seg-sm .seg-b { padding: 5px 14px; font-size: 13px; }
 .toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -20px); z-index: 60; max-width: min(92vw, 460px);
   background: var(--cream); color: var(--night); border-radius: 14px; padding: 10px 16px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
@@ -36160,18 +36171,20 @@ function mpFormErr(id, msg) {
   const err = document.getElementById("mp-err"); err.textContent = msg; err.hidden = false;
   const f = document.getElementById(id); f.setAttribute("aria-invalid", "true"); f.focus();
 }
-async function mpEnter({ role, code, cap, name, av }) {
-  mpSaveMe({ name, av });
+async function mpEnter({ role, code, cap, name, av, bg }) {
+  if (!bg) mpSaveMe({ name, av });
   if (M) mpLeave(true);
   M = { role, code, cap: cap || MP_MAX, me: { id: mpId(), name, av }, peers: {}, scores: {}, round: {}, mode: MODE,
-    view: "connecting", game: null, q: null, muted: false, hostSeen: Date.now(), manche: 0, err: "" };
+    view: bg ? "bg" : "connecting", game: null, q: null, muted: false, hostSeen: Date.now(), manche: 0, err: "" };
   mpRender();
   const info = M.info = { id: M.me.id, name, av, host: role === "host", cap: M.cap, ver: APP_VERSION, t: Date.now() };
   try {
     M.net = await mpNet(code, info, { msg: mpOnMsg, presence: mpOnPresence });
   } catch (e) {
+    if (bg) { M = null; toast("Connexion impossible au serveur de jeu : l'invitation n'a pas pu être créée."); return; }
     M.view = "msg"; M.err = "Connexion impossible au serveur de jeu. Vérifie ta connexion et réessaie."; mpRender(); return;
   }
+  if (bg) return; // la partie solo continue ; elle passe en multijoueur quand quelqu'un arrive
   if (role === "guest") { M.view = "lobby"; mpRender(); M.hostTimer = setInterval(mpCheckHost, 2000); }
   else { M.view = "lobby"; mpRender(); }
 }
@@ -36204,6 +36217,13 @@ function mpOnPresence(p) {
     guests.slice(M.cap - 1).forEach(g => { try { M.net.send({ type: "full", from: M.me.id, to: g.id }); } catch (e) {} });
     // un nouvel arrivant en cours de partie reçoit l'état
     if (M.game) try { M.net.send({ type: "state", from: M.me.id, game: M.game, scores: M.scores, round: M.round, mode: M.mode, view: M.view }); } catch (e) {}
+  }
+  if (M.view === "bg") {
+    const others = Object.values(p).filter(x => x.id !== M.me.id);
+    const n = others.length;
+    if (n > (M.bgSeen || 0)) toast(`${others[others.length - 1].name} a rejoint : la partie passe en multijoueur à la question suivante.`);
+    M.bgSeen = n;
+    return;
   }
   if (["lobby", "rank", "pick"].includes(M.view)) mpRender();
   else mpBoard();
@@ -36347,7 +36367,7 @@ function mpOnReveal(m) {
   M.scores = m.scores; M.round = m.round;
   q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle(); micCancel();
   const mine = m.winner === M.me.id;
-  say(m.winner ? (mine ? "Tu as trouvé le premier !" : `${m.wname} a trouvé.`) + ` C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.` : `Personne n'a trouvé. C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.`);
+  say(m.winner ? (mine ? (mpPlayers().length > 1 ? "Tu as trouvé le premier !" : "Bonne réponse !") : `${m.wname} a trouvé.`) + ` C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.` : `Personne n'a trouvé. C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.`);
   mpRender();
   const fb = document.getElementById("fb-h"); if (fb) { fb.focus({ preventScroll: true }); fb.closest(".feedback").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
 }
@@ -36380,27 +36400,67 @@ function copyInvite(code) {
   };
   try { navigator.clipboard.writeText(url).then(ok, fallback); } catch (e) { fallback(); }
 }
-/* Partie solo → multijoueur : on garde la salle, le set et les questions restantes ; le joueur devient l'hôte. */
-function soloInvite() {
-  const code = Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[^A-Z0-9]/g, "X");
-  copyInvite(code); // dans le geste du clic, pour que la copie soit autorisée
-  const th = S.theme, l = S.level, me = mpLoadMe();
-  const rest = S.order.slice(S.phase === "answered" ? S.qi + 1 : S.qi);
+/* Solo → multijoueur. Choisir plus d'un joueur ouvre une salle en arrière-plan et copie le lien ;
+   la partie solo continue, et passe en multijoueur à la question suivante dès que quelqu'un a rejoint. */
+const newCode = () => Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[^A-Z0-9]/g, "X");
+function soloRoom(cap) {
+  if (cap <= 1) { if (M && M.view === "bg") mpLeave(true); toast("Partie solo."); return; }
+  if (M && M.view === "bg") { M.cap = cap; M.info = { ...M.info, cap }; try { M.net && M.net.track(M.info); } catch (e) {} copyInvite(M.code); return; }
+  const code = newCode(), me = mpLoadMe();
+  copyInvite(code); // dans le geste, pour que la copie soit autorisée
+  mpEnter({ role: "host", code, cap, name: me.name || "Hôte", av: me.av, bg: true });
+}
+const soloRoomBusy = () => !!(M && M.view === "bg" && mpPlayers().length > 1);
+function soloToMp(startAt) {
+  const th = S.theme, l = S.level, mode = S.mode, rest = S.order.slice(startAt);
   const pts = S.results.reduce((a, r) => a + (r.ok ? (r.partial ? 0.5 : 1) : 0), 0);
   stopRound(); S.token++; S.phase = "idle"; clearTimeout(titleT); clearInterval(fadeT); if (!player.paused) player.pause();
   unlockAudio();
-  const mode = S.mode;
-  mpEnter({ role: "host", code, cap: MP_MAX, name: me.name || "Hôte", av: me.av }).then(() => {
-    if (!M || M.code !== code || M.view === "msg") return;
-    M.mode = mode;
-    history.replaceState(null, "", location.pathname);
-    if (!rest.length) { M.scores[M.me.id] = pts; mpRender(); return; }
-    const game = { themeId: th.id, levelId: l.id, keys: rest.map(tkey), orders: rest.map(() => shuffle([0, 1, 2, 3])), mode, revealed: -1 };
-    mpSend("start", game);
-    M.scores[M.me.id] = pts; M.round[M.me.id] = pts;
-    setTimeout(() => { if (M && M.game && M.game.keys === game.keys) mpSend("q", { qi: 0 }); }, 1400);
-  });
+  M.mode = mode; M.view = "lobby"; gearOpen = false;
+  if (!rest.length) { M.scores[M.me.id] = pts; mpRender(); return; }
+  const game = { themeId: th.id, levelId: l.id, keys: rest.map(tkey), orders: rest.map(() => shuffle([0, 1, 2, 3])), mode, revealed: -1 };
+  mpSend("start", game);
+  M.scores[M.me.id] = pts; M.round[M.me.id] = pts;
+  setTimeout(() => { if (M && M.game && M.game.keys === game.keys) mpSend("q", { qi: 0 }); }, 1400);
 }
+
+/* ---------- Roue crantée : mode de réponse et nombre de joueurs ---------- */
+let gearOpen = false;
+const GEAR_ICO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>`;
+function gearHtml(ctx) {
+  const opts = (sel, min) => Array.from({ length: MP_MAX }, (_, i) => i + 1).filter(n => n >= min).map(n => `<option value="${n}" ${n === sel ? "selected" : ""}>${n === 1 ? "1 (solo)" : n + " joueurs"}</option>`).join("");
+  let body = "";
+  if (ctx === "solo") {
+    const cap = M && M.view === "bg" ? M.cap : 1;
+    body = `<div class="gm-row"><span class="gm-l">Mode de réponse</span>${modeSeg(S.mode)}</div>
+      ${S.players ? "" : `<div class="gm-row"><label class="gm-l" for="gm-n">Nombre de joueurs</label><select id="gm-n">${opts(cap, 1)}</select></div>
+      ${cap > 1 ? `<button type="button" class="gm-link" id="gm-copy">Copier le lien d'invitation</button>
+        <p class="gm-note">${M.bgSeen ? `${M.bgSeen} joueur${M.bgSeen > 1 ? "s ont" : " a"} rejoint : multijoueur à la question suivante.` : "En attente d'un ami. Ta partie continue en solo d'ici là."}</p>`
+        : `<p class="gm-note">Au-delà d'un joueur, le lien d'invitation est copié.</p>`}`}`;
+  } else {
+    const host = M.role === "host", n = mpPlayers().length;
+    body = `<div class="gm-row"><span class="gm-l">Mode de réponse</span>${host ? modeSeg(M.mode) : `<strong>${M.mode === "saisie" ? "Saisie" : "QCM"}</strong>`}</div>
+      <div class="gm-row"><label class="gm-l" for="gm-n">Nombre de joueurs</label>${host ? `<select id="gm-n">${opts(M.cap, Math.max(2, n))}</select>` : `<strong>${n} / ${M.cap}</strong>`}</div>
+      <button type="button" class="gm-link" id="gm-copy">Copier le lien d'invitation</button>`;
+  }
+  return `<div class="gear-wrap"><button type="button" class="gear" id="gear" aria-label="Réglages" aria-expanded="${gearOpen}" aria-controls="gear-menu">${GEAR_ICO}</button>
+    <div class="gear-menu" id="gear-menu" ${gearOpen ? "" : "hidden"}>${body}</div></div>`;
+}
+function bindGear(ctx) {
+  const g = document.getElementById("gear"), menu = document.getElementById("gear-menu");
+  if (!g) return;
+  g.addEventListener("click", e => { e.stopPropagation(); gearOpen = !gearOpen; menu.hidden = !gearOpen; g.setAttribute("aria-expanded", gearOpen); });
+  menu.addEventListener("click", e => e.stopPropagation());
+  const sel = document.getElementById("gm-n");
+  if (sel) sel.addEventListener("change", () => {
+    const n = +sel.value;
+    if (ctx === "solo") { soloRoom(n); renderGame(); }
+    else { M.cap = n; M.info = { ...M.info, cap: n }; try { M.net && M.net.track(M.info); } catch (e) {} toast(`Jusqu'à ${n} joueurs.`); }
+  });
+  const cp = document.getElementById("gm-copy"); if (cp) cp.addEventListener("click", () => copyInvite(M.code));
+}
+document.addEventListener("click", () => { if (!gearOpen) return; gearOpen = false; const m = document.getElementById("gear-menu"), g = document.getElementById("gear"); if (m) m.hidden = true; if (g) g.setAttribute("aria-expanded", "false"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && gearOpen) { gearOpen = false; const m = document.getElementById("gear-menu"), g = document.getElementById("gear"); if (m) m.hidden = true; if (g) { g.setAttribute("aria-expanded", "false"); g.focus(); } } });
 function mpHostNext() {
   const qi = M.q ? M.q.qi : -1;
   if (qi + 1 < M.order.length) { M.game.revealed = -1; mpSend("q", { qi: qi + 1 }); }
@@ -36450,7 +36510,7 @@ function mpBindLink() {
   });
 }
 function mpRender() {
-  if (!M) return;
+  if (!M || M.view === "bg") return;
   S.screen = M.view === "q" ? "mpgame" : "mp";
   $app.style.setProperty("--lvl", M.l ? M.l.color : "#45b7c4");
   const top = (label) => `<div class="topbar"><button class="back" id="mp-quit">← Quitter</button><span class="eyebrow">${label}</span></div>`;
@@ -36546,7 +36606,7 @@ function mpRenderQ() {
   const typeMode = M.mode === "saisie";
   const typeFocused = document.activeElement && document.activeElement.id === "type-in";
   const left = live ? Math.max(0, q.dur - (performance.now() - q.start) / 1000) : q.phase === "wait" ? q.dur : 0;
-  const status = q.phase === "wait" ? "Préparez-vous…" : rev ? "" : q.sent ? "Réponse envoyée… on attend de savoir si tu es le premier."
+  const status = q.phase === "wait" ? "Préparez-vous…" : rev ? "" : q.sent ? (mpPlayers().length > 1 ? "Réponse envoyée… on attend de savoir si tu es le premier." : "")
     : q.locked ? "Tu as passé ou raté ce morceau. Attends les autres." : q.phase === "timeup" ? "Temps écoulé…" : "";
   const timer = `<div class="timer"><div class="row"><span>Temps restant</span><span class="clock mono" id="clock">00:${pad2(Math.ceil(left))}</span></div>
       <div class="bar"><i id="bar" style="transform:scaleX(${left / q.dur})"></i></div></div>`;
@@ -36554,12 +36614,11 @@ function mpRenderQ() {
   const canAnswer = live && !q.sent && !q.locked;
   const res = rev ? { ok: rev.winner === M.me.id } : null;
   $app.innerHTML = `
-    <div class="topbar"><button class="back" id="mp-quit">← Quitter</button><div class="top-r"><button type="button" class="add-link" id="mp-add" aria-label="Ajouter un joueur : copie le lien de la partie">+ Ajouter</button>${muteBtn}</div></div>
+    <div class="topbar"><button class="back" id="mp-quit">← Quitter</button><div class="top-r">${muteBtn}${gearHtml("mp")}</div></div>
     <div class="mp-board" id="mp-board" aria-label="Scores">${mpBoardHtml()}</div>
     <div class="level-title">
       <span class="eyebrow">${th.name} · ${quiz ? "Question" : "Morceau"} ${q.qi + 1} sur ${M.order.length}</span>
       <h2>${l.name}</h2>
-      ${isHost ? `<div class="mode-pick">${modeSeg(M.mode)}</div>` : `<span class="eyebrow">Mode ${M.mode === "saisie" ? "Saisie" : "QCM"}</span>`}
     </div>
     ${quiz ? `<section class="quiz-card" aria-labelledby="qq"><span class="eyebrow">${quizLabel(t)}</span><h3 id="qq">${t.q}</h3>
       ${t.map ? mapFig(t, !!rev) : ""}
@@ -36585,7 +36644,7 @@ function mpRenderQ() {
     ${rev ? "" : isHost ? `<div class="skip-row"><button type="button" class="btn skip" id="mp-skip">Suivant →</button></div>`
       : canAnswer ? `<div class="skip-row"><button type="button" class="btn skip" id="mp-pass">Je passe</button></div>` : ""}
     ${rev ? `<section class="feedback ${res.ok ? "ok" : rev.winner ? "" : "ko"}">
-      <h3 tabindex="-1" id="fb-h">${rev.winner ? (res.ok ? (rev.partial ? "Bon titre, tu marques un demi-point !" : "Tu as trouvé le premier !") : `${esc(rev.wname)} a trouvé${rev.partial ? " le titre" : ""} !`) : "Personne n'a trouvé"}</h3>
+      <h3 tabindex="-1" id="fb-h">${rev.winner ? (res.ok ? (rev.partial ? "Bon titre, tu marques un demi-point !" : mpPlayers().length > 1 ? "Tu as trouvé le premier !" : "Bien joué !") : `${esc(rev.wname)} a trouvé${rev.partial ? " le titre" : ""} !`) : "Personne n'a trouvé"}</h3>
       ${rev.winner ? `<p class="mp-winner"><span class="av">${avSvg(rev.wav)}</span><span>${esc(rev.wname)} · +${fmtPts(rev.partial ? 0.5 : 1)} point${rev.typed ? ` · « ${esc(rev.typed)} »` : ""}</span></p>` : ""}
       ${quiz ? `<p class="answer">${t.answer}</p>` : `<div class="reveal">
         ${q.clip && q.clip.cover ? `<img src="${q.clip.cover}" alt="Pochette de l'album ${q.clip.album || ""}" width="72" height="72">` : ""}
@@ -36614,7 +36673,7 @@ function mpRenderQ() {
   const sk = document.getElementById("mp-skip"); if (sk) sk.addEventListener("click", () => { unlockAudio(); mpHostSkip(); });
   const ps = document.getElementById("mp-pass"); if (ps) ps.addEventListener("click", mpPass);
   if (isHost) bindModeSeg(m => { if (M.mode !== m) mpSend("mode", { mode: m }); });
-  const ad = document.getElementById("mp-add"); if (ad) ad.addEventListener("click", () => copyInvite(M.code));
+  bindGear("mp");
   if (live) mpTick();
 }
 document.addEventListener("keydown", e => {
@@ -36627,6 +36686,8 @@ window.addEventListener("pagehide", () => { if (M && M.net) try { M.net.leave();
 
 /* ===================== Écrans ===================== */
 function renderHome() {
+  if (M && M.view === "bg") mpLeave(true);
+  gearOpen = false;
   S.screen = "home";
   $app.innerHTML = `
     <header class="marquee">
@@ -36886,7 +36947,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "12/12/2026 à 12h45";
+const APP_VERSION = "12/12/2026 à 13h00";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
@@ -37196,7 +37257,7 @@ function renderGame() {
   $app.innerHTML = `
     <div class="topbar">
       <button class="back" id="back">← ${th.name}</button>
-      ${S.players ? "" : `<button type="button" class="add-link" id="add-player" aria-label="Ajouter un joueur : copie le lien de la partie">+ Ajouter</button>`}
+      ${gearHtml("solo")}
       ${S.players
         ? `<div class="duo-score" aria-label="Scores">${S.players.map((p, i) => `<span class="pl ${i === turn && !answered ? "on" : ""}" style="--pc:${PCOLORS[i]}"><span class="nm">${esc(p.name)}</span><span class="val mono">${p.score}</span></span>`).join("")}</div>`
         : `<div class="scorebox"><span class="eyebrow">Score</span><div class="val mono">${S.score}</div></div>`}
@@ -37205,7 +37266,6 @@ function renderGame() {
       <span class="eyebrow">${l.tier ? `Niveau ${l.tier}` : `Set ${pad2(l.id)}`} · ${quiz ? "Question" : "Morceau"} ${S.qi + 1} sur ${n}</span>
       <h2>${l.name}</h2>
       <div class="dots" aria-hidden="true">${S.order.map((_, i) => `<span class="${i < S.results.length ? (S.results[i].ok ? "ok" : "ko") : i === S.qi ? "cur" : ""}"></span>`).join("")}</div>
-      <div class="mode-pick">${modeSeg(S.mode)}</div>
     </div>
     ${S.players && !answered ? `<div class="turn" role="status"><span class="turn-dot" aria-hidden="true"></span><span class="turn-lbl">C'est au tour de</span><strong>${esc(S.players[turn].name)}</strong></div>` : ""}
     ${quiz ? `
@@ -37278,7 +37338,7 @@ function renderGame() {
         <button class="next" id="next">${nextLabel}</button>
       </section>` : ""}`;
 
-  $app.querySelector("#back").addEventListener("click", () => { stopRound(); S.token++; S.phase = "idle"; renderTheme(th); });
+  $app.querySelector("#back").addEventListener("click", () => { stopRound(); S.token++; S.phase = "idle"; gearOpen = false; if (M && M.view === "bg") mpLeave(true); renderTheme(th); });
   const play = $app.querySelector("#play"); if (play) play.addEventListener("click", onPlayButton);
   $app.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => answer(+b.dataset.i)));
   bindMic();
@@ -37294,7 +37354,7 @@ function renderGame() {
   if (next) next.addEventListener("click", () => { clearInterval(fadeT); if (!player.paused) player.pause(); unlockAudio(); goNext(); });
   const sk = $app.querySelector("#skip"); if (sk) sk.addEventListener("click", skipQuestion);
   bindModeSeg(m => { if (S.mode === m) return; micCancel(); setMode(m); S.mode = m; renderGame(); focusPlay(); });
-  const ad = $app.querySelector("#add-player"); if (ad) ad.addEventListener("click", soloInvite);
+  bindGear("solo");
 }
 /* Suivant pendant la question : on la passe (0 point) et on enchaîne directement. */
 function skipQuestion() {
@@ -37356,6 +37416,7 @@ function answer(i, o = {}) {
   if (fb) requestAnimationFrame(() => fb.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "end" }));
 }
 function goNext() {
+  if (soloRoomBusy()) return soloToMp(S.qi + 1);
   if (S.qi + 1 < S.order.length) { S.qi++; newQuestion(); }
   else renderResult();
 }
