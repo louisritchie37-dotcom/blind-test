@@ -390,6 +390,15 @@ p { margin: 0; }
 .type-msg.ko { color: var(--ko); }
 .type-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .type-foot .linkish { white-space: nowrap; flex: none; }
+.skip-row { display: flex; justify-content: flex-end; }
+.add-link { background: none; border: none; padding: 6px 4px; margin-left: auto; color: var(--brass); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.top-r { display: flex; align-items: center; gap: 10px; }
+.mode-pick { margin-top: 10px; }
+.seg-sm .seg-b { padding: 5px 14px; font-size: 13px; }
+.toast { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -20px); z-index: 60; max-width: min(92vw, 460px);
+  background: var(--cream); color: var(--night); border-radius: 14px; padding: 10px 16px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.skip-row .skip { min-height: 44px; }
 .type-row.shake { animation: shake .32s; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .type-row.shake { animation: none; } }
@@ -35771,6 +35780,18 @@ let best = loadBest();
 const MODE_KEY = "blindtest-answer-mode";
 let MODE = (() => { try { return localStorage.getItem(MODE_KEY) === "saisie" ? "saisie" : "qcm"; } catch (e) { return "qcm"; } })();
 function setMode(m) { MODE = m; try { localStorage.setItem(MODE_KEY, m); } catch (e) {} }
+/* Petit sélecteur QCM / Saisie, utilisable pendant la partie et entre deux sets. */
+const modeSeg = cur => `<div class="seg seg-sm" role="group" aria-label="Mode de réponse">
+  <button type="button" class="seg-b ${cur === "qcm" ? "on" : ""}" data-mode="qcm" aria-pressed="${cur === "qcm"}">QCM</button>
+  <button type="button" class="seg-b ${cur === "saisie" ? "on" : ""}" data-mode="saisie" aria-pressed="${cur === "saisie"}">Saisie</button></div>`;
+function bindModeSeg(onPick) {
+  $app.querySelectorAll(".seg-sm .seg-b").forEach(b => b.addEventListener("click", () => {
+    const m = b.dataset.mode;
+    b.parentElement.querySelectorAll(".seg-b").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+    onPick(m);
+    say(m === "saisie" ? "Mode saisie." : "Mode QCM.");
+  }));
+}
 const bkey = (th, l, mode = MODE) => th.id + "-" + l.id + (mode === "saisie" ? "~saisie" : "");
 
 /* Saisie : on accepte le nom complet, le nom de famille, le nom du groupe (sans « The »), avec une ou deux fautes de frappe. */
@@ -35869,7 +35890,7 @@ function quizMatch(input, t) {
   return artistKeys(normTxt(ans).replace(ARTICLE, "") === normTxt(ans) ? ans : ans.replace(/^(le|la|les|l'|un|une)\s*/i, "")).some(k => hasSeq(inp, k));
 }
 const typedMatch = (input, t) => t.kind === "quiz" ? quizMatch(input, t) : artistMatch(input, t.artist);
-const titleMatch = (input, title) => { const t = toks(input), k = toks(title.replace(/\(.*?\)/g, "")); return t.length > 0 && k.length > 0 && hasSeq(t, k); };
+const titleMatch = (input, title) => { const t = toks(input), k = toks(title.replace(/\(.*?\)/g, "")); return k.length ? t.length > 0 && hasSeq(t, k) : !!input.trim() && input.replace(/\s+/g, "").includes(title.replace(/\(.*?\)/g, "").replace(/\s+/g, "")); };
 
 const S = { screen: "home", theme: null, level: null, order: [], qi: 0, score: 0, results: [], phase: "idle",
   choices: [], t0: 0, elapsed: 0, raf: 0, picked: null, clip: undefined, token: 0, simulated: false, simMsg: "" };
@@ -36156,7 +36177,7 @@ async function mpEnter({ role, code, cap, name, av }) {
 }
 function mpLeave(silent) {
   if (!M) return;
-  clearInterval(M.hostTimer); clearTimeout(M.qTimer); cancelAnimationFrame(M.raf); micStop();
+  clearInterval(M.hostTimer); clearTimeout(M.qTimer); cancelAnimationFrame(M.raf); micCancel();
   if (M.role === "host" && M.net) try { M.net.send({ type: "end", from: M.me.id }); } catch (e) {}
   try { M.net && M.net.leave(); } catch (e) {}
   stopCrackle(); stopClip(); players.forEach(a => { a.muted = false; });
@@ -36200,7 +36221,7 @@ function mpOnMsg(m) {
   switch (m.type) {
     case "full": M.view = "msg"; M.err = "La partie est complète."; try { M.net.leave(); } catch (e) {} M.net = null; mpRender(); break;
     case "end": if (M.role === "guest") { M.view = "msg"; M.err = "L'hôte a terminé la partie."; mpStopAudio(); mpRender(); } break;
-    case "mode": M.mode = m.mode; if (M.view === "lobby") mpRender(); break;
+    case "mode": M.mode = m.mode; if (M.game) M.game.mode = m.mode; if (["lobby", "rank", "q"].includes(M.view)) mpRender(); break;
     case "lobby": M.game = null; M.q = null; mpStopAudio(); M.view = m.pick ? "pickwait" : "lobby"; mpRender(); break;
     case "start": mpOnStart(m); break;
     case "state": if (M.role === "guest" && !M.game && m.game) { M.scores = m.scores; M.round = m.round; M.mode = m.mode; mpOnStart(m.game, true); } break;
@@ -36259,7 +36280,7 @@ function mpOnQuestion(qi) {
     if (M.role === "host") {
       M.wrong = new Set();
       clearTimeout(M.qTimer);
-      M.qTimer = setTimeout(() => mpHostReveal(qi, null), q.dur * 1000 + 700);
+      M.qTimer = setTimeout(() => mpHostReveal(qi, null), q.dur * 1000 + 1500);
     }
   }, MP_Q_DELAY);
 }
@@ -36282,6 +36303,13 @@ function mpAnswerChoice(i) {
   if (q.choices[i].ok) { q.sent = true; mpSend("ans", { qi: q.qi, ok: true }); }
   else { q.locked = true; mpSend("ans", { qi: q.qi, ok: false }); say("Raté. Attends les autres."); }
   if (M && M.q === q && q.phase !== "revealed") mpRender();
+}
+function mpAutoTyped(v) {
+  const q = M && M.q; clearTimeout(M && M.titleT);
+  if (!q || q.phase !== "playing" || q.sent || q.locked || !v.trim()) return;
+  if (q.msg) { q.msg = ""; const m = document.getElementById("type-msg"); if (m) { m.textContent = ""; m.classList.remove("ko"); } }
+  if (typedMatch(v, q.t)) { mpAnswerTyped(v); return; }
+  if (!q.quiz && titleMatch(v, q.t.title)) M.titleT = setTimeout(() => { if (M && M.q === q && q.typed === v) mpAnswerTyped(v); }, 1500);
 }
 function mpAnswerTyped(v) {
   const q = M.q; if (!q || q.phase !== "playing" || q.sent) return;
@@ -36317,11 +36345,61 @@ function mpHostReveal(qi, winner, partial, typed) {
 function mpOnReveal(m) {
   const q = M.q; if (!q || q.qi !== m.qi) return;
   M.scores = m.scores; M.round = m.round;
-  q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle(); micStop();
+  q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle(); micCancel();
   const mine = m.winner === M.me.id;
   say(m.winner ? (mine ? "Tu as trouvé le premier !" : `${m.wname} a trouvé.`) + ` C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.` : `Personne n'a trouvé. C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.`);
   mpRender();
   const fb = document.getElementById("fb-h"); if (fb) { fb.focus({ preventScroll: true }); fb.closest(".feedback").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
+}
+/* L'hôte passe la question pour tout le monde. */
+function mpHostSkip() {
+  if (!M || !M.q || !M.game) return;
+  clearTimeout(M.qTimer); clearTimeout(M.titleT); micCancel();
+  M.game.revealed = M.q.qi;
+  mpHostNext();
+}
+/* Un invité passe : compte comme une réponse ratée ; si tout le monde a raté ou passé, la réponse s'affiche. */
+function mpPass() {
+  const q = M && M.q; if (!q || q.phase !== "playing" || q.sent || q.locked) return;
+  clearTimeout(M.titleT); micCancel();
+  q.locked = true; mpSend("ans", { qi: q.qi, ok: false, pass: true });
+  mpRender();
+}
+function toast(msg) {
+  let t = document.getElementById("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 3200);
+}
+function copyInvite(code) {
+  const url = mpLink(code);
+  const ok = () => toast("Lien copié : envoie-le à ton ami. Il arrive à la question suivante.");
+  const fallback = () => {
+    const ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); let done = false; try { done = document.execCommand("copy"); } catch (e) {} ta.remove();
+    done ? ok() : toast("Lien de la partie : " + url);
+  };
+  try { navigator.clipboard.writeText(url).then(ok, fallback); } catch (e) { fallback(); }
+}
+/* Partie solo → multijoueur : on garde la salle, le set et les questions restantes ; le joueur devient l'hôte. */
+function soloInvite() {
+  const code = Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[^A-Z0-9]/g, "X");
+  copyInvite(code); // dans le geste du clic, pour que la copie soit autorisée
+  const th = S.theme, l = S.level, me = mpLoadMe();
+  const rest = S.order.slice(S.phase === "answered" ? S.qi + 1 : S.qi);
+  const pts = S.results.reduce((a, r) => a + (r.ok ? (r.partial ? 0.5 : 1) : 0), 0);
+  stopRound(); S.token++; S.phase = "idle"; clearTimeout(titleT); clearInterval(fadeT); if (!player.paused) player.pause();
+  unlockAudio();
+  const mode = S.mode;
+  mpEnter({ role: "host", code, cap: MP_MAX, name: me.name || "Hôte", av: me.av }).then(() => {
+    if (!M || M.code !== code || M.view === "msg") return;
+    M.mode = mode;
+    history.replaceState(null, "", location.pathname);
+    if (!rest.length) { M.scores[M.me.id] = pts; mpRender(); return; }
+    const game = { themeId: th.id, levelId: l.id, keys: rest.map(tkey), orders: rest.map(() => shuffle([0, 1, 2, 3])), mode, revealed: -1 };
+    mpSend("start", game);
+    M.scores[M.me.id] = pts; M.round[M.me.id] = pts;
+    setTimeout(() => { if (M && M.game && M.game.keys === game.keys) mpSend("q", { qi: 0 }); }, 1400);
+  });
 }
 function mpHostNext() {
   const qi = M.q ? M.q.qi : -1;
@@ -36444,7 +36522,8 @@ function mpRender() {
       <ol class="mp-rank">${rows.map(r => `<li class="${r.rank === 1 && r.v > 0 ? "first" : ""} ${r.p.id === M.me.id ? "me" : ""}">
         <span class="pos mono">${r.rank}</span><span class="av">${avSvg(r.p.av)}</span><span class="nm">${esc(r.p.name)}</span>
         <span class="val mono">${fmtPts(r.v)} pt${r.v > 1 ? "s" : ""}</span><span class="tot mono">Total ${fmtPts(M.scores[r.p.id] || 0)}</span></li>`).join("")}</ol>
-      ${isHost ? `<div class="actions">
+      ${isHost ? `<section class="answer-mode" aria-label="Mode de réponse">${modeSeg(M.mode)}</section>
+      <div class="actions">
         ${nextL ? `<button class="btn primary" id="mp-nextset">Manche suivante : ${esc(nextL.name)} →</button>` : ""}
         <button class="btn ${nextL ? "" : "primary"}" id="mp-again">Rejouer ce set</button>
         <button class="btn" id="mp-room">Changer de salle</button></div>`
@@ -36453,6 +36532,7 @@ function mpRender() {
     if (isHost) {
       const nb = document.getElementById("mp-nextset"); if (nb) nb.addEventListener("click", () => { unlockAudio(); mpHostStart(M.th, nextL); });
       document.getElementById("mp-again").addEventListener("click", () => { unlockAudio(); mpHostStart(M.th, M.l); });
+      bindModeSeg(m => { if (M.mode !== m) mpSend("mode", { mode: m }); });
       document.getElementById("mp-room").addEventListener("click", () => { mpSend("lobby", { pick: true }); M.view = "pick"; M.pickTheme = null; mpRender(); });
     }
     document.getElementById("verdict").focus();
@@ -36467,18 +36547,19 @@ function mpRenderQ() {
   const typeFocused = document.activeElement && document.activeElement.id === "type-in";
   const left = live ? Math.max(0, q.dur - (performance.now() - q.start) / 1000) : q.phase === "wait" ? q.dur : 0;
   const status = q.phase === "wait" ? "Préparez-vous…" : rev ? "" : q.sent ? "Réponse envoyée… on attend de savoir si tu es le premier."
-    : q.locked ? "Raté pour ce morceau. Attends les autres." : q.phase === "timeup" ? "Temps écoulé…" : "";
+    : q.locked ? "Tu as passé ou raté ce morceau. Attends les autres." : q.phase === "timeup" ? "Temps écoulé…" : "";
   const timer = `<div class="timer"><div class="row"><span>Temps restant</span><span class="clock mono" id="clock">00:${pad2(Math.ceil(left))}</span></div>
       <div class="bar"><i id="bar" style="transform:scaleX(${left / q.dur})"></i></div></div>`;
   const muteBtn = `<button type="button" class="icon-btn" id="mp-mute" aria-pressed="${M.muted}" aria-label="${M.muted ? "Remettre le son" : "Couper le son"}">${SOUND_ICO(!M.muted)}<span>${M.muted ? "Son coupé" : "Son"}</span></button>`;
   const canAnswer = live && !q.sent && !q.locked;
   const res = rev ? { ok: rev.winner === M.me.id } : null;
   $app.innerHTML = `
-    <div class="topbar"><button class="back" id="mp-quit">← Quitter</button>${muteBtn}</div>
+    <div class="topbar"><button class="back" id="mp-quit">← Quitter</button><div class="top-r"><button type="button" class="add-link" id="mp-add" aria-label="Ajouter un joueur : copie le lien de la partie">+ Ajouter</button>${muteBtn}</div></div>
     <div class="mp-board" id="mp-board" aria-label="Scores">${mpBoardHtml()}</div>
     <div class="level-title">
       <span class="eyebrow">${th.name} · ${quiz ? "Question" : "Morceau"} ${q.qi + 1} sur ${M.order.length}</span>
       <h2>${l.name}</h2>
+      ${isHost ? `<div class="mode-pick">${modeSeg(M.mode)}</div>` : `<span class="eyebrow">Mode ${M.mode === "saisie" ? "Saisie" : "QCM"}</span>`}
     </div>
     ${quiz ? `<section class="quiz-card" aria-labelledby="qq"><span class="eyebrow">${quizLabel(t)}</span><h3 id="qq">${t.q}</h3>
       ${t.map ? mapFig(t, !!rev) : ""}
@@ -36494,13 +36575,15 @@ function mpRenderQ() {
       <div class="type-row"><input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
         placeholder="${quiz ? quizPh(t) : "Nom de l'artiste ou du groupe"}" value="${esc(q.typed)}" ${canAnswer ? "" : "disabled"} aria-describedby="type-msg">
         ${rev ? "" : micInBtn()}</div>
-      <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Entrée pour envoyer, ou le micro. Le premier qui trouve gagne le point."}</p>
+      <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Tape ta réponse : elle est reconnue toute seule. Ou maintiens le micro. Le premier qui trouve gagne le point."}</p>
     </form>`
     : `<ol class="choices ${q.phase === "wait" ? "locked" : ""}" aria-label="${quiz ? "Quelle est la bonne réponse ?" : "Quel est ce morceau ?"}">
       ${q.choices.map((c, i) => {
         const cls = rev && c.ok ? "is-ok" : q.picked === i && !c.ok ? "is-ko" : "";
         return `<li><button class="choice ${cls}" data-i="${i}" ${canAnswer ? "" : "disabled"}><span class="k">${i + 1}</span><span class="t"><span class="title">${c.title}</span>${c.artist ? `<span class="artist">${c.artist}</span>` : ""}</span></button></li>`;
       }).join("")}</ol>`}
+    ${rev ? "" : isHost ? `<div class="skip-row"><button type="button" class="btn skip" id="mp-skip">Suivant →</button></div>`
+      : canAnswer ? `<div class="skip-row"><button type="button" class="btn skip" id="mp-pass">Je passe</button></div>` : ""}
     ${rev ? `<section class="feedback ${res.ok ? "ok" : rev.winner ? "" : "ko"}">
       <h3 tabindex="-1" id="fb-h">${rev.winner ? (res.ok ? (rev.partial ? "Bon titre, tu marques un demi-point !" : "Tu as trouvé le premier !") : `${esc(rev.wname)} a trouvé${rev.partial ? " le titre" : ""} !`) : "Personne n'a trouvé"}</h3>
       ${rev.winner ? `<p class="mp-winner"><span class="av">${avSvg(rev.wav)}</span><span>${esc(rev.wname)} · +${fmtPts(rev.partial ? 0.5 : 1)} point${rev.typed ? ` · « ${esc(rev.typed)} »` : ""}</span></p>` : ""}
@@ -36522,11 +36605,16 @@ function mpRenderQ() {
   const tf = document.getElementById("type-form");
   if (tf) {
     const inp = tf.querySelector("#type-in");
-    inp.addEventListener("input", () => { q.typed = inp.value; });
-    tf.addEventListener("submit", e => { e.preventDefault(); mpAnswerTyped(inp.value); });
+    inp.addEventListener("input", e => { q.typed = inp.value; if (!e.isComposing) mpAutoTyped(inp.value); });
+    inp.addEventListener("compositionend", () => mpAutoTyped(inp.value));
+    tf.addEventListener("submit", e => { e.preventDefault(); clearTimeout(M.titleT); mpAnswerTyped(inp.value); });
     if ((typeFocused || (live && q.qi >= 0)) && !inp.disabled) { inp.focus({ preventScroll: true }); const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch (e) {} }
   }
   const nx = document.getElementById("next"); if (nx) nx.addEventListener("click", () => { unlockAudio(); mpHostNext(); });
+  const sk = document.getElementById("mp-skip"); if (sk) sk.addEventListener("click", () => { unlockAudio(); mpHostSkip(); });
+  const ps = document.getElementById("mp-pass"); if (ps) ps.addEventListener("click", mpPass);
+  if (isHost) bindModeSeg(m => { if (M.mode !== m) mpSend("mode", { mode: m }); });
+  const ad = document.getElementById("mp-add"); if (ad) ad.addEventListener("click", () => copyInvite(M.code));
   if (live) mpTick();
 }
 document.addEventListener("keydown", e => {
@@ -36703,6 +36791,7 @@ function newQuestion() {
     ? shuffle([{ title: t.answer, ok: true }, ...t.decoys.map(d => ({ title: d, ok: false }))])
     : shuffle([{ title: t.title, artist: t.artist, ok: true }, ...t.decoys.map(([title, artist]) => ({ title, artist, ok: false }))]);
   S.phase = "loading"; S.picked = null; S.typed = ""; S.tries = 0; S.typeMsg = ""; V.msg = ""; S.clip = undefined; S.img = undefined; S.elapsed = 0; S.simulated = false; S.silent = quiz;
+  S.dur = S.mode === "saisie" ? TYPE_SECONDS : ROUND_SECONDS; // la durée de la question ne change pas si on change de mode en route
   S.simMsg = quiz ? "" : "Recherche de l'extrait sur Deezer…";
   const token = ++S.token;
   renderGame();
@@ -36797,7 +36886,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "29/11/2026 à 23h25";
+const APP_VERSION = "12/12/2026 à 12h45";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
@@ -36816,11 +36905,11 @@ setInterval(checkUpdate, 10 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
 
 /* ===================== Commande vocale =====================
-   Bouton micro : maintenu = on parle tant qu'on appuie ; tapé = l'écoute s'arrête toute seule à la fin de la phrase.
+   Bouton micro : il n'écoute que tant que le doigt reste posé dessus. On relâche, la phrase part.
    Pendant l'écoute, la musique est coupée (mise en pause sur iPhone, où le volume n'est pas réglable). */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const VOL_OK = (() => { try { const a = new Audio(); a.volume = 0.5; return a.volume === 0.5; } catch (e) { return false; } })();
-const V = { rec: null, on: false, msg: "", heard: "", downAt: 0, held: false, resume: false, duckT: 0, ducked: false };
+const V = { rec: null, on: false, msg: "", heard: "", downAt: 0, held: false, pid: null, restarts: 0, acc: "", accAlts: [], failed: false, resume: false, duckT: 0, ducked: false };
 const MIC_ICO = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="1" width="6" height="9" rx="3" fill="#e0b04f"/><path d="M3 7.5a5 5 0 0 0 10 0h-1.6a3.4 3.4 0 0 1-6.8 0zM7.2 12.4h1.6V15H7.2z" fill="#e0b04f"/></svg>`;
 const voiceUsable = () => !!SR && (S.screen === "mpgame"
   ? !!(M && M.q && M.q.phase === "playing" && !M.q.sent && !M.q.locked)
@@ -36828,13 +36917,13 @@ const voiceUsable = () => !!SR && (S.screen === "mpgame"
 function voiceBar() {
   if (!SR) return "";
   if (S.screen === "mpgame") {
-    const q = M.q, lbl = V.on ? "J'écoute… relâche pour valider" : "Maintenir pour parler";
+    const q = M.q, lbl = V.on ? "J'écoute… relâche pour envoyer" : "Maintenir pour parler";
     return `<div class="voice">
       <button type="button" class="mic ${V.on ? "on" : ""}" id="mic" aria-pressed="${V.on}" ${voiceUsable() ? "" : "disabled"}><span class="dot">${MIC_ICO}</span><span class="mic-l">${lbl}</span></button>
       <p class="voice-msg" id="voice-msg" aria-live="polite">${V.msg || (M.mode === "saisie" ? (q.quiz ? "Dis ta réponse." : "Dis le nom de l'artiste.") : q.quiz ? "Dis le numéro ou la réponse." : "Dis le numéro, le titre ou l'artiste.")}</p>
     </div>`;
   }
-  const lbl = V.on ? "J'écoute… relâche pour valider" : "Maintenir pour parler";
+  const lbl = V.on ? "J'écoute… relâche pour envoyer" : "Maintenir pour parler";
   return `<div class="voice">
       <button type="button" class="mic ${V.on ? "on" : ""}" id="mic" aria-pressed="${V.on}" ${voiceUsable() ? "" : "disabled"}><span class="dot">${MIC_ICO}</span><span class="mic-l">${lbl}</span></button>
       <p class="voice-msg" id="voice-msg" aria-live="polite">${V.msg || (S.phase === "answered" ? "Dis « suivant » pour continuer." : typing() ? (S.order[S.qi].kind === "quiz" ? "Dis ta réponse." : "Dis le nom de l'artiste.") : S.order[S.qi].kind === "quiz" ? "Dis le numéro ou la réponse." : "Dis le numéro, le titre ou l'artiste.")}</p>
@@ -36843,12 +36932,12 @@ function voiceBar() {
 /* Mode Saisie : un bouton micro dans la ligne de réponse. On appuie, on parle, la réponse s'inscrit et part toute seule. */
 function micInBtn() {
   if (!SR) return "";
-  return `<button type="button" class="mic-in ${V.on ? "on" : ""}" id="mic-in" aria-pressed="${V.on}" aria-label="${V.on ? "Écoute en cours, appuie pour arrêter" : "Dire la réponse au micro"}" ${voiceUsable() ? "" : "disabled"}>${MIC_ICO}</button>`;
+  return `<button type="button" class="mic-in ${V.on ? "on" : ""}" id="mic-in" aria-pressed="${V.on}" aria-label="${V.on ? "J'écoute, relâche pour valider" : "Maintenir pour dire la réponse"}" ${voiceUsable() ? "" : "disabled"}>${MIC_ICO}</button>`;
 }
 function voiceUI() {
   const b = document.getElementById("mic"), m = document.getElementById("voice-msg"), bi = document.getElementById("mic-in");
-  if (b) { b.classList.toggle("on", V.on); b.setAttribute("aria-pressed", V.on); const l = b.querySelector(".mic-l"); if (l) l.textContent = V.on ? "J'écoute… relâche pour valider" : "Maintenir pour parler"; }
-  if (bi) { bi.classList.toggle("on", V.on); bi.setAttribute("aria-pressed", V.on); bi.setAttribute("aria-label", V.on ? "Écoute en cours, appuie pour arrêter" : "Dire la réponse au micro"); }
+  if (b) { b.classList.toggle("on", V.on); b.setAttribute("aria-pressed", V.on); const l = b.querySelector(".mic-l"); if (l) l.textContent = V.on || V.held ? "J'écoute… relâche pour envoyer" : "Maintenir pour parler"; }
+  if (bi) { bi.classList.toggle("on", V.on); bi.setAttribute("aria-pressed", V.on); bi.setAttribute("aria-label", V.on ? "J'écoute, relâche pour valider" : "Maintenir pour dire la réponse"); }
   if (m) m.innerHTML = V.msg;
   else if (V.msg) { const tm = document.getElementById("type-msg"); if (tm) { tm.innerHTML = V.msg; tm.classList.remove("ko"); } }
 }
@@ -36872,29 +36961,61 @@ function duck(on) {
 function micStart() {
   if (!SR || V.on || !voiceUsable()) return;
   const r = new SR();
-  r.lang = "fr-FR"; r.interimResults = true; r.maxAlternatives = 5; r.continuous = false;
-  let finals = null;
+  r.lang = "fr-FR"; r.interimResults = true; r.maxAlternatives = 5; r.continuous = true;
+  /* Le texte provisoire compte aussi : sur certains téléphones, relâcher coupe l'écoute sans résultat « final ». */
+  const st = { text: "", alts: [], interim: "" };
   r.onresult = e => {
-    const res = e.results[e.results.length - 1];
-    if (res.isFinal) finals = Array.from(res, a => a.transcript.trim()).filter(Boolean);
-    else { V.msg = `<q>${esc(res[0].transcript)}</q>`; voiceUI(); }
+    const fin = [];
+    let inter = "";
+    for (let i = 0; i < e.results.length; i++) { const res = e.results[i]; if (res.isFinal) fin.push(res); else inter += " " + res[0].transcript; }
+    st.text = fin.map(x => x[0].transcript.trim()).join(" ").trim();
+    st.alts = fin.length ? Array.from(fin[fin.length - 1], a => a.transcript.trim()) : [];
+    st.interim = inter.trim();
+    const show = (V.acc + " " + st.text + " " + st.interim).trim();
+    if (show) { V.msg = `<q>${esc(show)}</q> · relâche pour envoyer`; voiceUI(); }
   };
   r.onerror = e => {
+    if (e.error === "no-speech" || e.error === "aborted") return;
     V.msg = e.error === "not-allowed" || e.error === "service-not-allowed" ? "Micro refusé : autorise-le dans les réglages du navigateur."
-      : e.error === "no-speech" ? "Je n'ai rien entendu. Réessaie."
-      : e.error === "network" ? "Reconnaissance vocale indisponible sans réseau."
-      : e.error === "aborted" ? V.msg : "Le micro n'a pas marché. Réessaie.";
+      : e.error === "network" ? "Reconnaissance vocale indisponible sans réseau." : "Le micro n'a pas marché. Réessaie.";
+    V.held = false; V.failed = true;
   };
-  /* Deux niveaux seulement : la musique s'éteint dès l'appui et revient quand l'écoute est finie.
-     À zéro, la baisse automatique de Windows ou d'Android pendant l'usage du micro ne s'entend plus. */
   r.onend = () => {
-    V.on = false; V.rec = null; duck(false);
-    if (finals && finals.length) handleVoice(finals); else voiceUI();
+    V.on = false; V.rec = null;
+    const chunk = (st.text + " " + st.interim).trim();
+    if (chunk) { V.acc = (V.acc + " " + chunk).trim(); V.accAlts = [st.text, ...st.alts, st.interim].filter(Boolean); }
+    // Le téléphone a coupé alors que le doigt est encore posé (pause dans la phrase) : on réécoute, sans rien envoyer.
+    if (V.held && voiceUsable() && V.restarts < 30) { V.restarts++; micStart(); if (V.on) return; }
+    if (V.held) return; // l'envoi se fera au relâchement
+    micFinish();
   };
   try { r.start(); } catch (e) { return; }
-  V.rec = r; V.on = true; V.msg = "J'écoute…"; voiceUI(); duck(true);
+  V.rec = r; V.on = true;
+  if (!V.acc) V.msg = "J'écoute… relâche pour envoyer";
+  voiceUI(); duck(true);
 }
-function micStop() { if (V.rec) try { V.rec.stop(); } catch (e) {} }
+/* Envoi : uniquement quand on a relâché le bouton. */
+function micFinish() {
+  duck(false);
+  const alts = V.acc ? [...new Set([V.acc, ...(V.accAlts || [])])] : [];
+  V.acc = ""; V.accAlts = []; V.restarts = 0;
+  if (alts.length) { handleVoice(alts); return; }
+  if (!V.failed) V.msg = performance.now() - V.downAt < 600 ? "Garde le doigt sur le micro pendant que tu parles." : "Je n'ai rien entendu. Réessaie.";
+  V.failed = false;
+  voiceUI();
+}
+function micStop() { V.held = false; if (V.rec) try { V.rec.stop(); } catch (e) {} }
+function micCancel() { V.held = false; V.acc = ""; V.accAlts = []; if (V.rec) try { V.rec.abort(); } catch (e) {} duck(false); }
+function micPress(pid) { if (V.held || V.on) return; V.held = true; V.pid = pid; V.restarts = 0; V.acc = ""; V.accAlts = []; V.failed = false; V.downAt = performance.now(); micStart(); }
+function micRelease(pid) {
+  if (!V.held || (pid != null && V.pid != null && pid !== V.pid)) return;
+  V.held = false;
+  if (V.rec) { try { V.rec.stop(); } catch (e) { micFinish(); } } // la fin d'écoute déclenche l'envoi
+  else micFinish();
+}
+["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, e => micRelease(e.pointerId), true));
+window.addEventListener("blur", () => micRelease());
+document.addEventListener("visibilitychange", () => { if (document.hidden) micRelease(); });
 
 const NUM_WORDS = [["1", "un", "une", "premier", "premiere", "hein"], ["2", "deux", "deuxieme", "second", "seconde", "de"], ["3", "trois", "troisieme"], ["4", "quatre", "quatrieme", "cat", "catre"]];
 const CMD = {
@@ -36912,6 +37033,8 @@ function voiceNumber(alts) {
 }
 function mpHandleVoice(alts) {
   const q = M && M.q, said = alts[0];
+  const nextSaid = alts.some(a => CMD.next.includes(toks(a).join(" ")) || CMD.pass.includes(toks(a).join(" ")));
+  if (nextSaid && q && !q.rev) { V.msg = ""; if (M.role === "host") mpHostSkip(); else mpPass(); return; }
   if (!q || q.phase !== "playing" || q.sent || q.locked) { V.msg = `Entendu : <q>${esc(said)}</q>`; voiceUI(); return; }
   if (M.mode === "saisie") {
     const hit = alts.find(a => typedMatch(a, q.t)) || (!q.quiz && alts.find(a => titleMatch(a, q.t.title)));
@@ -36944,6 +37067,7 @@ function handleVoice(alts) {
   }
   if (!live) { voiceUI(); return; }
   if (is("pass")) { V.msg = ""; answer(null, { pass: true }); return; }
+  if (is("next")) { V.msg = ""; skipQuestion(); return; }
   if (is("pause") && S.phase === "playing") { pauseRound(); voiceUI(); return; }
   if (is("play") && S.phase === "paused") { resumeRound(); voiceUI(); return; }
   const t = S.order[S.qi];
@@ -36974,13 +37098,15 @@ function bindMicBtn(id) {
     if (b.disabled || e.button > 0) return;
     e.preventDefault();
     try { b.setPointerCapture(e.pointerId); } catch (er) {}
-    if (V.on) { micStop(); V.downAt = 0; return; }
-    V.downAt = performance.now(); micStart();
+    micPress(e.pointerId);
   });
-  const up = () => { if (V.downAt && performance.now() - V.downAt > 450) micStop(); V.downAt = 0; };
-  b.addEventListener("pointerup", up);
-  b.addEventListener("pointercancel", up);
-  b.addEventListener("click", e => { if (e.detail === 0) { V.on ? micStop() : micStart(); } }); // clavier : Entrée / Espace
+  b.addEventListener("pointerup", e => micRelease(e.pointerId));
+  b.addEventListener("pointercancel", e => micRelease(e.pointerId));
+  b.addEventListener("lostpointercapture", e => micRelease(e.pointerId));
+  // clavier : on maintient Espace ou Entrée
+  b.addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !b.disabled) { e.preventDefault(); if (!e.repeat) micPress(null); } });
+  b.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); micRelease(null); } });
+  b.addEventListener("click", e => e.preventDefault());
 }
 function pauseRound() {
   cancelAnimationFrame(S.raf);
@@ -36994,7 +37120,7 @@ function resumeRound() {
   renderGame(); focusPlay(); tick();
 }
 const typing = () => S.mode === "saisie" && !!S.order[S.qi];
-const roundSecs = () => typing() ? TYPE_SECONDS : ROUND_SECONDS;
+const roundSecs = () => S.dur || (typing() ? TYPE_SECONDS : ROUND_SECONDS);
 const leftNow = () => Math.max(0, roundSecs() - S.elapsed - (S.phase === "playing" ? (performance.now() - S.t0) / 1000 : 0));
 function tick() {
   const left = leftNow();
@@ -37004,7 +37130,7 @@ function tick() {
   if (left <= 0) { answer(null); return; }
   S.raf = requestAnimationFrame(tick);
 }
-function stopRound() { cancelAnimationFrame(S.raf); stopCrackle(); stopClip(); micStop(); }
+function stopRound() { cancelAnimationFrame(S.raf); stopCrackle(); stopClip(); micCancel(); }
 function focusPlay() {
   const inp = document.getElementById("type-in");
   if (inp && S.phase === "playing") { inp.focus({ preventScroll: true }); return; }
@@ -37070,6 +37196,7 @@ function renderGame() {
   $app.innerHTML = `
     <div class="topbar">
       <button class="back" id="back">← ${th.name}</button>
+      ${S.players ? "" : `<button type="button" class="add-link" id="add-player" aria-label="Ajouter un joueur : copie le lien de la partie">+ Ajouter</button>`}
       ${S.players
         ? `<div class="duo-score" aria-label="Scores">${S.players.map((p, i) => `<span class="pl ${i === turn && !answered ? "on" : ""}" style="--pc:${PCOLORS[i]}"><span class="nm">${esc(p.name)}</span><span class="val mono">${p.score}</span></span>`).join("")}</div>`
         : `<div class="scorebox"><span class="eyebrow">Score</span><div class="val mono">${S.score}</div></div>`}
@@ -37078,6 +37205,7 @@ function renderGame() {
       <span class="eyebrow">${l.tier ? `Niveau ${l.tier}` : `Set ${pad2(l.id)}`} · ${quiz ? "Question" : "Morceau"} ${S.qi + 1} sur ${n}</span>
       <h2>${l.name}</h2>
       <div class="dots" aria-hidden="true">${S.order.map((_, i) => `<span class="${i < S.results.length ? (S.results[i].ok ? "ok" : "ko") : i === S.qi ? "cur" : ""}"></span>`).join("")}</div>
+      <div class="mode-pick">${modeSeg(S.mode)}</div>
     </div>
     ${S.players && !answered ? `<div class="turn" role="status"><span class="turn-dot" aria-hidden="true"></span><span class="turn-lbl">C'est au tour de</span><strong>${esc(S.players[turn].name)}</strong></div>` : ""}
     ${quiz ? `
@@ -37113,8 +37241,7 @@ function renderGame() {
         ${answered ? "" : micInBtn()}
       </div>
       <div class="type-foot">
-        <p class="type-msg ${S.typeMsg && !answered ? "ko" : ""}" id="type-msg">${answered ? "" : S.typeMsg || (S.tries ? "" : quiz ? "Entrée pour envoyer, ou le micro. Plusieurs essais permis." : "Entrée pour envoyer, ou le micro. Le titre seul rapporte la moitié des points.")}</p>
-        ${live ? `<button type="button" class="linkish" id="give-up">Je passe</button>` : ""}
+        <p class="type-msg ${S.typeMsg && !answered ? "ko" : ""}" id="type-msg">${answered ? "" : S.typeMsg || (S.tries ? "" : quiz ? "Tape ta réponse : elle est reconnue toute seule. Ou maintiens le micro." : "Tape l'artiste : il est reconnu tout seul. Ou maintiens le micro. Le titre seul vaut la moitié des points.")}</p>
       </div>
     </form>` : `
     <ol class="choices ${!live && !answered ? "locked" : ""}" aria-label="${quiz ? "Quelle est la bonne réponse ?" : "Quel est ce morceau ?"}">
@@ -37127,6 +37254,7 @@ function renderGame() {
         </button></li>`;
       }).join("")}
     </ol>`}
+    ${answered ? "" : `<div class="skip-row"><button type="button" class="btn skip" id="skip">Suivant →</button></div>`}
     ${answered ? `
       <section class="feedback ${res.ok ? "ok" : "ko"}">
         <h3 tabindex="-1" id="fb-h">${S.players ? (res.partial ? `Bon titre, ${esc(S.players[res.player].name)} !` : res.ok ? `Bien joué, ${esc(S.players[res.player].name)} !` : res.pass ? `${esc(S.players[res.player].name)} passe` : res.timeout ? `Temps écoulé pour ${esc(S.players[res.player].name)}` : `Raté, ${esc(S.players[res.player].name)}`) : res.partial ? "Bon titre !" : res.ok ? "Bien joué !" : res.pass ? "Passé" : res.timeout ? "Temps écoulé" : "Raté"}</h3>
@@ -37157,15 +37285,41 @@ function renderGame() {
   const tf = $app.querySelector("#type-form");
   if (tf) {
     const inp = tf.querySelector("#type-in");
-    inp.addEventListener("input", () => { S.typed = inp.value; });
-    tf.addEventListener("submit", e => { e.preventDefault(); submitTyped(inp.value); });
-    const gu = tf.querySelector("#give-up"); if (gu) gu.addEventListener("click", () => answer(null, { pass: true }));
+    inp.addEventListener("input", e => { S.typed = inp.value; if (!e.isComposing) autoTyped(inp.value); });
+    inp.addEventListener("compositionend", () => autoTyped(inp.value));
+    tf.addEventListener("submit", e => { e.preventDefault(); clearTimeout(titleT); submitTyped(inp.value); });
     if (typeFocused && !inp.disabled) { inp.focus({ preventScroll: true }); const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch (e) {} }
   }
   const next = $app.querySelector("#next");
   if (next) next.addEventListener("click", () => { clearInterval(fadeT); if (!player.paused) player.pause(); unlockAudio(); goNext(); });
+  const sk = $app.querySelector("#skip"); if (sk) sk.addEventListener("click", skipQuestion);
+  bindModeSeg(m => { if (S.mode === m) return; micCancel(); setMode(m); S.mode = m; renderGame(); focusPlay(); });
+  const ad = $app.querySelector("#add-player"); if (ad) ad.addEventListener("click", soloInvite);
+}
+/* Suivant pendant la question : on la passe (0 point) et on enchaîne directement. */
+function skipQuestion() {
+  if (S.phase === "answered") return;
+  cancelAnimationFrame(S.raf); stopCrackle(); micCancel(); clearTimeout(titleT);
+  clearInterval(fadeT); if (!player.paused) player.pause();
+  S.token++;
+  const who = turnOf(S.qi);
+  S.results.push({ ok: false, points: 0, timeout: false, pass: true, partial: false, typed: (S.typed || "").trim(), player: who });
+  S.phase = "idle";
+  unlockAudio();
+  goNext();
 }
 
+/* Saisie : la réponse est reconnue dès qu'elle est juste, sans appuyer sur Entrée.
+   Le titre seul (moitié des points) attend une courte pause, pour laisser le temps de taper l'artiste. */
+let titleT = 0;
+function autoTyped(v) {
+  clearTimeout(titleT);
+  if ((S.phase !== "playing" && S.phase !== "paused") || !v.trim()) return;
+  if (S.typeMsg) { S.typeMsg = ""; const m = document.getElementById("type-msg"); if (m) { m.textContent = ""; m.classList.remove("ko"); } }
+  const t = S.order[S.qi];
+  if (typedMatch(v, t)) { answer(null, { typed: v.trim(), ok: true }); return; }
+  if (t.kind !== "quiz" && titleMatch(v, t.title)) titleT = setTimeout(() => { if (S.order[S.qi] === t && S.typed === v) submitTyped(v); }, 1500);
+}
 function submitTyped(v) {
   if (S.phase !== "playing" && S.phase !== "paused") return;
   S.typed = v;
@@ -37239,6 +37393,7 @@ function renderResult() {
           <span class="p mono">${r.points}</span></li>`; }).join("")}
       </ol>
     </section>
+    <section class="answer-mode" aria-label="Mode de réponse pour le prochain set">${modeSeg(MODE)}</section>
     <div class="actions">
       <button class="btn primary" id="again">Rejouer ce set</button>
       ${nextLevel ? `<button class="btn" id="nextlvl">Set suivant : ${nextLevel.name}</button>` : ""}
@@ -37246,6 +37401,7 @@ function renderResult() {
   $app.querySelector("#back").addEventListener("click", () => renderTheme(th));
   $app.querySelector("#again").addEventListener("click", () => { unlockAudio(); startLevel(l.id); });
   const nl = $app.querySelector("#nextlvl"); nl && nl.addEventListener("click", () => { unlockAudio(); startLevel(nextLevel.id); });
+  bindModeSeg(setMode);
   window.scrollTo({ top: 0 });
   document.getElementById("verdict").focus();
 }
@@ -37282,6 +37438,7 @@ function renderDuoResult() {
           <span class="p mono">${r.points}</span></li>`; }).join("")}
       </ol>
     </section>
+    <section class="answer-mode" aria-label="Mode de réponse pour le prochain set">${modeSeg(MODE)}</section>
     <div class="actions">
       <button class="btn primary" id="again">Revanche sur ce set</button>
       ${nextLevel ? `<button class="btn" id="nextlvl">Set suivant : ${nextLevel.name}</button>` : ""}
@@ -37290,6 +37447,7 @@ function renderDuoResult() {
   $app.querySelector("#back").addEventListener("click", () => renderTheme(th));
   $app.querySelector("#again").addEventListener("click", () => { unlockAudio(); startLevel(l.id); });
   const nl = $app.querySelector("#nextlvl"); nl && nl.addEventListener("click", () => { unlockAudio(); startLevel(nextLevel.id); });
+  bindModeSeg(setMode);
   window.scrollTo({ top: 0 });
   document.getElementById("verdict").focus();
 }
