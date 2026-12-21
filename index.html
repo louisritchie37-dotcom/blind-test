@@ -15879,6 +15879,10 @@ Object.assign(ART, {
     <path d="M60 18 C40 18 28 33 28 50 C28 63 36 70 41 78 L41 88 L79 88 L79 78 C84 70 92 63 92 50 C92 33 80 18 60 18 Z" fill="#f3e6c8"/>
     <rect x="43" y="90" width="34" height="7" rx="3" fill="#a8a0ba"/><rect x="46" y="99" width="28" height="7" rx="3" fill="#a8a0ba"/><rect x="52" y="108" width="16" height="5" rx="2.5" fill="#6f6880"/>
     <circle cx="53" cy="64" r="7" fill="${c}"/><rect x="57.5" y="34" width="4" height="30" fill="${c}"/><path d="M61.5 34 q12 3 12 14 q-4 -7 -12 -7 Z" fill="${c}"/></svg>`,
+  clapper: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <rect x="22" y="50" width="76" height="50" rx="4" fill="#2a2536"/><rect x="22" y="50" width="76" height="10" fill="${c}"/>
+    <g transform="rotate(-16 22 46)"><rect x="22" y="34" width="78" height="12" rx="2" fill="#f3e6c8"/><path d="M34 34 l-8 12 h10 l8 -12 Z M56 34 l-8 12 h10 l8 -12 Z M78 34 l-8 12 h10 l8 -12 Z" fill="#2a2536"/></g>
+    <circle cx="23" cy="47" r="3.5" fill="#a8a0ba"/><g fill="#f3e6c8" opacity=".85"><rect x="30" y="68" width="34" height="4" rx="2"/><rect x="30" y="78" width="50" height="4" rx="2"/><rect x="30" y="88" width="24" height="4" rx="2"/></g></svg>`,
   manouche: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <g transform="rotate(-28 60 64)">
       <rect x="56.5" y="10" width="7" height="58" rx="2" fill="#6b3b2a"/>
@@ -17379,6 +17383,298 @@ const MIX = [
      "Joël Robuchon"
     ],
     "fact": "Il l'a imaginée en 1892 ou 1893 à l'hôtel Savoy de Londres, en hommage à la cantatrice australienne Nellie Melba."
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Spéciale cinéma",
+  "instrument": "clapper",
+  "color": "#e2574c",
+  "group": "special",
+  "blurb": "Musiques de films, acteurs et personnages cultes : dix extraits, dix questions.",
+  "tracks": [
+   {
+    "title": "My Heart Will Go On",
+    "artist": "Céline Dion",
+    "movie": "Titanic",
+    "year": 1997,
+    "decoys": [
+     "Armageddon",
+     "Pearl Harbor",
+     "Bodyguard"
+    ],
+    "fact": "James Cameron ne voulait pas de chanson pop dans son film. Le compositeur James Horner a fait enregistrer une maquette par Céline Dion en secret, puis l'a fait écouter au réalisateur, qui a cédé.",
+    "context": "Oscar de la meilleure chanson originale en 1998, l'une des onze statuettes du film, un record qu'il partage avec Ben-Hur et Le Retour du roi."
+   },
+   {
+    "title": "Star Wars Main Title",
+    "artist": "John Williams",
+    "movie": "Star Wars",
+    "accept": [
+     "La Guerre des étoiles",
+     "Un nouvel espoir"
+    ],
+    "year": 1977,
+    "decoys": [
+     "Star Trek",
+     "Superman",
+     "Rencontres du troisième type"
+    ],
+    "fact": "George Lucas voulait une musique symphonique à l'ancienne, à rebours de la mode des années 70. Elle a valu à John Williams l'Oscar de la meilleure musique en 1978.",
+    "context": "En 2005, l'American Film Institute l'a classée meilleure musique de film américaine de tous les temps."
+   },
+   {
+    "title": "Jaws Main Title",
+    "artist": "John Williams",
+    "movie": "Les Dents de la mer",
+    "accept": [
+     "Jaws"
+    ],
+    "year": 1975,
+    "decoys": [
+     "Alien",
+     "Orca",
+     "Le Grand Bleu"
+    ],
+    "fact": "Deux notes qui alternent, de plus en plus vite : Spielberg a d'abord cru à une plaisanterie. Le requin mécanique tombait si souvent en panne que la musique a dû suggérer sa présence.",
+    "context": "Premier « blockbuster » de l'histoire : sa sortie simultanée dans des centaines de salles a inventé le film d'été américain."
+   },
+   {
+    "title": "The Good, the Bad and the Ugly",
+    "artist": "Ennio Morricone",
+    "movie": "Le Bon, la Brute et le Truand",
+    "year": 1966,
+    "decoys": [
+     "Il était une fois dans l'Ouest",
+     "Pour une poignée de dollars",
+     "Mon nom est Personne"
+    ],
+    "fact": "Le célèbre cri imite celui du coyote. Chaque personnage a son timbre : la flûte à bec pour le Bon, l'ocarina pour la Brute, les voix humaines pour le Truand.",
+    "context": "C'est le dernier volet de la « trilogie du dollar » de Sergio Leone, avec Clint Eastwood dans le rôle du Bon."
+   },
+   {
+    "title": "Comptine d'un autre été, l'après-midi",
+    "artist": "Yann Tiersen",
+    "movie": "Le Fabuleux Destin d'Amélie Poulain",
+    "accept": [
+     "Amélie Poulain",
+     "Amélie"
+    ],
+    "year": 2001,
+    "decoys": [
+     "Intouchables",
+     "Les Choristes",
+     "La Môme"
+    ],
+    "fact": "Jean-Pierre Jeunet a découvert Yann Tiersen en écoutant un de ses disques dans la voiture d'une assistante. Plusieurs morceaux de la bande originale viennent de ses albums précédents.",
+    "context": "Avec près de 9 millions d'entrées en France, Amélie Poulain est l'un des plus grands succès du cinéma français des années 2000."
+   },
+   {
+    "title": "He's a Pirate",
+    "artist": "Klaus Badelt",
+    "movie": "Pirates des Caraïbes",
+    "year": 2003,
+    "decoys": [
+     "Gladiator",
+     "Master and Commander",
+     "Le Masque de Zorro"
+    ],
+    "fact": "Signé Klaus Badelt, le thème a en fait été composé en grande partie par Hans Zimmer, à la tête de l'équipe de compositeurs.",
+    "context": "Le film est adapté d'une attraction de Disneyland, ouverte en 1967."
+   },
+   {
+    "title": "Hedwig's Theme",
+    "artist": "John Williams",
+    "movie": "Harry Potter à l'école des sorciers",
+    "accept": [
+     "Harry Potter"
+    ],
+    "year": 2001,
+    "decoys": [
+     "Le Monde de Narnia",
+     "La Boussole d'or",
+     "Le Hobbit"
+    ],
+    "fact": "Le thème est joué au célesta, un petit clavier aux sonorités de clochettes, celui de la « Danse de la fée Dragée » de Tchaïkovski.",
+    "context": "John Williams n'a signé que les trois premiers films. Le thème d'Hedwige revient pourtant dans les huit épisodes."
+   },
+   {
+    "title": "Gonna Fly Now",
+    "artist": "Bill Conti",
+    "movie": "Rocky",
+    "year": 1976,
+    "decoys": [
+     "Karaté Kid",
+     "Raging Bull",
+     "Top Gun"
+    ],
+    "fact": "Il accompagne l'entraînement de Rocky, qui finit en haut des marches du musée d'art de Philadelphie. Le titre a été numéro 1 aux États-Unis en 1977.",
+    "context": "Les marches du musée sont devenues un lieu de pèlerinage, et une statue de Rocky se dresse à leur pied."
+   },
+   {
+    "title": "Love Theme from The Godfather",
+    "artist": "Nino Rota",
+    "movie": "Le Parrain",
+    "year": 1972,
+    "decoys": [
+     "Il était une fois en Amérique",
+     "Scarface",
+     "Les Affranchis"
+    ],
+    "fact": "Nino Rota a repris une mélodie qu'il avait écrite pour une comédie italienne de 1958. Sa nomination à l'Oscar a été annulée pour cette raison.",
+    "context": "Il a ensuite obtenu l'Oscar de la meilleure musique pour Le Parrain, 2e partie (1974)."
+   },
+   {
+    "title": "Cornfield Chase",
+    "artist": "Hans Zimmer",
+    "movie": "Interstellar",
+    "year": 2014,
+    "decoys": [
+     "Inception",
+     "Gravity",
+     "Seul sur Mars"
+    ],
+    "fact": "Christopher Nolan a d'abord donné à Hans Zimmer une seule page de texte sur un père et son enfant, sans lui dire qu'il s'agissait d'un film de science-fiction.",
+    "context": "L'orgue de l'église du Temple, à Londres, a été enregistré pour la bande originale."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Quel acteur incarne le capitaine Jack Sparrow dans Pirates des Caraïbes ?",
+    "answer": "Johnny Depp",
+    "decoys": [
+     "Orlando Bloom",
+     "Geoffrey Rush",
+     "Javier Bardem"
+    ],
+    "fact": "Johnny Depp s'est inspiré de Keith Richards, le guitariste des Rolling Stones. Celui-ci joue ensuite le père de Jack Sparrow dans le troisième film (2007)."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Dans Les Visiteurs (1993), comment s'appelle l'écuyer joué par Christian Clavier ?",
+    "answer": "Jacquouille la Fripouille",
+    "accept": [
+     "Jacquouille"
+    ],
+    "decoys": [
+     "Godefroy de Montmirail",
+     "Jacques-Henri Jacquart",
+     "Perceval le Gallois"
+    ],
+    "fact": "Godefroy de Montmirail est joué par Jean Reno. Avec plus de 13 millions d'entrées, Les Visiteurs a été le plus grand succès de l'année 1993 en France."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Quelle actrice a reçu l'Oscar de la meilleure actrice pour son rôle d'Édith Piaf dans La Môme ?",
+    "answer": "Marion Cotillard",
+    "decoys": [
+     "Audrey Tautou",
+     "Juliette Binoche",
+     "Isabelle Huppert"
+    ],
+    "fact": "En 2008, elle devient la deuxième Française à obtenir cet Oscar, près de cinquante ans après Simone Signoret, et la première pour un rôle en français."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Dans L'Empire contre-attaque (1980), qui révèle à Luke Skywalker : « Je suis ton père » ?",
+    "answer": "Dark Vador",
+    "accept": [
+     "Vador",
+     "Vader",
+     "Darth Vader",
+     "Anakin"
+    ],
+    "decoys": [
+     "Obi-Wan Kenobi",
+     "L'empereur Palpatine",
+     "Yoda"
+    ],
+    "fact": "La réplique exacte est « Non, je suis ton père ». La version « Luke, je suis ton père » que tout le monde cite n'existe pas dans le film."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Quel acteur a incarné à la fois Rocky Balboa et John Rambo ?",
+    "answer": "Sylvester Stallone",
+    "decoys": [
+     "Arnold Schwarzenegger",
+     "Bruce Willis",
+     "Dolph Lundgren"
+    ],
+    "fact": "Stallone a aussi écrit le scénario de Rocky. Il a refusé de vendre son script si on ne lui laissait pas le rôle principal."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Dans Retour vers le futur, comment s'appelle le savant qui transforme une DeLorean en machine à voyager dans le temps ?",
+    "answer": "Doc Brown",
+    "accept": [
+     "Doc",
+     "Emmett Brown",
+     "Brown"
+    ],
+    "decoys": [
+     "Marty McFly",
+     "Biff Tannen",
+     "George McFly"
+    ],
+    "fact": "Pour voyager dans le temps, la DeLorean doit atteindre 88 miles à l'heure (environ 141 km/h) et recevoir 1,21 gigawatt d'électricité."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Quel acteur joue Driss, l'aide à domicile, dans Intouchables (2011) ?",
+    "answer": "Omar Sy",
+    "decoys": [
+     "Jamel Debbouze",
+     "François Cluzet",
+     "Kad Merad"
+    ],
+    "fact": "Ce rôle lui vaut en 2012 le César du meilleur acteur, face à Jean Dujardin. François Cluzet joue Philippe, l'aristocrate tétraplégique."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Quelle actrice joue Hermione Granger dans la saga Harry Potter ?",
+    "answer": "Emma Watson",
+    "decoys": [
+     "Emma Stone",
+     "Bonnie Wright",
+     "Evanna Lynch"
+    ],
+    "fact": "Elle avait 9 ans lors de son audition. Bonnie Wright joue Ginny Weasley et Evanna Lynch, Luna Lovegood."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Dans Le Seigneur des anneaux, quelle créature appelle l'Anneau « mon précieux » ?",
+    "answer": "Gollum",
+    "accept": [
+     "Smeagol",
+     "Sméagol"
+    ],
+    "decoys": [
+     "Saroumane",
+     "Sauron",
+     "Smaug"
+    ],
+    "fact": "Andy Serkis l'a joué en capture de mouvement : ses gestes et ses expressions étaient enregistrés puis transposés sur le personnage en images de synthèse."
+   },
+   {
+    "kind": "quiz",
+    "cat": "Cinéma",
+    "q": "Quel acteur a joué James Bond dans le plus grand nombre de films officiels ?",
+    "answer": "Roger Moore",
+    "decoys": [
+     "Sean Connery",
+     "Pierce Brosnan",
+     "Daniel Craig"
+    ],
+    "fact": "Roger Moore a tenu le rôle dans sept films, de Vivre et laisser mourir (1973) à Dangereusement vôtre (1985). Sean Connery en compte six, plus un hors série en 1983."
    }
   ]
  }
@@ -35739,8 +36035,8 @@ const THEMES = [
     tagline: "Pop, rock, disco, variété et latino : trois niveaux par décennie, des Rolling Stones à Daft Punk.",
     yearLabel: "sorti en", difficulty: false, levels: RETRO },
   { id: "mix", name: "Le Mix", eyebrow: "Musique & culture générale", hero: "lightbulb", color: "#45b7c4",
-    tagline: "Des extraits et des questions de culture générale, certaines en images. Quatre niveaux de 20 manches.",
-    yearLabel: "sorti en", difficulty: true, bars: 4, chip: `4 niveaux · ${MIX.reduce((n, l) => n + l.tracks.length, 0)} manches`, levels: MIX },
+    tagline: "Des extraits et des questions de culture générale, certaines en images. Quatre niveaux de 20 manches, et une spéciale cinéma.",
+    yearLabel: "sorti en", difficulty: true, bars: 4, chip: `4 niveaux + cinéma · ${MIX.reduce((n, l) => n + l.tracks.length, 0)} manches`, levels: MIX },
   { id: "charts", name: "Top Charts", eyebrow: "Meilleures ventes depuis 1969", hero: "trophy", color: "#f2b134",
     tagline: "Les singles les plus vendus depuis 1969 : monde, États-Unis, Royaume-Uni, France et Europe. Trois niveaux par classement.",
     yearLabel: "sorti en", difficulty: false, chip: `5 classements · ${CHARTS.reduce((n, l) => n + l.tracks.length, 0)} titres`, levels: CHARTS },
@@ -35828,7 +36124,7 @@ function knownNames() {
   if (KNOWN) return KNOWN;
   KNOWN = new Set();
   const add = a => artistKeys(a).forEach(k => { k.forEach(x => KNOWN.add(x)); KNOWN.add(k.join("")); });
-  THEMES.forEach(th => th.levels.forEach(l => l.tracks.forEach(t => { if (t.kind === "quiz") return; add(t.artist); (t.decoys || []).forEach(d => d[1] && add(d[1])); })));
+  THEMES.forEach(th => th.levels.forEach(l => l.tracks.forEach(t => { if (t.kind === "quiz") return; add(t.artist); (t.decoys || []).forEach(d => Array.isArray(d) && d[1] && add(d[1])); })));
   return KNOWN;
 }
 const near = (typed, key) => typed === key || (!knownNames().has(typed) && close(typed, key));
@@ -35900,7 +36196,13 @@ function quizMatch(input, t) {
   if ((t.accept || []).some(a => hasSeq(inp, toks(a.replace(ARTICLE, ""))))) return true;
   return artistKeys(normTxt(ans).replace(ARTICLE, "") === normTxt(ans) ? ans : ans.replace(/^(le|la|les|l'|un|une)\s*/i, "")).some(k => hasSeq(inp, k));
 }
-const typedMatch = (input, t) => t.kind === "quiz" ? quizMatch(input, t) : artistMatch(input, t.artist);
+/* Musiques de film (champ movie) : on devine le film. Le titre du film ou le compositeur valent tous les points. */
+const typedMatch = (input, t) => t.kind === "quiz" ? quizMatch(input, t)
+  : artistMatch(input, t.artist) || (!!t.movie && [t.movie, ...(t.accept || [])].some(m => titleMatch(input, m.replace(/^(le|la|les|l'|un|une)\s+/i, ""))));
+const musicChoices = t => t.movie
+  ? [{ title: t.movie, ok: true }, ...t.decoys.map(d => ({ title: d, ok: false }))]
+  : [{ title: t.title, artist: t.artist, ok: true }, ...t.decoys.map(([title, artist]) => ({ title, artist, ok: false }))];
+const answerName = t => t.kind === "quiz" ? t.answer : t.movie ? `${t.movie} (${t.title}, ${t.artist})` : `${t.title}, de ${t.artist}`;
 const titleMatch = (input, title) => { const t = toks(input), k = toks(title.replace(/\(.*?\)/g, "")); return k.length ? t.length > 0 && hasSeq(t, k) : !!input.trim() && input.replace(/\s+/g, "").includes(title.replace(/\(.*?\)/g, "").replace(/\s+/g, "")); };
 
 const S = { screen: "home", theme: null, level: null, order: [], qi: 0, score: 0, results: [], phase: "idle",
@@ -36273,7 +36575,7 @@ function mpOnQuestion(qi) {
   clearInterval(fadeT); if (!player.paused) player.pause(); stopCrackle();
   const t = M.order[qi], quiz = t.kind === "quiz", ord = M.game.orders[qi];
   const base = quiz ? [{ title: t.answer, ok: true }, ...t.decoys.map(d => ({ title: d, ok: false }))]
-    : [{ title: t.title, artist: t.artist, ok: true }, ...t.decoys.map(([title, artist]) => ({ title, artist, ok: false }))];
+    : musicChoices(t);
   M.q = { qi, t, quiz, choices: ord.map(i => base[i]), phase: "wait", picked: null, locked: false, typed: "", msg: "", sent: false,
     dur: (M.mode === "saisie" ? TYPE_SECONDS : ROUND_SECONDS), start: 0, clip: undefined, img: undefined, rev: null };
   M.view = "q"; V.msg = "";
@@ -36367,7 +36669,7 @@ function mpOnReveal(m) {
   M.scores = m.scores; M.round = m.round;
   q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle(); micCancel();
   const mine = m.winner === M.me.id;
-  say(m.winner ? (mine ? (mpPlayers().length > 1 ? "Tu as trouvé le premier !" : "Bonne réponse !") : `${m.wname} a trouvé.`) + ` C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.` : `Personne n'a trouvé. C'était ${q.quiz ? q.t.answer : `${q.t.title}, de ${q.t.artist}`}.`);
+  say(m.winner ? (mine ? (mpPlayers().length > 1 ? "Tu as trouvé le premier !" : "Bonne réponse !") : `${m.wname} a trouvé.`) + ` C'était ${q.quiz ? q.t.answer : answerName(q.t)}.` : `Personne n'a trouvé. C'était ${q.quiz ? q.t.answer : answerName(q.t)}.`);
   mpRender();
   const fb = document.getElementById("fb-h"); if (fb) { fb.focus({ preventScroll: true }); fb.closest(".feedback").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
 }
@@ -36630,9 +36932,9 @@ function mpRenderQ() {
     ${status ? `<p class="hint" role="status">${status}</p>` : ""}
     ${rev || typeMode ? "" : voiceBar()}
     ${typeMode ? `<form class="type-ans ${rev ? (res.ok ? "is-ok" : "is-ko") : canAnswer ? "" : "locked"}" id="type-form" novalidate>
-      <label for="type-in">${quiz ? "Ta réponse" : "Quel artiste ? Le nom de famille suffit"}</label>
+      <label for="type-in">${quiz ? "Ta réponse" : t.movie ? "Quel film ? Le compositeur compte aussi" : "Quel artiste ? Le nom de famille suffit"}</label>
       <div class="type-row"><input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
-        placeholder="${quiz ? quizPh(t) : "Nom de l'artiste ou du groupe"}" value="${esc(q.typed)}" ${canAnswer ? "" : "disabled"} aria-describedby="type-msg">
+        placeholder="${quiz ? quizPh(t) : t.movie ? "Titre du film" : "Nom de l'artiste ou du groupe"}" value="${esc(q.typed)}" ${canAnswer ? "" : "disabled"} aria-describedby="type-msg">
         ${rev ? "" : micInBtn()}</div>
       <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Tape ta réponse : elle est reconnue toute seule. Ou maintiens le micro. Le premier qui trouve gagne le point."}</p>
     </form>`
@@ -36648,7 +36950,7 @@ function mpRenderQ() {
       ${rev.winner ? `<p class="mp-winner"><span class="av">${avSvg(rev.wav)}</span><span>${esc(rev.wname)} · +${fmtPts(rev.partial ? 0.5 : 1)} point${rev.typed ? ` · « ${esc(rev.typed)} »` : ""}</span></p>` : ""}
       ${quiz ? `<p class="answer">${t.answer}</p>` : `<div class="reveal">
         ${q.clip && q.clip.cover ? `<img src="${q.clip.cover}" alt="Pochette de l'album ${q.clip.album || ""}" width="72" height="72">` : ""}
-        <div class="reveal-t"><p class="answer">${t.title} <span>· ${t.artist}${t.year ? ` · ${th.yearLabel} ${t.year}` : ""}</span></p></div></div>`}
+        <div class="reveal-t"><p class="answer">${t.movie ? `${t.movie} <span>· ${t.title} · ${t.artist}${t.year ? ` · ${t.year}` : ""}</span>` : `${t.title} <span>· ${t.artist}${t.year ? ` · ${th.yearLabel} ${t.year}` : ""}</span>`}</p></div></div>`}
       ${t.rank ? `<p class="rank"><span class="mono">N°${t.rank}</span> des ventes depuis 1969 · ${l.groupTitle}</p>` : ""}
       <p class="fact">${t.fact}</p>
       ${t.src ? `<p class="src">Source : <a href="https://opentdb.com" target="_blank" rel="noopener">${t.src}</a> · CC BY-SA 4.0, traduit de l'anglais</p>` : ""}
@@ -36754,9 +37056,9 @@ function groupsOf(th) {
       return { title: levels[0].groupTitle, sub: levels[0].decade, blurb: levels[0].groupBlurb, source: levels[0].source, art: levels[0].instrument, color: levels[0].color, tiered: true, levels };
     });
   }
-  const byLevel = th.levels.filter(l => l.group !== "style"), byStyle = th.levels.filter(l => l.group === "style");
+  const byLevel = th.levels.filter(l => !l.group), byStyle = th.levels.filter(l => l.group);
   if (!byStyle.length) return [{ title: "Le programme", levels: th.levels }];
-  return [{ title: "Par niveau", levels: byLevel }, { title: "Par style", levels: byStyle }];
+  return [{ title: "Par niveau", levels: byLevel }, { title: byStyle[0].group === "style" ? "Par style" : "Spéciales", levels: byStyle }];
 }
 const playOrder = th => groupsOf(th).flatMap(g => g.levels);
 const TIER_NAMES = ["", "Facile", "Moyen", "Difficile"];
@@ -36799,7 +37101,7 @@ function renderTheme(th) {
     </section>` : `<section aria-labelledby="sets-h${gi}" class="stack">
       <div class="section-head">
         <h2 id="sets-h${gi}">${g.title}</h2>
-        <span class="eyebrow">${g.levels.length} sets · ${n > SET_SIZE && !fullSet(th) ? `${SET_SIZE} morceaux tirés parmi ${n}` : fullSet(th) ? `${n} manches chacun` : `${n} morceaux chacun`}</span>
+        <span class="eyebrow">${g.levels.length} set${g.levels.length > 1 ? "s" : ""} · ${n > SET_SIZE && !fullSet(th) ? `${SET_SIZE} morceaux tirés parmi ${n}` : fullSet(th) ? `${n} manches chacun` : `${n} morceaux chacun`}</span>
       </div>
       <ol class="sets">
         ${g.levels.map(l => {
@@ -36808,7 +37110,7 @@ function renderTheme(th) {
             <span class="art">${ART[l.instrument](l.color)}</span>
             <span class="txt"><span class="num">SET ${pad2(l.id)}</span><h3>${l.name}</h3><span class="blurb">${l.blurb}</span></span>
             <span class="meta">
-              ${l.group === "style" ? `<span class="decade mono">Style</span>`
+              ${l.group ? `<span class="decade mono">${l.group === "style" ? "Style" : "Spécial"}</span>`
                 : `<span class="diff" aria-label="Difficulté ${l.id} sur ${th.bars || 5}">${Array.from({ length: th.bars || 5 }, (_, k) => k + 1).map(i => `<i class="${i <= l.id ? "on" : ""}"></i>`).join("")}</span>`}
               ${b ? `${starStr(starsFor(b.correct, b.total || 5))}<span class="best mono">${b.points} pts</span>` : `<span class="best">Pas encore joué</span>`}
             </span>
@@ -36850,7 +37152,7 @@ function newQuestion() {
   const t = S.order[S.qi], quiz = t.kind === "quiz";
   S.choices = quiz
     ? shuffle([{ title: t.answer, ok: true }, ...t.decoys.map(d => ({ title: d, ok: false }))])
-    : shuffle([{ title: t.title, artist: t.artist, ok: true }, ...t.decoys.map(([title, artist]) => ({ title, artist, ok: false }))]);
+    : shuffle(musicChoices(t));
   S.phase = "loading"; S.picked = null; S.typed = ""; S.tries = 0; S.typeMsg = ""; V.msg = ""; S.clip = undefined; S.img = undefined; S.elapsed = 0; S.simulated = false; S.silent = quiz;
   S.dur = S.mode === "saisie" ? TYPE_SECONDS : ROUND_SECONDS; // la durée de la question ne change pas si on change de mode en route
   S.simMsg = quiz ? "" : "Recherche de l'extrait sur Deezer…";
@@ -37224,10 +37526,10 @@ function mapFig(t, answered) {
     <rect x="${x}" y="${y}" width="${w}" height="${h}" class="sea"/><g stroke-width="${sw}">${paths}</g>${ring}${pin}</svg>
     <figcaption>${MAP_CREDIT}</figcaption></figure>`;
 }
-const quizLabel = t => t.map ? "Roi de la carte" : "Culture générale";
+const quizLabel = t => t.map ? "Roi de la carte" : t.cat || "Culture générale";
 const quizPh = t => t.map ? (t.map.pin ? "Nom de la ville" : /capitale/.test(t.q) ? "Nom de la capitale" : "Nom du pays") : "Pour une personne, le nom de famille suffit";
 const imgCredit = im => `Image : ${esc(im.author)} · ${esc(im.license)} · <a href="${im.page}" target="_blank" rel="noopener">Wikimedia Commons</a>${im.article ? ` · <a href="${im.article}" target="_blank" rel="noopener">article Wikipédia</a>` : ""}`;
-const itemLine = t => t.kind === "quiz" ? `${t.q} <span>· ${t.answer}</span>` : `${t.title} <span>· ${t.artist}${t.year ? ` (${t.year})` : ""}</span>`;
+const itemLine = t => t.kind === "quiz" ? `${t.q} <span>· ${t.answer}</span>` : (t.movie ? `${t.movie} <span>· ${t.artist}${t.year ? ` (${t.year})` : ""}</span>` : `${t.title} <span>· ${t.artist}${t.year ? ` (${t.year})` : ""}</span>`);
 
 function renderGame() {
   S.screen = "game";
@@ -37294,14 +37596,14 @@ function renderGame() {
     ${answered || typeMode ? "" : voiceBar()}
     ${typeMode ? `
     <form class="type-ans ${answered ? (res.ok ? "is-ok" : "is-ko") : live ? "" : "locked"}" id="type-form" novalidate>
-      <label for="type-in">${quiz ? "Ta réponse" : "Quel artiste ? Le nom de famille suffit"}</label>
+      <label for="type-in">${quiz ? "Ta réponse" : t.movie ? "Quel film ? Le compositeur compte aussi" : "Quel artiste ? Le nom de famille suffit"}</label>
       <div class="type-row">
         <input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
-          placeholder="${quiz ? quizPh(t) : "Nom de l'artiste ou du groupe"}" value="${esc(S.typed || "")}" ${answered ? "disabled" : ""} aria-describedby="type-msg">
+          placeholder="${quiz ? quizPh(t) : t.movie ? "Titre du film" : "Nom de l'artiste ou du groupe"}" value="${esc(S.typed || "")}" ${answered ? "disabled" : ""} aria-describedby="type-msg">
         ${answered ? "" : micInBtn()}
       </div>
       <div class="type-foot">
-        <p class="type-msg ${S.typeMsg && !answered ? "ko" : ""}" id="type-msg">${answered ? "" : S.typeMsg || (S.tries ? "" : quiz ? "Tape ta réponse : elle est reconnue toute seule. Ou maintiens le micro." : "Tape l'artiste : il est reconnu tout seul. Ou maintiens le micro. Le titre seul vaut la moitié des points.")}</p>
+        <p class="type-msg ${S.typeMsg && !answered ? "ko" : ""}" id="type-msg">${answered ? "" : S.typeMsg || (S.tries ? "" : quiz ? "Tape ta réponse : elle est reconnue toute seule. Ou maintiens le micro." : t.movie ? "Tape le titre du film ou le compositeur : il est reconnu tout seul. Ou maintiens le micro." : "Tape l'artiste : il est reconnu tout seul. Ou maintiens le micro. Le titre seul vaut la moitié des points.")}</p>
       </div>
     </form>` : `
     <ol class="choices ${!live && !answered ? "locked" : ""}" aria-label="${quiz ? "Quelle est la bonne réponse ?" : "Quel est ce morceau ?"}">
@@ -37323,7 +37625,7 @@ function renderGame() {
         <div class="reveal">
           ${S.clip && S.clip.cover ? `<img src="${S.clip.cover}" alt="Pochette de l'album ${S.clip.album || ""}" width="72" height="72">` : ""}
           <div class="reveal-t">
-            <p class="answer">${t.title} <span>· ${t.artist}${t.year ? ` · ${th.yearLabel} ${t.year}` : ""}</span></p>
+            <p class="answer">${t.movie ? `${t.movie} <span>· ${t.title} · ${t.artist}${t.year ? ` · ${t.year}` : ""}</span>` : `${t.title} <span>· ${t.artist}${t.year ? ` · ${th.yearLabel} ${t.year}` : ""}</span>`}</p>
             ${S.clip && S.clip.link ? `<a class="dz" href="${S.clip.link}" target="_blank" rel="noopener">Écouter en entier sur Deezer ↗</a>` : ""}
           </div>
         </div>`}
@@ -37409,7 +37711,7 @@ function answer(i, o = {}) {
   S.results.push({ ok, points, timeout: i === null && !o.pass && !("ok" in o), pass: !!o.pass, partial: !!o.partial, typed: o.typed || "", player });
   renderGame();
   const t = S.order[S.qi];
-  say(`${ok ? "Bonne réponse" : "Mauvaise réponse"}. C'était ${t.title}, de ${t.artist}.`);
+  say(`${ok ? "Bonne réponse" : "Mauvaise réponse"}. C'était ${answerName(t)}.`);
   const fb = document.querySelector(".feedback"), nx = document.getElementById("next");
   const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (nx) nx.focus({ preventScroll: true });

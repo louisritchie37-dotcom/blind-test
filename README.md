@@ -3,7 +3,7 @@
 Blind test musical en une page : un extrait de 30 secondes, quatre titres, vingt secondes pour trouver.
 
 - **Jazz Club** : 5 sets de difficulté croissante et 3 sets par style (manouche, salsa & latin jazz, bossa nova), 10 morceaux chacun.
-- **Le Mix** : chansons et questions de culture générale (dont certaines en images, issues de Wikimedia Commons avec crédit auteur et licence), 4 niveaux de 10 manches.
+- **Le Mix** : chansons et questions de culture générale (dont certaines en images, issues de Wikimedia Commons avec crédit auteur et licence), 4 niveaux de 20 manches, plus une **Spéciale cinéma** : 10 musiques de films (on devine le film) et 10 questions sur les acteurs et les personnages.
 - **Mode Duo** : deux joueurs sur un même appareil, chacun son tour.
 - **Culture G** : 100 questions de culture générale d'[Open Trivia DB](https://opentdb.com), traduites en français (CC BY-SA 4.0), 3 niveaux, 10 questions par partie.
 - **Roi de la carte** : un pays surligné ou une ville épinglée sur la carte, trouve son nom ou sa capitale. 3 épreuves (pays, capitales, villes) de 3 niveaux chacune (270 questions). Fond de carte : [Natural Earth](https://www.naturalearthdata.com/) 1:50m, domaine public, via world-atlas ; il est dans `carte-monde.js` (chargé à la demande) et en SVG autonome dans `carte-monde.svg`.
