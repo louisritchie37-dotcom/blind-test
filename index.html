@@ -210,6 +210,11 @@ p { margin: 0; }
 .ot-who { display: flex; align-items: center; gap: 10px; font-size: 17px; }
 .ot-who strong { color: var(--lvl); }
 .ot-q { font-size: 24px; line-height: 1.2; }
+.ot-ask { margin: 0; color: var(--smoke); }
+.ot-clues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ot-clues li { display: flex; gap: 12px; align-items: baseline; background: var(--velvet); border-radius: 12px; padding: 10px 14px; }
+.ot-clues li.off { color: var(--smoke); }
+.ot-clues b { color: var(--lvl); flex: none; }
 .ot-picks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 .ot-picks .av { width: 24px; height: 24px; }
 .ot-row { flex-wrap: wrap; gap: 10px; }
@@ -15891,6 +15896,16 @@ Object.assign(ART, {
     <path d="M56 56 H92 Q100 56 100 64 V82 Q100 90 92 90 H90 V101 L78 90 H56 Q48 90 48 82 V64 Q48 56 56 56 Z" fill="${c}"/>
     <path d="M44 40 Q44 32 52 32 Q60 32 60 39 Q60 44 52 47 V50" fill="none" stroke="#15131e" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="58" r="2.8" fill="#15131e"/>
     <path d="M74 84 C64 77 65 67 70 67 Q73 67 74 71 Q75 67 78 67 C83 67 84 77 74 84 Z" fill="#15131e"/></svg>`,
+  blindcine: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <rect x="24" y="48" width="72" height="48" rx="5" fill="#f3e6c8"/><rect x="24" y="48" width="72" height="12" fill="#15131e"/>
+    <path d="M30 60 l8 -12 h9 l-8 12 Z M50 60 l8 -12 h9 l-8 12 Z M70 60 l8 -12 h9 l-8 12 Z" fill="#f3e6c8"/>
+    <g transform="rotate(-14 24 46)"><rect x="24" y="33" width="72" height="12" rx="2" fill="#15131e"/><path d="M32 33 h9 l8 12 h-9 Z M52 33 h9 l8 12 h-9 Z M72 33 h9 l8 12 h-9 Z" fill="${c}"/></g>
+    <path d="M52 74 Q52 66 60 66 Q68 66 68 73 Q68 78 60 81 V84" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="91" r="2.8" fill="${c}"/></svg>`,
+  plate: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <circle cx="60" cy="60" r="31" fill="#f3e6c8"/><circle cx="60" cy="60" r="22" fill="#1d3c5e"/>
+    <path d="M46 50 C52 44 58 48 62 47 C66 48 62 56 57 58 C52 62 48 58 45 62 C40 58 42 53 46 50 Z M64 63 C70 60 76 64 77 68 C74 74 68 78 65 73 C62 70 66 67 64 63 Z" fill="${c}"/>
+    <path d="M14 34 V48 Q14 54 19 54 Q24 54 24 48 V34 M19 34 V88" fill="none" stroke="#e0b04f" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M101 88 V34 Q92 44 93 62 H101" fill="#e0b04f" stroke="#e0b04f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   trophy: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <path d="M38 22 H82 V44 C82 60 72 70 60 70 C48 70 38 60 38 44 Z" fill="#e0b04f"/>
     <path d="M38 28 H24 C24 44 30 52 42 54" fill="none" stroke="#e0b04f" stroke-width="6" stroke-linecap="round"/>
@@ -37893,13 +37908,189 @@ const DEFI_CATS = [
   { id: "geo", name: "Géographie & langues", tracks: [...DEFI_LANGUES, ...CARTE.filter(l => l.tier === 1).flatMap(l => l.tracks)] }
 ];
 const DEFI_CAT = new Map(DEFI_CATS.flatMap(c => c.tracks.map(t => [t, c])));
+/* « Ciné à l'aveugle » : répliques, scènes racontées, bandes originales et films en trois indices.
+   ask = la consigne sous l'énoncé. clues = trois indices, du plus dur au plus facile, affichés l'un après l'autre. */
+const askSet = (cat, ask, list) => list.map(([q, answer, d1, d2, d3, fact]) => ({ kind: "quiz", cat, ask, q, answer, decoys: [d1, d2, d3], fact }));
+const AV_REPLIQUES = askSet("Réplique culte", "De quel film vient cette réplique ?", [
+  ["« Je vais lui faire une offre qu'il ne pourra pas refuser. »", "Le Parrain", "Scarface", "Les Affranchis", "Casino", "Marlon Brando la prononce dans le rôle de Vito Corleone."],
+  ["« La vie, c'est comme une boîte de chocolats. »", "Forrest Gump", "Charlie et la Chocolaterie", "Le Chocolat", "Rain Man", "Forrest, joué par Tom Hanks, cite sa mère sur un banc, en attendant le bus."],
+  ["« Hasta la vista, baby. »", "Terminator 2", "Predator", "Total Recall", "RoboCop", "C'est John Connor qui apprend la phrase au Terminator."],
+  ["« Je suis le roi du monde ! »", "Titanic", "Aviator", "Gladiator", "Pirates des Caraïbes", "Leonardo DiCaprio la crie à la proue du paquebot."],
+  ["« Houston, on a un problème. »", "Apollo 13", "Gravity", "Interstellar", "Armageddon", "Les vrais astronautes ont dit à peu près la même chose en 1970, mais au passé."],
+  ["« Je vois des gens qui sont morts. »", "Sixième Sens", "Les Autres", "Poltergeist", "Ghost", "Le jeune Cole la murmure à Bruce Willis."],
+  ["« Vous ne passerez pas ! »", "Le Seigneur des anneaux : La Communauté de l'anneau", "Le Monde de Narnia", "Harry Potter à l'école des sorciers", "300", "Gandalf fait face au Balrog sur un pont de la Moria."],
+  ["« Nom de Zeus ! »", "Retour vers le futur", "SOS Fantômes", "Hercule", "Gremlins", "C'est le juron favori de Doc Brown en version française. En anglais, il dit « Great Scott! »."],
+  ["« C'est à moi que tu parles ? »", "Taxi Driver", "Raging Bull", "Scarface", "Heat", "Robert De Niro l'a improvisée, seul face à son miroir."],
+  ["« On ne laisse pas Bébé dans un coin. »", "Dirty Dancing", "Footloose", "Grease", "Flashdance", "Johnny vient chercher Bébé à la table de ses parents, juste avant la danse finale."],
+  ["« Vers l'infini et au-delà ! »", "Toy Story", "Wall-E", "Star Trek", "Les Indestructibles", "La devise de Buzz l'Éclair, le ranger de l'espace."],
+  ["« Je suis ton père. »", "L'Empire contre-attaque", "Le Roi lion", "Mamma Mia!", "Gladiator", "On cite souvent « Luke, je suis ton père », mais Dark Vador ne dit pas « Luke »."],
+  ["« Why so serious? »", "The Dark Knight", "Joker", "Ça", "V pour Vendetta", "Heath Ledger a reçu un Oscar à titre posthume pour ce rôle du Joker."],
+  ["« Eh bien, personne n'est parfait ! »", "Certains l'aiment chaud", "Vacances romaines", "Pretty Woman", "Tootsie", "C'est la dernière réplique du film de Billy Wilder, sorti en 1959."],
+  ["« Comment est votre blanquette ? »", "OSS 117 : Le Caire, nid d'espions", "La Cuisine au beurre", "L'Aile ou la Cuisse", "Le Dîner de cons", "C'est une phrase de reconnaissance entre agents secrets. La réponse : elle est bonne."],
+  ["« C'est une bonne situation, ça, scribe ? »", "Astérix et Obélix : Mission Cléopâtre", "Kaamelott", "La Vérité si je mens !", "RRRrrrr!!!", "Elle lance le célèbre monologue d'Otis, joué par Édouard Baer."],
+  ["« Les cons, ça ose tout. »", "Les Tontons flingueurs", "Le Dîner de cons", "La Grande Vadrouille", "Le Cave se rebiffe", "Un dialogue de Michel Audiard, dit par Lino Ventura."],
+  ["« Barrez-vous, cons de mimes ! »", "La Cité de la peur", "Les Visiteurs", "Brice de Nice", "Les Trois Frères", "Le film des Nuls se passe pendant le Festival de Cannes."],
+  ["« C'est cela, oui… »", "Le Père Noël est une ordure", "Les Bronzés", "Le Dîner de cons", "Papy fait de la résistance", "Thierry Lhermitte joue Pierre Mortez, bénévole d'une permanence téléphonique le soir de Noël."],
+  ["« Quand te reverrai-je, pays merveilleux ? »", "Les Bronzés font du ski", "Les Choristes", "Camping", "Bienvenue chez les Ch'tis", "Michel Blanc la chante sur un télésiège, coincé dans la nuit."],
+  ["« Jusqu'ici, tout va bien… »", "La Haine", "Taxi", "Un prophète", "Speed", "C'est l'histoire d'un homme qui tombe d'un immeuble de cinquante étages."],
+  ["« Est-ce que j'ai une gueule d'atmosphère ? »", "Hôtel du Nord", "Casque d'or", "Les Enfants du paradis", "La Grande Illusion", "Arletty la lance à Louis Jouvet, au bord du canal Saint-Martin."],
+  ["« T'as d'beaux yeux, tu sais. »", "Le Quai des brumes", "La Bête humaine", "Casablanca", "Le Mépris", "Jean Gabin la dit à Michèle Morgan. Elle répond : « Embrassez-moi. »"]
+]);
+const AV_SCENES = askSet("Scène racontée", "Quel est ce film ?", [
+  ["Un garçon à vélo s'envole et passe devant la pleine lune, avec un drôle de passager dans son panier.", "E.T. l'extra-terrestre", "Les Goonies", "Rencontres du troisième type", "Super 8", "L'image est devenue le logo d'Amblin, la société de Steven Spielberg."],
+  ["Une femme prend une douche dans un motel. Une silhouette s'approche derrière le rideau.", "Psychose", "Shining", "Halloween", "Misery", "Le sang est en réalité du sirop de chocolat : le film est en noir et blanc."],
+  ["Une robe blanche se soulève au-dessus d'une bouche d'aération du métro new-yorkais.", "Sept ans de réflexion", "Certains l'aiment chaud", "Diamants sur canapé", "Les hommes préfèrent les blondes", "La robe de Marilyn Monroe s'est vendue plus de 4 millions de dollars en 2011."],
+  ["Dans une arrière-cour, un couple partage un plat de spaghettis et finit museau contre museau.", "La Belle et le Clochard", "Les Aristochats", "Les 101 Dalmatiens", "Ratatouille", "Walt Disney a failli couper la scène : il craignait qu'elle soit ridicule."],
+  ["Sur un toit, un homme en long manteau noir se penche en arrière pour éviter des balles au ralenti.", "Matrix", "Blade", "Inception", "Men in Black", "L'effet s'appelle le « bullet time » : des dizaines d'appareils photo entouraient l'acteur."],
+  ["Un couple façonne un vase à quatre mains sur un tour de potier.", "Ghost", "Pretty Woman", "Out of Africa", "Love Story", "La scène se joue sur « Unchained Melody », des Righteous Brothers."],
+  ["Un aventurier vole une idole en or, puis court devant un énorme rocher qui roule.", "Les Aventuriers de l'arche perdue", "La Momie", "Tomb Raider", "Jumanji", "C'est l'ouverture du tout premier Indiana Jones, en 1981."],
+  ["Fou amoureux, un homme danse en pleine averse, accroché à un réverbère.", "Chantons sous la pluie", "La La Land", "Un Américain à Paris", "Mary Poppins", "Gene Kelly a tourné la scène avec une forte fièvre."],
+  ["En rase campagne, un homme en costume court pour échapper à un avion d'épandage.", "La Mort aux trousses", "Casablanca", "Vertigo", "Le Fugitif", "Cary Grant est dirigé ici par Alfred Hitchcock."],
+  ["Dans une voiture arrêtée sous la pluie, l'eau d'un gobelet se met à trembler.", "Jurassic Park", "Twister", "Godzilla", "La Guerre des mondes", "L'effet a été obtenu en pinçant une corde de guitare sous le tableau de bord."],
+  ["Au bout de son footing, un homme en survêtement gris monte de grandes marches et lève les bras.", "Rocky", "Million Dollar Baby", "Raging Bull", "Les Chariots de feu", "Ce sont les marches du musée d'Art de Philadelphie."],
+  ["Un homme suspendu à un câble pirate un ordinateur dans une pièce blanche, sans toucher le sol.", "Mission impossible", "Ocean's Eleven", "Casino Royale", "Tron", "Tom Cruise avait mis des pièces dans ses chaussures pour garder l'équilibre."],
+  ["Sur une plage, un homme tombe à genoux devant une statue à demi enterrée.", "La Planète des singes", "Mad Max", "Seul au monde", "Le Jour d'après", "C'est la statue de la Liberté : il comprend qu'il n'a jamais quitté la Terre."],
+  ["En chaussettes et pieds nus, un couple danse le twist dans un restaurant décoré façon années 50.", "Pulp Fiction", "Grease", "Dirty Dancing", "Retour vers le futur", "John Travolta et Uma Thurman dansent sur « You Never Can Tell », de Chuck Berry."],
+  ["Un tyran moustachu jongle avec un globe terrestre, jusqu'à ce qu'il éclate.", "Le Dictateur", "Docteur Folamour", "La Vie est belle", "Inglourious Basterds", "C'est le premier vrai film parlant de Charlie Chaplin, en 1940."],
+  ["À l'usine, un ouvrier est avalé par une machine et glisse entre ses engrenages.", "Les Temps modernes", "Metropolis", "Brazil", "Le Mécano de la « General »", "Charlie Chaplin s'y moque du travail à la chaîne."],
+  ["À l'aube, une femme en robe noire mange une viennoiserie devant la vitrine d'un bijoutier.", "Diamants sur canapé", "Le Diable s'habille en Prada", "Sabrina", "Vacances romaines", "C'est Audrey Hepburn devant Tiffany, sur la Cinquième Avenue."],
+  ["Un petit garçon parcourt sur son tricycle les couloirs d'un hôtel désert.", "Shining", "The Grand Budapest Hotel", "L'Exorciste", "Les Autres", "Stanley Kubrick l'a filmé avec un Steadicam tenu au ras du sol."],
+  ["Seul chez lui, un enfant se met de l'après-rasage et hurle devant le miroir.", "Maman, j'ai raté l'avion", "Matilda", "Jumanji", "Madame Doubtfire", "Macaulay Culkin avait 9 ans pendant le tournage."],
+  ["À la gare, des enfants foncent dans un mur avec leur chariot et passent au travers.", "Harry Potter à l'école des sorciers", "Le Pôle Express", "Hugo Cabret", "Le Monde de Narnia", "La voie 9 ¾ se trouve à la gare de King's Cross, à Londres."],
+  ["Un homme tétraplégique et son auxiliaire de vie roulent à toute allure dans Paris, la police à leurs trousses.", "Intouchables", "Taxi", "Le Scaphandre et le Papillon", "Hors normes", "L'histoire s'inspire de Philippe Pozzo di Borgo et d'Abdel Sellou."],
+  ["Deux amoureux s'envolent et dansent parmi les étoiles d'un planétarium.", "La La Land", "Interstellar", "Moulin Rouge!", "Titanic", "La scène se passe à l'observatoire Griffith, à Los Angeles."],
+  ["Un astronaute tente de parler à sa fille en poussant des livres, de l'autre côté de sa bibliothèque.", "Interstellar", "Premier Contact", "Gravity", "Seul sur Mars", "Le physicien Kip Thorne, futur prix Nobel, a conseillé le film."],
+  ["Un critique redouté goûte un plat de légumes et se revoit enfant, dans la cuisine de sa mère.", "Ratatouille", "Le Chef", "Julie et Julia", "L'Aile ou la Cuisse", "Le critique s'appelle Anton Ego."]
+]);
+const AV_INDICES = [
+  [["L'héroïne a 11 ans et vient de déménager à San Francisco.", "L'essentiel du film se passe dans sa tête.", "Joie et Tristesse s'y perdent loin du quartier général."], "Vice-versa", "Coraline", "Le Voyage de Chihiro", "Alerte rouge", "Pixar s'est fait conseiller par le psychologue Paul Ekman."],
+  [["Le héros rêve de rentrer chez lui, dans sa ferme.", "L'empereur le veut mort.", "Général déchu, il combat dans le Colisée."], "Gladiator", "Ben-Hur", "Spartacus", "Troie", "Russell Crowe a reçu l'Oscar du meilleur acteur pour ce rôle."],
+  [["Tout commence par une petite boîte cachée derrière un mur.", "L'héroïne fait voyager un nain de jardin.", "Serveuse à Montmartre, elle s'occupe du bonheur des autres."], "Le Fabuleux Destin d'Amélie Poulain", "Paris, je t'aime", "Minuit à Paris", "Un long dimanche de fiançailles", "Yann Tiersen en a signé la musique."],
+  [["Le héros ne peut plus voir ses enfants.", "Une petite toupie lui sert de repère.", "Son équipe entre dans les rêves des autres."], "Inception", "Shutter Island", "Paprika", "Minority Report", "Le couloir où l'on se bat au plafond était un vrai décor tournant."],
+  [["Un projecteur tombe du ciel dans une rue tranquille.", "Le héros a une peur bleue de l'eau.", "Il vit dans une émission de télé sans le savoir."], "The Truman Show", "Pleasantville", "Bruce tout-puissant", "Yes Man", "La ville du film existe : c'est Seaside, en Floride."],
+  [["Une pierre censée porter chance change de mains.", "Une famille plie des cartons à pizza dans un entresol.", "Elle se fait embaucher tout entière chez les riches."], "Parasite", "Une affaire de famille", "Old Boy", "Burning", "Palme d'or en 2019, puis Oscar du meilleur film en 2020."],
+  [["Le héros triche pour être muté sur la Côte d'Azur.", "Il est directeur de la poste.", "On l'envoie à Bergues, dans le Nord."], "Bienvenue chez les Ch'tis", "Rien à déclarer", "Camping", "Les Petits Mouchoirs", "Avec plus de 20 millions d'entrées, c'est le film français le plus vu en France."],
+  [["Un tour de reins fait tout basculer.", "Un invité construit des monuments en allumettes.", "Il s'appelle François Pignon."], "Le Dîner de cons", "Le Placard", "La Chèvre", "Le Prénom", "Le film de Francis Veber est d'abord une pièce de théâtre."],
+  [["Le maire refuse de gâcher la saison touristique.", "Il faudrait un plus gros bateau.", "Un requin rôde près de la plage."], "Les Dents de la mer", "Piranha", "Le Grand Bleu", "En pleine tempête", "Le faux requin tombait souvent en panne : on le voit donc très peu."],
+  [["Le héros travaille pour FedEx.", "Il passe quatre ans sans parler à personne, ou presque.", "Son seul ami est un ballon nommé Wilson."], "Seul au monde", "L'Odyssée de Pi", "Into the Wild", "Robinson Crusoé", "Le tournage s'est arrêté un an pour que Tom Hanks maigrisse et se laisse pousser la barbe."],
+  [["Un présentateur météo part en reportage dans une petite ville.", "Il apprend le piano à une vitesse étonnante.", "Il revit sans fin le même 2 février."], "Un jour sans fin", "Click : télécommandez votre vie", "L'Effet papillon", "Bruce tout-puissant", "Le 2 février est le jour de la Marmotte aux États-Unis."],
+  [["Un père traverse la moitié du monde pour retrouver son fils.", "Sa compagne de route oublie tout.", "Le fils est enfermé dans l'aquarium d'un dentiste."], "Le Monde de Nemo", "Gang de requins", "La Petite Sirène", "Vaiana, la légende du bout du monde", "Le film se passe en Australie, de la Grande Barrière de corail à Sydney."],
+  [["Un veuf refuse de vendre sa maison.", "Un jeune scout s'invite dans l'aventure.", "La maison s'envole, portée par des milliers de ballons."], "Là-haut", "Le Château ambulant", "Le Ballon rouge", "Les Mondes de Ralph", "Son ouverture, presque sans paroles, raconte toute une vie de couple."],
+  [["Le héros séduit une institutrice en l'appelant « princesse ».", "Il transforme l'horreur en jeu pour protéger son fils.", "Le premier prix serait un vrai char d'assaut."], "La vie est belle", "Le Pianiste", "Cinema Paradiso", "Le Garçon au pyjama rayé", "Roberto Benigni a reçu l'Oscar du meilleur acteur en 1999."],
+  [["L'héroïne vit chez sa mère, une ancienne artiste.", "Elle doit incarner deux rôles opposés.", "Elle danse « Le Lac des cygnes »."], "Black Swan", "Billy Elliot", "Suspiria", "Whiplash", "Natalie Portman a reçu l'Oscar de la meilleure actrice pour ce rôle."],
+  [["Une étudiante du FBI est envoyée dans un sous-sol.", "Elle y échange des secrets contre des indices.", "Son interlocuteur s'appelle Hannibal Lecter."], "Le Silence des agneaux", "Seven", "Zodiac", "Prisoners", "Anthony Hopkins a reçu l'Oscar avec moins de 25 minutes de présence à l'écran."],
+  [["Un surveillant arrive au Fond de l'Étang.", "Il écrit de la musique le soir.", "Il monte une chorale avec des élèves difficiles."], "Les Choristes", "Le Cercle des poètes disparus", "Être et avoir", "Esprits rebelles", "C'est une nouvelle version de « La Cage aux rossignols », un film de 1945."],
+  [["Tout va bien, jusqu'au jour où les talons touchent le sol.", "L'héroïne découvre un monde dirigé par des hommes.", "Elle y va en décapotable rose, avec Ken."], "Barbie", "Il était une fois", "La Revanche d'une blonde", "Clueless", "Greta Gerwig l'a réalisé, et Margot Robbie joue le rôle-titre."],
+  [["Un acteur perd la garde de ses enfants.", "Son frère est maquilleur.", "Il se fait engager comme gouvernante chez son ex-femme."], "Madame Doubtfire", "Tootsie", "Tante Danielle", "Big Mamma", "Robin Williams passait plus de quatre heures au maquillage."],
+  [["Le héros est une star à Hollywood, en 1927.", "Une invention va ruiner sa carrière.", "Le film est muet et en noir et blanc."], "The Artist", "Babylon", "Chantons sous la pluie", "Hugo Cabret", "Jean Dujardin est le premier Français à recevoir l'Oscar du meilleur acteur."],
+  [["Une princesse se fiance le jour même de la rencontre.", "Sa sœur s'enfuit dans la montagne.", "Un bonhomme de neige rêve de l'été."], "La Reine des neiges", "Raiponce", "Rebelle", "La Belle et la Bête", "L'histoire s'inspire de très loin d'un conte d'Andersen."],
+  [["Le héros n'a presque plus de points sur son permis.", "Une diva bleue chante dans un vaisseau de croisière.", "Une femme tombe du ciel dans son taxi volant."], "Le Cinquième Élément", "Blade Runner", "Total Recall", "Valérian", "Jean Paul Gaultier a dessiné les costumes."]
+].map(([clues, answer, d1, d2, d3, fact]) => ({ kind: "quiz", cat: "Trois indices", ask: "Quel est ce film ?", q: clues[0], clues, answer, decoys: [d1, d2, d3], fact }));
+const AV_CATS = [AV_REPLIQUES, AV_SCENES, AV_INDICES, CINE.filter(l => l.id <= 2).flatMap(l => l.tracks)];
+
+/* « Gastronomie du monde » : pays d'origine, ingrédients, recettes à deviner et épices. */
+const GM_PAYS = askSet("Tour du monde", "De quel pays vient ce plat ?", [
+  ["Le goulash", "La Hongrie", "La Pologne", "La Croatie", "La Russie", "Ce plat de bœuf au paprika était celui des gardiens de troupeaux."],
+  ["Le phở", "Le Vietnam", "La Thaïlande", "Le Laos", "La Chine", "Une soupe de nouilles de riz et de bœuf, souvent mangée au petit-déjeuner."],
+  ["Les pierogi", "La Pologne", "L'Italie", "La Grèce", "La Finlande", "Des raviolis en demi-lune, salés ou sucrés."],
+  ["La feijoada", "Le Brésil", "Le Mexique", "Cuba", "L'Argentine", "Des haricots noirs mijotés avec du porc. Le Portugal a aussi la sienne."],
+  ["Le mole poblano", "Le Mexique", "Le Pérou", "L'Espagne", "Le Chili", "Cette sauce réunit des piments, des épices et du chocolat."],
+  ["Le doro wat, servi sur une injera", "L'Éthiopie", "Le Nigeria", "L'Inde", "Le Maroc", "L'injera est une grande galette au teff, qui sert d'assiette et de couvert."],
+  ["Le rendang", "L'Indonésie", "Le Japon", "Le Sri Lanka", "Les Philippines", "Du bœuf mijoté des heures dans du lait de coco et des épices, à l'origine à Sumatra."],
+  ["Le bibimbap", "La Corée", "Le Japon", "La Mongolie", "Le Vietnam", "« Bibim » veut dire mélanger, et « bap », le riz."],
+  ["Le waterzooi", "La Belgique", "Le Danemark", "L'Allemagne", "Le Luxembourg", "Cette spécialité de Gand se prépare au poisson ou au poulet."],
+  ["Le haggis", "L'Écosse", "L'Irlande", "La Norvège", "L'Islande", "De la panse de brebis farcie, que l'on fête le 25 janvier avec le poète Robert Burns."],
+  ["Le thiéboudiène", "Le Sénégal", "Le Cameroun", "La Tunisie", "Madagascar", "Du riz au poisson, inscrit au patrimoine immatériel de l'Unesco en 2021."],
+  ["La pastilla", "Le Maroc", "L'Égypte", "Le Liban", "La Turquie", "Une tourte feuilletée au pigeon ou au poulet, avec des amandes et de la cannelle."],
+  ["Le khatchapouri", "La Géorgie", "L'Iran", "La Bulgarie", "La Grèce", "Un pain au fromage. En Adjarie, il a la forme d'une barque, avec un œuf au milieu."],
+  ["Le Wiener Schnitzel", "L'Autriche", "La Suède", "Les Pays-Bas", "La Belgique", "« Wiener » veut dire « viennois » : c'est l'escalope viennoise, au veau."],
+  ["L'okonomiyaki", "Le Japon", "La Corée", "Taïwan", "La Chine", "Une galette au chou cuite sur une plaque, spécialité d'Osaka et d'Hiroshima."],
+  ["Le bobotie", "L'Afrique du Sud", "L'Australie", "Le Ghana", "La Jamaïque", "De la viande hachée épicée, recouverte d'une crème aux œufs."],
+  ["Les arancini", "L'Italie", "Malte", "Le Portugal", "L'Espagne", "Des boules de riz farcies et frites, nées en Sicile. Le nom veut dire « petites oranges »."],
+  ["Le jerk chicken", "La Jamaïque", "Les États-Unis", "L'Irlande", "Le Kenya", "Du poulet mariné au piment et au piment de la Jamaïque, puis fumé."],
+  ["L'amok", "Le Cambodge", "Le Népal", "La Malaisie", "Le Pakistan", "Du poisson au lait de coco, cuit à la vapeur dans une feuille de bananier."],
+  ["Le lomo saltado", "Le Pérou", "L'Uruguay", "Le Portugal", "La Colombie", "Du bœuf sauté au wok avec des frites : un héritage des immigrés chinois."],
+  ["Le surströmming", "La Suède", "L'Allemagne", "L'Estonie", "Les Pays-Bas", "Du hareng fermenté, réputé pour son odeur. On ouvre la boîte dehors."],
+  ["L'İskender kebab", "La Turquie", "La Grèce", "L'Irak", "L'Azerbaïdjan", "De la viande sur du pain, avec tomate, yaourt et beurre fondu. Il vient de Bursa."]
+]);
+const GM_INGREDIENTS = askSet("Ingrédients", "", [
+  ["Qu'est-ce qui colore en noir l'arroz negro espagnol ?", "De l'encre de seiche", "Des olives noires", "Du charbon végétal", "De la sauce soja", "Le plat vient de la côte méditerranéenne."],
+  ["Quel légume fait-on griller pour le baba ganoush ?", "L'aubergine", "La courgette", "Le poivron", "L'oignon", "Sa chair fumée est mélangée à du tahini, de l'ail et du citron."],
+  ["Quel légume râpe-t-on dans le tzatziki ?", "Le concombre", "La courgette", "Le radis", "Le céleri", "On l'ajoute au yaourt grec, avec de l'ail."],
+  ["Quel poisson trouve-t-on dans la sauce Worcestershire ?", "L'anchois", "Le thon", "Le hareng", "Le saumon", "Il fermente avec du vinaigre, de la mélasse et du tamarin."],
+  ["Quel ingrédient a donné son nom à la tapenade ?", "Les câpres", "Les olives", "Les anchois", "L'ail", "En provençal, câpre se dit « tapeno »."],
+  ["De quelle céréale vient la polenta ?", "Le maïs", "Le blé dur", "L'orge", "Le millet", "Avant l'arrivée du maïs d'Amérique, on la faisait avec d'autres céréales."],
+  ["Avec quelle farine fait-on la socca niçoise ?", "De la farine de pois chiches", "De la farine de blé", "De la farine de maïs", "De la farine de châtaigne", "Elle cuit sur une grande plaque ronde, au four à bois."],
+  ["Qu'est-ce qui rend jaune le risotto à la milanaise ?", "Le safran", "Le curcuma", "Le jaune d'œuf", "Le maïs", "Il accompagne souvent l'osso buco."],
+  ["À partir de quelle plante fait-on la tequila ?", "L'agave", "La canne à sucre", "Le maïs", "L'aloe vera", "Il s'agit de l'agave bleu, cultivé surtout dans l'État de Jalisco."],
+  ["Quelle farine met-on dans les galettes bretonnes ?", "De la farine de sarrasin", "De la farine de seigle", "De la farine d'avoine", "De la farine de riz", "Malgré son nom de « blé noir », le sarrasin n'est pas une céréale."],
+  ["Quel est l'ingrédient principal des gnocchis les plus courants ?", "La pomme de terre", "La semoule", "Le riz", "La courge", "Ceux de Rome, « alla romana », se font avec de la semoule."],
+  ["Avec quoi fait-on un dal indien ?", "Des lentilles", "Du riz", "De l'agneau", "Des épinards", "Le mot désigne aussi les pois et haricots secs cassés."],
+  ["Quelle herbe parfume la sauce béarnaise ?", "L'estragon", "La menthe", "Le romarin", "La sauge", "On y trouve aussi du beurre, des jaunes d'œufs, du vinaigre et de l'échalote."],
+  ["De quel poisson vient le caviar ?", "L'esturgeon", "Le saumon", "La truite", "Le cabillaud", "Les œufs des autres poissons ne peuvent pas porter ce nom seul."],
+  ["Quel ingrédient n'est pas dans la quiche lorraine traditionnelle ?", "Le fromage", "Les lardons", "Les œufs", "La crème", "Avec du fromage, les puristes parlent de quiche vosgienne."],
+  ["Avec quoi fait-on la pâte des mochis ?", "Du riz gluant", "Du blé", "De la pomme de terre", "Du lait", "On pile le riz cuit jusqu'à obtenir une pâte élastique."],
+  ["Avec quoi fabrique-t-on le saké japonais ?", "Du riz", "De la prune", "De l'orge", "De la patate douce", "Sa fabrication ressemble plus à celle de la bière qu'à celle du vin."],
+  ["Dans un vrai Wiener Schnitzel, quelle viande trouve-t-on ?", "Du veau", "Du poulet", "Du bœuf", "De la dinde", "Avec du porc, il doit porter un autre nom en Autriche."],
+  ["Quel fromage met-on dans une salade grecque ?", "De la feta", "De la mozzarella", "Du halloumi", "Du chèvre frais", "En Grèce, elle se sert sans salade verte."],
+  ["Quelle algue entoure les makis ?", "Le nori", "Le wakamé", "Le kombu", "La spiruline", "Les feuilles sont pressées et séchées un peu comme du papier."]
+]);
+const GM_RECETTES = askSet("Devine la recette", "Quelle recette prépare-t-on avec ces ingrédients ?", [
+  ["Pommes de terre, reblochon, lardons, oignons", "Une tartiflette", "Une raclette", "Un gratin dauphinois", "Un aligot", "Elle a été popularisée dans les années 1980 pour vendre du reblochon."],
+  ["Bœuf, vin rouge, carottes, champignons, lardons", "Un bœuf bourguignon", "Un pot-au-feu", "Une blanquette", "Un bœuf Stroganoff", "Plus il est réchauffé, meilleur il est."],
+  ["Haricots blancs, confit de canard, saucisse, ail", "Un cassoulet", "Une potée", "Une garbure", "Un chili con carne", "Castelnaudary, Carcassonne et Toulouse se disputent la recette."],
+  ["Aubergines, courgettes, poivrons, tomates, oignons", "Une ratatouille", "Une moussaka", "Un gaspacho", "Une piperade", "Le mot vient de l'occitan « ratatolha »."],
+  ["Pâtes, guanciale, pecorino, jaunes d'œufs, poivre", "Des spaghettis à la carbonara", "Des pâtes all'amatriciana", "Des pâtes cacio e pepe", "Des fettuccine Alfredo", "Les premières recettes écrites datent des années 1950."],
+  ["Biscuits à la cuillère, café, mascarpone, œufs, cacao", "Un tiramisu", "Une charlotte", "Un opéra", "Un trifle", "Il est né en Vénétie, dans les années 1960 ou 1970."],
+  ["Tomates, concombre, poivron, ail, huile d'olive, mixés à froid", "Un gaspacho", "Une salade grecque", "Une ratatouille", "Une sauce bolognaise", "Il vient d'Andalousie et se boit parfois au verre."],
+  ["Pois chiches, persil, coriandre, cumin, le tout frit", "Des falafels", "Du houmous", "Des accras", "Des samoussas", "En Égypte, on les fait avec des fèves."],
+  ["Boulgour, persil, menthe, tomates, citron", "Un taboulé libanais", "Une salade niçoise", "Un couscous", "Une chakchouka", "Au Liban, il contient bien plus de persil que de boulgour."],
+  ["Œufs, tomates, poivrons, oignons, cumin, à la poêle", "Une chakchouka", "Une tortilla espagnole", "Une quiche", "Un taboulé", "Les œufs cuisent directement dans la sauce."],
+  ["Nouilles de riz, crevettes, tamarin, œuf, cacahuètes", "Un pad thaï", "Des ramen", "Un bibimbap", "Un nasi goreng", "La Thaïlande en a fait un plat national dans les années 1930 et 1940."],
+  ["Pommes de terre, œufs, huile d'olive, oignon", "Une tortilla espagnole", "Un hachis parmentier", "Un rösti", "Des gnocchis", "En Espagne, le débat fait rage : avec ou sans oignon ?"],
+  ["Pommes de terre râpées et beurre, dorées à la poêle", "Un rösti", "Une purée", "Une tortilla espagnole", "Un aligot", "En Suisse, le « Röstigraben » désigne la frontière entre romands et alémaniques."],
+  ["Viande hachée, purée, oignons, le tout gratiné", "Un hachis parmentier", "Des lasagnes", "Une moussaka", "Un pain de viande", "Antoine Parmentier a fait aimer la pomme de terre aux Français."],
+  ["Blancs d'œufs, sucre, crème chantilly, fruits frais", "Une pavlova", "Une île flottante", "Une panna cotta", "Un clafoutis", "L'Australie et la Nouvelle-Zélande se disputent son invention."],
+  ["Lait, œufs, sucre, farine et cerises", "Un clafoutis", "Une crème brûlée", "Une forêt-noire", "Un far breton", "Dans le Limousin, on laisse les noyaux pour le goût."],
+  ["Poulet mariné, yaourt, tomate, crème, garam masala", "Un poulet tikka masala", "Un poulet basquaise", "Un poulet Kiev", "Un poulet yassa", "Le plat serait né au Royaume-Uni, dans un restaurant indien."],
+  ["Poulet, oignons, citron, moutarde, riz", "Un poulet yassa", "Un coq au vin", "Un poulet tikka masala", "Un waterzooi", "Il vient de Casamance, au Sénégal."],
+  ["Thon, œufs durs, tomates, olives, anchois", "Une salade niçoise", "Une salade César", "Une salade grecque", "Un poke bowl", "À Nice, les puristes refusent les légumes cuits."],
+  ["Bouillon, nouilles de blé, porc, œuf mollet, nori", "Des ramen", "Un phở", "Un pad thaï", "Une soupe miso", "Au Japon, il est poli de les aspirer bruyamment."]
+]);
+const GM_EPICES = askSet("Épice mystère", "Quelle est cette épice ?", [
+  ["Ce sont les pistils séchés d'un crocus. Il en faut environ 150 fleurs pour un gramme.", "Le safran", "Le paprika", "Le curcuma", "Le sumac", "C'est l'épice la plus chère du monde."],
+  ["C'est l'écorce d'un arbre, roulée en bâton. Elle parfume les compotes et le vin chaud.", "La cannelle", "La réglisse", "La cardamome", "La vanille", "La plus fine vient du Sri Lanka."],
+  ["C'est la gousse d'une orchidée, pollinisée à la main.", "La vanille", "Le tamarin", "La cardamome", "La fève tonka", "Edmond Albius, un jeune esclave de La Réunion, a trouvé le geste en 1841."],
+  ["Un rhizome orange vif, qui tache les doigts et colore le curry.", "Le curcuma", "Le gingembre", "Le safran", "Le galanga", "On l'appelle parfois « safran des Indes »."],
+  ["Une graine dure et brune, que l'on râpe dans la béchamel et la purée.", "La noix de muscade", "Le poivre noir", "La fève tonka", "Le clou de girofle", "L'écorce qui l'entoure donne une autre épice, le macis."],
+  ["Un bouton de fleur séché en forme de petit clou. On le pique dans l'oignon du pot-au-feu.", "Le clou de girofle", "La baie de genièvre", "Le poivre long", "L'anis étoilé", "Zanzibar et l'Indonésie en sont de grands producteurs."],
+  ["Une petite capsule verte pleine de graines noires, au goût frais. Elle parfume le chai et le café arabe.", "La cardamome", "Le fenouil", "La coriandre", "Le cumin", "Elle est de la même famille que le gingembre."],
+  ["Un fruit en forme d'étoile, au goût de réglisse. On le trouve dans le phở.", "L'anis étoilé", "Le fenouil", "Le clou de girofle", "La cardamome", "On l'appelle aussi badiane."],
+  ["Des petites graines allongées au goût chaud et terreux. Elles signent le houmous, le chili et le gouda.", "Le cumin", "Le sésame", "Le pavot", "La nigelle", "Attention, on le confond souvent avec le carvi."],
+  ["Une poudre rouge de poivrons séchés, douce, forte ou fumée. La Hongrie en raffole.", "Le paprika", "Le sumac", "Le piment de Cayenne", "Le safran", "En Espagne, on l'appelle « pimentón »."],
+  ["Une racine noueuse et piquante. On la sert marinée avec les sushis.", "Le gingembre", "Le raifort", "Le curcuma", "Le wasabi", "En Angleterre, elle parfume une boisson, la ginger beer."],
+  ["Une baie rose qui engourdit la langue et sent l'agrume. Ce n'est pas un vrai poivre.", "Le poivre de Sichuan", "Le poivre de Kampot", "Le piment d'Espelette", "La baie de genièvre", "La plante est de la famille des agrumes."],
+  ["Un piment du Pays basque, séché en guirlandes sur les façades. Il a son AOP.", "Le piment d'Espelette", "Le piment oiseau", "Le piment de Cayenne", "Le jalapeño", "Il est cultivé dans dix communes autour d'Espelette."],
+  ["Une poudre rouge sombre au goût acidulé, comme le citron. On en met dans le fattouche et le zaatar.", "Le sumac", "Le paprika", "Le curcuma", "Le tandoori", "Elle vient des fruits d'un petit arbuste méditerranéen."],
+  ["Une petite baie bleu-noir qui donne son goût au gin et accompagne la choucroute.", "La baie de genièvre", "Le poivre noir", "La myrtille", "Le cassis", "Elle a même donné son nom au gin."],
+  ["Des grains cueillis verts, puis séchés au soleil. L'épice la plus utilisée au monde.", "Le poivre noir", "La moutarde", "Le cumin", "La coriandre", "Le blanc vient de la même plante, sans son enveloppe."],
+  ["Des petites graines rondes et piquantes. Écrasées avec du vinaigre, elles finissent en pot à Dijon.", "La moutarde", "Le pavot", "Le raifort", "Le sésame", "Une grande partie des graines vient du Canada."],
+  ["Une baie brune qui semble réunir cannelle, girofle et muscade. On l'appelle aussi « quatre-épices ».", "Le piment de la Jamaïque", "Le poivre de Sichuan", "Le ras el-hanout", "La cardamome", "Malgré son nom, il ne pique pas."]
+]);
+const GM_CATS = [GM_PAYS, GM_INGREDIENTS, GM_RECETTES, GM_EPICES];
 const AUTRES = [
   { id: 1, game: "moi", name: "On se connaît ?", instrument: "bubbles", color: "#e85fa8", tracks: CONNAIT,
     blurb: "Goûts, souvenirs, voyages, rêves : à tour de rôle, un joueur répond pour lui et les autres devinent son choix.",
     rules: ["À chaque question, un joueur répond pour lui, en secret.", "Les autres devinent ce qu'il a choisi.", "1 point par bonne intuition. Tout le monde passe à son tour."] },
   { id: 2, game: "defi", name: "Le Défi ultime", instrument: "trophy", color: "#f2b134", tracks: DEFI_CATS.flatMap(c => c.tracks),
     blurb: "10 questions mélangées : 2 de musique, 2 de cinéma et séries, 2 de culture générale, 2 de gastronomie, 2 de géographie ou de langues.",
-    rules: ["10 questions, 15 secondes chacune.", "Tout le monde peut marquer : 2 points sans indice, 1 point avec.", "L'indice retire deux mauvaises réponses."] }
+    rules: ["10 questions, 15 secondes chacune.", "Tout le monde peut marquer : 2 points sans indice, 1 point avec.", "L'indice retire deux mauvaises réponses."] },
+  { id: 3, game: "cine", name: "Ciné à l'aveugle", instrument: "blindcine", color: "#5fa8e8", tracks: AV_CATS.flat(),
+    blurb: "Devine le film à partir d'une réplique culte, d'une scène racontée, de sa musique ou de trois indices.",
+    rules: ["12 films à trouver : 3 répliques, 3 scènes, 3 musiques et 3 films en trois indices.", "2 points par bonne réponse, 1 point avec le bouton Indice, qui retire deux mauvaises réponses.", "Films en trois indices : un indice toutes les 8 secondes. 3 points au premier, 2 au deuxième, 1 au troisième."] },
+  { id: 4, game: "gastro", name: "Gastronomie du monde", instrument: "plate", color: "#73c98f", tracks: GM_CATS.flat(),
+    blurb: "Le pays d'un plat, ses ingrédients, une recette à deviner ou une épice mystère.",
+    rules: ["12 questions : 3 plats du monde, 3 ingrédients, 3 recettes et 3 épices.", "20 secondes par question. Tout le monde peut marquer : 2 points sans indice, 1 point avec.", "L'indice retire deux mauvaises réponses."] }
 ];
 const THEMES = [
   { id: "jazz", name: "Jazz Club", eyebrow: "Swing, bebop & free", hero: "trumpet", color: "#e0b04f",
@@ -37928,7 +38119,7 @@ const THEMES = [
     yearLabel: "", difficulty: false, chip: `${CHUTE.P.length} phrases · ${CHUTE.C.length} réponses`,
     levels: [{ id: 1, name: "Entre amis", color: "#f08a4b", instrument: "punch", tracks: [] }] },
   { id: "autres", name: "Autres jeux", eyebrow: "Multijoueur uniquement", hero: "dice", color: "#9d8be0", mpOnly: true,
-    tagline: "Deux jeux à plusieurs : devine les réponses des autres, ou relève un défi de 10 questions mélangées.",
+    tagline: "Quatre jeux à plusieurs : devine les réponses des autres, relève un défi de 10 questions, trouve des films à l'aveugle ou fais le tour du monde des plats.",
     yearLabel: "", difficulty: false, levels: AUTRES }
 ].filter(th => th.levels.length);
 THEMES.forEach(th => th.levels.forEach(l => l.tracks.forEach(t => { if (t.kind !== "quiz") t.q = `${t.artist.split(" & ")[0]} ${t.title}`; })));
@@ -38497,8 +38688,8 @@ function mpOnQuestion(qi, subj) {
   const base = t.moi ? t.choices.map(c => ({ title: c })) : quiz ? [{ title: t.answer, ok: true }, ...t.decoys.map(d => ({ title: d, ok: false }))]
     : musicChoices(t);
   M.q = { qi, t, quiz, choices: ord.map(i => base[i]), phase: "wait", picked: null, locked: false, typed: "", msg: "", sent: false,
-    dur: otOn() ? OT_SECS[otGame()] : (M.mode === "saisie" ? TYPE_SECONDS : ROUND_SECONDS), start: 0, clip: undefined, img: undefined, rev: null,
-    subj: subj || null, hint: false, cut: [], picks: {}, done: new Set(), expect: new Set(Object.keys(M.peers)) };
+    dur: otOn() ? otDur(t) : (M.mode === "saisie" ? TYPE_SECONDS : ROUND_SECONDS), start: 0, clip: undefined, img: undefined, rev: null,
+    subj: subj || null, clue: 0, hint: false, cut: [], picks: {}, done: new Set(), expect: new Set(Object.keys(M.peers)) };
   M.view = "q"; V.msg = "";
   const q = M.q;
   if (quiz && t.img) getImage(t.img.wiki).then(info => { if (M && M.q === q) { q.img = info; mpRender(); } });
@@ -38536,6 +38727,7 @@ function mpTick() {
     if (c) c.textContent = "00:" + pad2(Math.ceil(left));
     if (b) b.style.transform = `scaleX(${left / M.q.dur})`;
     if (left <= 0) { M.q.phase = "timeup"; mpRender(); return; }
+    if (M.q.t.clues) otClueTick(M.q, M.q.dur - left);
     M.raf = requestAnimationFrame(step);
   };
   M.raf = requestAnimationFrame(step);
@@ -38998,7 +39190,7 @@ function mpRender() {
     const ranked = pl.slice().sort((a, b) => (M.round[b.id] || 0) - (M.round[a.id] || 0) || (M.scores[b.id] || 0) - (M.scores[a.id] || 0));
     let prev = null, rank = 0;
     const rows = ranked.map((p, i) => { const v = M.round[p.id] || 0; if (v !== prev) { rank = i + 1; prev = v; } return { p, rank, v }; });
-    const order = M.th ? playOrder(M.th) : [], ot = otOn(), nextL = ot ? order.find(x => x !== M.l) : order[order.indexOf(M.l) + 1];
+    const order = M.th ? playOrder(M.th) : [], ot = otOn(), nextL = ot ? order[(order.indexOf(M.l) + 1) % order.length] : order[order.indexOf(M.l) + 1];
     const tie = ot && rows[1] && rows[0].v > 0 && rows[1].v === rows[0].v;
     $app.innerHTML = `${top(`Partie ${esc(M.code)}`)}
       <header class="verdict-head"><p class="eyebrow">${M.th ? `${M.th.name} · ${M.l.name}` : "Manche terminée"}</p>
@@ -39028,7 +39220,8 @@ function mpRender() {
 }
 /* ===================== Autres jeux : règles et affichage =====================
    Contrairement aux autres salles, tout le monde répond, puis la réponse s'affiche. L'hôte compte les points. */
-const OT_SECS = { moi: 30, defi: 15 };
+const OT_SECS = { moi: 30, defi: 15, cine: 20, gastro: 20 }, CLUE_SECS = 8;
+const otDur = t => t.clues ? CLUE_SECS * t.clues.length : OT_SECS[otGame()];
 const otOn = () => !!(M && M.th && M.th.mpOnly);
 const otGame = () => M.l.game;
 /* Tirage : « On se connaît ? » donne le même nombre de tours à chacun (10 questions environ) ; le Défi prend 2 questions par catégorie. */
@@ -39036,6 +39229,10 @@ function otDraw(th, l) {
   const seen = new Set(loadSeen()[th.id + "-" + l.id] || []);
   const take = (list, n) => { const fresh = shuffle(list.filter(t => !seen.has(tkey(t)))), old = shuffle(list.filter(t => seen.has(tkey(t)))); return [...fresh, ...old].slice(0, n); };
   if (l.game === "defi") return shuffle(DEFI_CATS.flatMap(c => take(c.tracks, 2)));
+  if (l.game !== "moi") { // Ciné à l'aveugle, Gastronomie du monde : 3 questions par type, jamais deux fois la même réponse
+    const used = new Set(), name = t => t.movie || t.answer;
+    return shuffle((l.game === "cine" ? AV_CATS : GM_CATS).flatMap(c => take(c, c.length).filter(t => !used.has(name(t))).slice(0, 3).map(t => { used.add(name(t)); return t; })));
+  }
   const n = mpPlayers().length, total = n * Math.max(1, Math.round(10 / n));
   const cats = shuffle([...new Set(l.tracks.map(t => t.cat))]), per = Math.ceil(total / cats.length);
   const byCat = cats.map(c => take(l.tracks.filter(t => t.cat === c), per));
@@ -39049,10 +39246,20 @@ function otSubject(qi) {
   M.turns[p.id] = (M.turns[p.id] || 0) + 1;
   return { subj: { id: p.id, name: p.name, av: p.av } };
 }
+/* Films en trois indices : un nouvel indice toutes les 8 secondes, sans redessiner la page. */
+const clueLi = (q, i, all) => { const on = all || i <= q.clue; return `<li class="${on ? "" : "off"}" data-c="${i}"><b class="mono">${i + 1}</b><span>${on ? q.t.clues[i] : "Indice à venir…"}</span></li>`; };
+const cluePts = q => `${3 - q.clue} point${q.clue < 2 ? "s" : ""} si tu trouves maintenant`;
+function otClueTick(q, elapsed) {
+  const n = Math.min(q.t.clues.length - 1, Math.floor(elapsed / CLUE_SECS));
+  if (n <= q.clue) return;
+  q.clue = n;
+  $app.querySelectorAll(".ot-clues li").forEach((li, i) => { if (i <= n && li.classList.contains("off")) li.outerHTML = clueLi(q, i); });
+  const p = document.getElementById("clue-pts"); if (p) p.textContent = cluePts(q);
+}
 function otAnswer(i) {
   const q = M.q; if (!q || q.phase !== "playing" || q.sent || q.cut.includes(i)) return;
   q.picked = i; q.sent = true;
-  mpSend("ans", { qi: q.qi, i, hint: q.hint });
+  mpSend("ans", { qi: q.qi, i, hint: q.hint, clue: q.clue });
   if (M && M.q === q && q.phase !== "revealed") mpRender();
 }
 function otHint() {
@@ -39066,7 +39273,7 @@ function otOnAns(m) {
   q.done.add(m.from);
   const el = document.getElementById("ot-count"); if (el) el.textContent = otCount();
   if (M.role !== "host") return;
-  if (!q.picks[m.from]) q.picks[m.from] = { i: Number.isInteger(m.i) ? m.i : -1, hint: !!m.hint };
+  if (!q.picks[m.from]) q.picks[m.from] = { i: Number.isInteger(m.i) ? m.i : -1, hint: !!m.hint, clue: Math.min(2, Math.max(0, m.clue | 0)) };
   otCheckAll();
 }
 const otExpected = () => { const q = M.q; return mpPlayers().filter(p => q.expect.has(p.id)); };
@@ -39084,7 +39291,7 @@ function otHostReveal(qi) {
   const picks = {};
   Object.entries(q.picks).forEach(([id, p]) => {
     const self = !!q.subj && id === q.subj.id, ok = !self && right >= 0 && p.i === right;
-    const pts = !ok ? 0 : q.subj ? 1 : p.hint ? 1 : 2;
+    const pts = !ok ? 0 : q.subj ? 1 : q.t.clues ? 3 - p.clue : p.hint ? 1 : 2;
     picks[id] = { ...p, pts };
     if (pts) { M.scores[id] = (M.scores[id] || 0) + pts; M.round[id] = (M.round[id] || 0) + pts; }
     if (q.subj && !self && right >= 0 && p.i >= 0) { M.know.n++; if (ok) M.know.ok++; }
@@ -39109,7 +39316,7 @@ function otVerdict() {
     }
     return pts ? { cls: "ok", text: "Bien vu, +1 point !", sub: "" } : { cls: "ko", text: me && me.i >= 0 ? "Raté !" : "Tu n'as pas répondu", sub: "" };
   }
-  if (pts) return { cls: "ok", text: `Bien joué, +${pts} point${pts > 1 ? "s" : ""} !`, sub: me.hint ? "Avec l'indice : 1 point au lieu de 2." : "Sans indice : points doublés." };
+  if (pts) return { cls: "ok", text: `Bien joué, +${pts} point${pts > 1 ? "s" : ""} !`, sub: q.t.clues ? `Trouvé avec ${me.clue + 1} indice${me.clue ? "s" : ""}.` : me.hint ? "Avec l'indice : 1 point au lieu de 2." : "Sans indice : points doublés." };
   return { cls: "ko", text: me && me.i >= 0 ? "Raté !" : "Pas de réponse", sub: "" };
 }
 function otRenderQ() {
@@ -39120,7 +39327,7 @@ function otRenderQ() {
   const timer = `<div class="timer"><div class="row"><span id="ot-count">${otCount()}</span><span class="clock mono" id="clock">00:${pad2(Math.ceil(left))}</span></div>
       <div class="bar"><i id="bar" style="transform:scaleX(${left / q.dur})"></i></div></div>`;
   const status = rev ? "" : q.phase === "wait" ? "Préparez-vous…" : q.sent ? (q.picked == null ? "Tu as passé. On attend les autres…" : "C'est noté ! On attend les autres…") : q.phase === "timeup" ? "Temps écoulé…" : "";
-  const cat = moi ? t.cat : (DEFI_CAT.get(t) || {}).name || "";
+  const cat = l.game === "defi" ? (DEFI_CAT.get(t) || {}).name || "" : t.cat || "Bande originale";
   const who = moi ? `<p class="ot-who"><span class="av">${avSvg(q.subj.av)}</span><span>${mine ? "<strong>À toi !</strong> Réponds pour toi, les autres devinent." : `Que répond <strong>${esc(q.subj.name)}</strong> ?`}</span></p>` : "";
   const v = rev ? otVerdict() : null;
   const pickers = i => rev ? mpPlayers().filter(p => rev.picks[p.id] && rev.picks[p.id].i === i && !(moi && p.id === q.subj.id)) : [];
@@ -39129,8 +39336,9 @@ function otRenderQ() {
     <div class="mp-board" id="mp-board" aria-label="Scores">${mpBoardHtml()}</div>
     <div class="level-title"><span class="eyebrow">${th.name} · Question ${q.qi + 1} sur ${M.order.length}</span><h2>${l.name}</h2></div>
     ${music ? `<section class="stage" aria-label="Platine"><div class="deck"><div class="disc ${live || rev ? "spinning" : ""}">${vinyl(l.color)}</div><div class="arm ${live || rev ? "down" : ""}">${ARM}</div></div>
-      <div class="controls"><div><span class="eyebrow">${cat}</span><h3 class="ot-q" id="qq">Quel est ce morceau ?</h3></div>${timer}${q.blocked ? `<button class="btn primary" id="mp-unblock">Toucher pour activer le son</button>` : ""}</div></section>`
-    : `<section class="quiz-card" aria-labelledby="qq">${who}<span class="eyebrow">${cat}</span><h3 id="qq">${t.q}</h3>
+      <div class="controls"><div><span class="eyebrow">${cat}</span><h3 class="ot-q" id="qq">${t.movie ? "De quel film vient cette musique ?" : "Quel est ce morceau ?"}</h3></div>${timer}${q.blocked ? `<button class="btn primary" id="mp-unblock">Toucher pour activer le son</button>` : ""}</div></section>`
+    : `<section class="quiz-card" aria-labelledby="qq">${who}<span class="eyebrow">${cat}</span><h3 id="qq">${t.clues ? t.ask : t.q}</h3>
+      ${t.clues ? `<ol class="ot-clues" aria-live="polite">${t.clues.map((c, i) => clueLi(q, i, !!rev)).join("")}</ol>${can ? `<p class="ot-ask" id="clue-pts">${cluePts(q)}</p>` : ""}` : t.ask ? `<p class="ot-ask">${t.ask}</p>` : ""}
       ${t.map ? mapFig(t, !!rev) : ""}<div class="qbar">${timer}</div></section>`}
     ${status ? `<p class="hint" role="status">${status}</p>` : ""}
     <ol class="choices ${q.phase === "wait" ? "locked" : ""}" aria-labelledby="qq">
@@ -39141,7 +39349,7 @@ function otRenderQ() {
           ${ps.length ? `<span class="ot-picks"><span class="sr">Choisi par ${ps.map(p => esc(p.name)).join(", ")}</span>${ps.map(p => `<span class="av" title="${esc(p.name)}">${avSvg(p.av)}</span>`).join("")}</span>` : ""}</span></button></li>`;
       }).join("")}</ol>
     ${rev ? "" : `<div class="skip-row ot-row">
-      ${!moi && can ? `<button type="button" class="btn skip" id="ot-hint" ${q.hint ? "disabled" : ""}>${q.hint ? "Indice utilisé · 1 point" : "Indice (−1 point)"}</button>` : ""}
+      ${!moi && !t.clues && can ? `<button type="button" class="btn skip" id="ot-hint" ${q.hint ? "disabled" : ""}>${q.hint ? "Indice utilisé · 1 point" : "Indice (−1 point)"}</button>` : ""}
       ${can ? `<button type="button" class="btn skip" id="ot-pass">Je passe</button>` : ""}
       ${isHost ? `<button type="button" class="btn skip" id="mp-skip">Suivant →</button>` : ""}</div>`}
     ${rev ? `<section class="feedback ${v.cls}">
@@ -39149,7 +39357,7 @@ function otRenderQ() {
       ${moi && rev.right >= 0 ? `<p class="mp-winner"><span class="av">${avSvg(q.subj.av)}</span><span>${esc(q.subj.name)} : « ${q.choices[rev.right].title} »</span></p>` : ""}
       ${v.sub ? `<p class="pts">${v.sub}</p>` : ""}
       ${moi ? "" : q.quiz ? `<p class="answer">${t.answer}</p>` : `<div class="reveal">${q.clip && q.clip.cover ? `<img src="${q.clip.cover}" alt="" width="72" height="72">` : ""}
-        <div class="reveal-t"><p class="answer">${t.title} <span>· ${t.artist}${t.year ? ` · ${t.year}` : ""}</span></p></div></div>`}
+        <div class="reveal-t"><p class="answer">${t.movie ? `${t.movie} <span>· ${t.title}` : `${t.title} <span>`} · ${t.artist}${t.year ? ` · ${t.year}` : ""}</span></p></div></div>`}
       ${t.fact ? `<p class="fact">${t.fact}</p>` : ""}
       ${t.src ? `<p class="src">Source : <a href="https://opentdb.com" target="_blank" rel="noopener">${t.src}</a> · CC BY-SA 4.0, traduit de l'anglais</p>` : ""}
       ${isHost ? `<button class="next" id="next">${q.qi + 1 < M.order.length ? "Question suivante →" : "Voir le classement →"}</button>` : `<p class="mode-line" role="status">L'hôte passe à la suite…</p>`}
@@ -39567,7 +39775,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "22/12/2026 à 11h30";
+const APP_VERSION = "22/12/2026 à 11h36";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
