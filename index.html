@@ -207,6 +207,16 @@ p { margin: 0; }
 .notes dt { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--lvl); }
 .notes dd { margin: 0; font-size: 15px; color: var(--cream); line-height: 1.45; min-width: 0; }
 @media (max-width: 420px) { .notes div { grid-template-columns: 1fr; gap: 2px; } }
+.ot-who { display: flex; align-items: center; gap: 10px; font-size: 17px; }
+.ot-who strong { color: var(--lvl); }
+.ot-q { font-size: 24px; line-height: 1.2; }
+.ot-picks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.ot-picks .av { width: 24px; height: 24px; }
+.ot-row { flex-wrap: wrap; gap: 10px; }
+.ot-rules { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.choice.is-pick { border-color: var(--lvl); background: color-mix(in srgb, var(--lvl) 16%, var(--velvet)); }
+.choice.is-cut { opacity: .35; }
+.choice.is-cut .title, .choice.is-cut .artist { text-decoration: line-through; }
 .feedback .pts { font-size: 14px; color: var(--brass); }
 .next { align-self: flex-end; background: var(--cream); color: var(--night); border: none; border-radius: 999px;
   padding: 10px 20px; font-weight: 700; }
@@ -15870,6 +15880,17 @@ const ARM = `<svg viewBox="0 0 90 120" aria-hidden="true">
   <rect x="32" y="98" width="20" height="12" rx="3" fill="#e0b04f" transform="rotate(42 42 104)"/></svg>`;
 
 Object.assign(ART, {
+  dice: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <g transform="rotate(-12 46 66)"><rect x="22" y="42" width="48" height="48" rx="10" fill="#f3e6c8"/>
+      <g fill="#15131e"><circle cx="34" cy="54" r="4.5"/><circle cx="58" cy="54" r="4.5"/><circle cx="46" cy="66" r="4.5"/><circle cx="34" cy="78" r="4.5"/><circle cx="58" cy="78" r="4.5"/></g></g>
+    <g transform="rotate(16 82 44)"><rect x="64" y="26" width="36" height="36" rx="8" fill="${c}"/>
+      <g fill="#15131e"><circle cx="73" cy="35" r="3.6"/><circle cx="82" cy="44" r="3.6"/><circle cx="91" cy="53" r="3.6"/></g></g>
+    <path d="M94 82 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#e0b04f"/></svg>`,
+  bubbles: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <path d="M30 24 H74 Q84 24 84 34 V56 Q84 66 74 66 H46 L32 78 V66 H30 Q20 66 20 56 V34 Q20 24 30 24 Z" fill="#f3e6c8"/>
+    <path d="M56 56 H92 Q100 56 100 64 V82 Q100 90 92 90 H90 V101 L78 90 H56 Q48 90 48 82 V64 Q48 56 56 56 Z" fill="${c}"/>
+    <path d="M44 40 Q44 32 52 32 Q60 32 60 39 Q60 44 52 47 V50" fill="none" stroke="#15131e" stroke-width="4.5" stroke-linecap="round"/><circle cx="52" cy="58" r="2.8" fill="#15131e"/>
+    <path d="M74 84 C64 77 65 67 70 67 Q73 67 74 71 Q75 67 78 67 C83 67 84 77 74 84 Z" fill="#15131e"/></svg>`,
   trophy: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <path d="M38 22 H82 V44 C82 60 72 70 60 70 C48 70 38 60 38 44 Z" fill="#e0b04f"/>
     <path d="M38 28 H24 C24 44 30 52 42 54" fill="none" stroke="#e0b04f" stroke-width="6" stroke-linecap="round"/>
@@ -37712,6 +37733,174 @@ const CHUTE = {
 CHUTE.P = [...CHUTE.phrasesT, ...CHUTE.phrases];
 CHUTE.C = [...CHUTE.cardsT, ...CHUTE.cards];
 CHUTE.sig = `${CHUTE.P.length}-${CHUTE.C.length}-1`; // à changer quand le paquet change : les joueurs doivent avoir le même
+/* ===================== Autres jeux (multijoueur uniquement) =====================
+   « On se connaît ? » : questions à la première personne, sans bonne réponse. À tour de rôle, un joueur
+   répond pour lui, les autres devinent son choix. moiSet(catégorie, [amorce, 4 choix]) */
+const moiSet = (cat, list) => list.map(([q, ...choices]) => ({ kind: "quiz", moi: true, cat, q, choices, answer: "", decoys: [], fact: "" }));
+const CONNAIT = [
+  ...moiSet("Goûts", [
+    ["Mon petit-déjeuner idéal, c'est…", "Sucré, avec des viennoiseries", "Salé, avec des œufs", "Juste un café ou un thé", "Rien du tout avant midi"],
+    ["Chez le glacier, je prends…", "Chocolat ou café", "Vanille ou caramel", "Un sorbet aux fruits", "Le parfum le plus bizarre"],
+    ["Mon plat réconfort, c'est…", "Des pâtes", "Une pizza", "Une raclette ou une fondue", "Un plat de famille"],
+    ["Quand personne n'écoute, je mets…", "De la pop ou de la variété", "Du rap ou du R&B", "Du rock ou du métal", "Du jazz, du classique ou de l'électro"],
+    ["Le dimanche soir, je regarde…", "Une comédie", "Un thriller", "Une histoire d'amour", "De la science-fiction"],
+    ["Ma saison préférée, c'est…", "Le printemps", "L'été", "L'automne", "L'hiver"],
+    ["En terrasse, je commande…", "Un café", "Une bière", "Un cocktail ou un verre de vin", "Quelque chose de frais sans alcool"],
+    ["Ma couleur préférée, c'est plutôt…", "Le bleu", "Le vert", "Le rouge ou le rose", "Le noir ou le blanc"],
+    ["L'animal de compagnie de mes rêves, c'est…", "Un chien", "Un chat", "Un animal très original", "Aucun, merci"],
+    ["Sur le plateau de fromages, je vise…", "Le comté", "Le camembert ou le brie", "Le chèvre", "Le roquefort"],
+    ["Sur ma pizza, je ne veux surtout pas…", "D'ananas", "D'anchois", "D'olives", "De champignons"],
+    ["Pour le dessert, je choisis…", "Une tarte", "Un moelleux au chocolat", "Une crème brûlée", "Un fruit, ou rien"]
+  ]),
+  ...moiSet("Souvenirs", [
+    ["À l'école, on me trouvait…", "Au premier rang", "Au fond, près du radiateur", "Dans la lune", "En train de bavarder"],
+    ["Ma matière préférée à l'école, c'était…", "Le français ou les langues", "Les maths ou les sciences", "L'histoire-géo", "Le sport ou les arts"],
+    ["Enfant, le métier de mes rêves, c'était…", "Artiste ou star", "Vétérinaire ou médecin", "Astronaute, pilote ou pompier", "Quelque chose de bien plus bizarre"],
+    ["Enfant, je passais mes journées…", "À construire des Lego", "Devant les jeux vidéo", "Avec des poupées ou des figurines", "Dehors, à vélo ou dans une cabane"],
+    ["Mes vacances d'enfance, c'était surtout…", "La mer", "La montagne", "La campagne ou les grands-parents", "La maison ou la colo"],
+    ["Ma plus grosse bêtise d'enfance, c'est…", "Un objet cassé et caché", "Un énorme mensonge", "Une cachette qui a affolé tout le monde", "Des ciseaux et des cheveux"],
+    ["Mon doudou, c'était…", "Une peluche", "Un bout de tissu", "Mon pouce ou une tétine", "Aucun souvenir"],
+    ["Mon premier concert, c'était…", "Un artiste que j'assume", "Un artiste que je n'assume plus", "Un festival", "Je n'en ai jamais vu"],
+    ["La première fois que j'ai vu les gens de cette partie, j'ai pensé…", "On va bien rire", "Ils ont l'air bizarres", "Rien, la timidité a gagné", "Je ne m'en souviens plus"],
+    ["Mon anniversaire le plus réussi, c'était…", "Une fête surprise", "Une énorme soirée", "Un petit dîner entre proches", "Un anniversaire en voyage"],
+    ["L'odeur qui me ramène en enfance, c'est…", "Un gâteau au four", "L'herbe coupée", "La crème solaire", "Les cahiers neufs"],
+    ["Mon tout premier achat avec mon argent, c'était…", "De la musique ou un jeu", "Des vêtements", "Des bonbons", "Aucune idée"]
+  ]),
+  ...moiSet("Voyages", [
+    ["Demain, je pars direct…", "Au Japon", "En Islande", "Au Brésil", "En Nouvelle-Zélande"],
+    ["En vacances, je dors…", "À l'hôtel", "Dans une tente ou un van", "Dans une location", "Chez des amis ou chez l'habitant"],
+    ["Ma valise est…", "Prête trois jours avant", "Faite la veille au soir", "Bouclée une heure avant", "Toujours beaucoup trop pleine"],
+    ["En voyage, mon style, c'est…", "Un planning à la minute", "Tout à l'improviste", "Suivre les autres", "Sieste et transat"],
+    ["Pour voyager, je préfère…", "Le train", "L'avion", "La voiture", "Le vélo ou le bateau"],
+    ["Je rentre de voyage avec…", "Des aimants pour le frigo", "De quoi manger", "Des centaines de photos", "Rien du tout"],
+    ["Le voyage que je referais demain, c'est…", "Une grande ville", "Une plage", "Une randonnée en montagne", "Un road trip"],
+    ["En voyage, ma pire crainte, c'est…", "La valise perdue", "L'avion raté", "Un lit horrible", "Mal manger"],
+    ["Dans l'avion, je…", "Dors avant le décollage", "Regarde trois films", "Reste le nez au hublot", "Serre les accoudoirs"],
+    ["Au restaurant à l'étranger, je commande…", "Le plat le plus étrange", "Une valeur sûre", "La même chose que la table d'à côté", "Un burger"],
+    ["Pour un week-end de trois jours, je choisis…", "Une capitale européenne", "Une cabane isolée", "Un spa", "Mon canapé"],
+    ["Pour voyager avec moi, il faut surtout quelqu'un…", "De drôle", "D'organisé", "De gourmand", "Qui aime le silence"]
+  ]),
+  ...moiSet("Rêves", [
+    ["Je gagne au loto. D'abord…", "J'achète une maison", "Je pars faire le tour du monde", "Je gâte mes proches", "Je ne dis rien à personne"],
+    ["Mon superpouvoir, ce serait…", "Voler", "Devenir invisible", "Lire dans les pensées", "Remonter le temps"],
+    ["Dans dix ans, je me vois…", "Dans une grande ville", "À la campagne", "À l'étranger", "Au bord de la mer"],
+    ["Le talent que je voudrais avoir demain, c'est…", "Chanter", "Danser", "Dessiner", "Cuisiner comme un chef"],
+    ["Dans une autre vie, je serais dans…", "Les enquêtes secrètes", "La cuisine étoilée", "La musique, sur scène", "L'exploration du bout du monde"],
+    ["Je rêve de dîner avec…", "Un génie du passé", "Une star de la musique", "Mes arrière-arrière-grands-parents", "Une personne qui dirige un pays"],
+    ["Avec une machine à voyager dans le temps, je file…", "Dans l'Antiquité", "Au Moyen Âge", "Dans les années 60", "Dans le futur"],
+    ["Un an sans travailler, je le passe…", "À voyager", "À apprendre quelque chose", "À monter un projet", "À dormir"],
+    ["La maison de mes rêves, c'est…", "Un loft en ville", "Une ferme rénovée", "Une villa avec piscine", "Une cabane dans les bois"],
+    ["À la télé, je tenterais…", "Un quiz", "Un concours de cuisine", "Une émission d'aventure", "Un concours de chant ou de danse"],
+    ["L'instrument que je rêve de maîtriser, c'est…", "Le piano", "La guitare", "La batterie", "Le violon ou le saxophone"],
+    ["Un génie m'accorde un vœu…", "Avoir plus de temps", "Ne plus jamais être malade", "Avoir de l'argent à l'infini", "Parler toutes les langues"]
+  ]),
+  ...moiSet("Au quotidien", [
+    ["Le matin, je suis…", "Debout avant le réveil", "À la troisième sonnerie", "Impossible à approcher pendant une heure", "Déjà en retard"],
+    ["Mon téléphone à 5 % de batterie, c'est…", "La panique", "Impossible, je charge avant", "Un mardi normal", "Le bon moment pour l'éteindre"],
+    ["Après une chamaillerie, je…", "Parle tout de suite", "Boude un peu", "Fais une blague", "Laisse passer la nuit"],
+    ["Ma soirée idéale, c'est…", "Un dîner entre amis", "Une série sous un plaid", "Danser jusqu'au matin", "Des jeux de société"],
+    ["Dans mon frigo, on trouve toujours…", "Du fromage", "Dix sauces entamées", "Des restes mystérieux", "Presque rien"],
+    ["La corvée que je fuis, c'est…", "La vaisselle", "Le repassage", "La salle de bains", "Les poubelles"],
+    ["À un rendez-vous, j'arrive…", "En avance", "Pile à l'heure", "Avec dix minutes de retard", "Quand je dis « j'arrive », je suis sous la douche"],
+    ["Les messages vocaux…", "J'en envoie de trois minutes", "Je les écoute en accéléré", "Je les déteste", "J'y réponds par un emoji"],
+    ["Mon sport, c'est…", "Courir ou pédaler", "Un sport d'équipe", "Le yoga ou la natation", "Changer de chaîne"],
+    ["Au karaoké, je…", "Prends le micro en premier", "Chante, mais en groupe", "Filme les autres", "Trouve une excuse pour partir"],
+    ["Mon petit défaut, c'est que…", "Je suis tête de mule", "J'oublie tout", "Je coupe la parole", "Je râle"],
+    ["Le cadeau qui me touche le plus, c'est…", "Quelque chose de fait main", "Une sortie ou un voyage", "Un objet utile", "Une surprise totale"]
+  ])
+];
+
+/* « Le Défi ultime » : questions écrites pour l'app. [question, bonne réponse, 3 leurres, anecdote] */
+const defiSet = (cat, list) => list.map(([q, answer, d1, d2, d3, fact]) => ({ kind: "quiz", cat, q, answer, decoys: [d1, d2, d3], fact }));
+const DEFI_CINE = defiSet("Cinéma & séries", [
+  ["Dans « Friends », comment s'appelle le café où se retrouve la bande ?", "Central Perk", "Monk's Café", "MacLaren's", "Luke's Diner", "Le nom est un jeu de mots avec Central Park, le grand parc de New York."],
+  ["Dans « Breaking Bad », quelle matière enseigne Walter White ?", "La chimie", "La physique", "Les maths", "La biologie", "Il est professeur de lycée à Albuquerque, au Nouveau-Mexique."],
+  ["Dans « Game of Thrones », quelle famille a pour devise « L'hiver vient » ?", "Les Stark", "Les Lannister", "Les Targaryen", "Les Baratheon", "Leur emblème est un loup géant et leur château, Winterfell."],
+  ["Dans « La Casa de papel », comment surnomme-t-on le cerveau du braquage ?", "Le Professeur", "Le Patron", "Berlin", "Le Directeur", "Les autres braqueurs portent des noms de villes : Tokyo, Nairobi, Rio…"],
+  ["Dans quelle ville se passe « Stranger Things » ?", "Hawkins", "Springfield", "Twin Peaks", "Riverdale", "Cette petite ville imaginaire se trouve dans l'Indiana."],
+  ["Qui a créé « Kaamelott » et y joue le roi Arthur ?", "Alexandre Astier", "Alain Chabat", "Franck Pitiot", "Kad Merad", "La série a commencé en 2005 sur M6, en épisodes de quelques minutes."],
+  ["Qui a réalisé « Titanic » ?", "James Cameron", "Steven Spielberg", "Ridley Scott", "George Lucas", "Le film a reçu onze Oscars en 1998, un record partagé avec « Ben-Hur » et « Le Retour du roi »."],
+  ["Dans quel quartier de Paris vit Amélie Poulain ?", "Montmartre", "Belleville", "Le Marais", "Montparnasse", "Le café où elle travaille, le Café des Deux Moulins, existe vraiment, rue Lepic."],
+  ["Qui a réalisé « Pulp Fiction » ?", "Quentin Tarantino", "Martin Scorsese", "David Fincher", "Guy Ritchie", "Le film a reçu la Palme d'or à Cannes en 1994."],
+  ["Dans la version américaine de « The Office », que vend l'entreprise ?", "Du papier", "Des assurances", "Des meubles", "Des imprimantes", "L'entreprise s'appelle Dunder Mifflin, et l'équipe travaille à Scranton, en Pennsylvanie."],
+  ["Dans quelle ville vivent les Simpson ?", "Springfield", "South Park", "Quahog", "Shelbyville", "La série est diffusée depuis 1989."],
+  ["Dans quelle ville anglaise se déroule « Peaky Blinders » ?", "Birmingham", "Liverpool", "Manchester", "Leeds", "La série s'inspire d'un vrai gang de la ville, actif à la fin du XIXe siècle."],
+  ["De quel pays vient la série « Squid Game » ?", "La Corée du Sud", "Le Japon", "La Chine", "La Thaïlande", "Son titre vient d'un jeu de cour de récréation coréen, le jeu du calamar."],
+  ["Dans « Dix pour cent », quel métier font les héros ?", "Agents d'acteurs", "Avocats", "Banquiers", "Producteurs de disques", "Le titre évoque la commission que touche un agent sur les cachets."],
+  ["Quel film sud-coréen a reçu l'Oscar du meilleur film en 2020 ?", "Parasite", "Old Boy", "Dernier train pour Busan", "Mademoiselle", "C'était le premier film dans une autre langue que l'anglais à recevoir ce prix."],
+  ["Dans « Le Bureau des légendes », pour quel service travaillent les personnages ?", "La DGSE", "La CIA", "Le GIGN", "Interpol", "Une « légende » est la fausse identité d'un agent clandestin."],
+  ["La série « The Crown » raconte le règne de quelle reine ?", "Élisabeth II", "Victoria", "Élisabeth Ire", "Marie Stuart", "Claire Foy, Olivia Colman et Imelda Staunton l'ont jouée tour à tour."],
+  ["Dans « Matrix », quelle pilule Neo choisit-il pour connaître la vérité ?", "La rouge", "La bleue", "La verte", "La jaune", "La pilule bleue l'aurait laissé retourner à sa vie d'avant."],
+  ["Dans « La Grande Vadrouille », qui forme un duo avec Bourvil ?", "Louis de Funès", "Fernandel", "Jean Gabin", "Lino Ventura", "Sorti en 1966, le film a réuni plus de 17 millions de spectateurs en France."],
+  ["Quel acteur joue le Dr House ?", "Hugh Laurie", "George Clooney", "Patrick Dempsey", "Benedict Cumberbatch", "Hugh Laurie est anglais, et aussi musicien de blues."],
+  ["Quelle est la récompense suprême du Festival de Cannes ?", "La Palme d'or", "Le Lion d'or", "L'Ours d'or", "Le César d'honneur", "Le Lion d'or est remis à Venise et l'Ours d'or à Berlin."]
+]);
+const DEFI_GASTRO = defiSet("Gastronomie", [
+  ["Quel est l'ingrédient principal du guacamole ?", "L'avocat", "Le poivron vert", "Le concombre", "Le petit pois", "Le mot vient du nahuatl, la langue des Aztèques."],
+  ["De quelle ville vient la bouillabaisse ?", "Marseille", "Nice", "Bordeaux", "La Rochelle", "C'était à l'origine un plat de pêcheurs, préparé avec les poissons invendus."],
+  ["Le ceviche est le plat emblématique de quel pays ?", "Le Pérou", "Le Portugal", "La Jamaïque", "Le Maroc", "Le poisson cru y « cuit » dans le jus de citron vert."],
+  ["Avec quoi prépare-t-on le houmous ?", "Des pois chiches", "Des lentilles", "Des fèves", "Des haricots blancs", "On y ajoute du tahini, du citron et de l'ail."],
+  ["Quel fromage met-on dans un tiramisu ?", "Du mascarpone", "De la ricotta", "De la mozzarella", "Du parmesan", "« Tiramisù » veut dire « remonte-moi » en italien."],
+  ["Quelle herbe est à la base du pesto de Gênes ?", "Le basilic", "Le persil", "La coriandre", "La menthe", "Avec des pignons, de l'ail, du fromage et de l'huile d'olive."],
+  ["Dans la vraie carbonara romaine, quelle viande utilise-t-on ?", "De la joue de porc", "Du jambon cuit", "Du poulet", "Du bœuf haché", "On l'appelle guanciale. Et la recette romaine se fait sans crème."],
+  ["De quelle région vient le kouign-amann ?", "La Bretagne", "L'Alsace", "Le Pays basque", "La Normandie", "Ce gâteau de Douarnenez veut dire « gâteau au beurre » en breton."],
+  ["De quelle ville le canelé est-il la spécialité ?", "Bordeaux", "Lyon", "Toulouse", "Nantes", "Il est parfumé au rhum et à la vanille, et cuit dans un moule cannelé."],
+  ["Avant d'être un plat, qu'est-ce qu'un tajine ?", "Le récipient de cuisson", "Une épice", "Un village marocain", "Un four à pain", "Son couvercle en forme de cône fait retomber la vapeur sur les aliments."],
+  ["À partir de quoi fabrique-t-on le tofu ?", "Du soja", "Du riz", "Du lait de chèvre", "Du blé", "On fait cailler le jus de soja, un peu comme un fromage."],
+  ["De quel pays viennent les pastéis de nata ?", "Le Portugal", "L'Espagne", "L'Italie", "Le Brésil", "Les plus célèbres sont vendus à Belém, un quartier de Lisbonne."],
+  ["Quel légume trouve-t-on dans la moussaka ?", "L'aubergine", "Le poireau", "Le brocoli", "Le navet", "La version grecque est recouverte de béchamel et gratinée."],
+  ["De quelle région d'Espagne vient la paella ?", "La région de Valence", "L'Andalousie", "La Galice", "La Catalogne", "« Paella » désigne d'abord la grande poêle dans laquelle on la cuit."],
+  ["Quel fruit sec donne son goût à la frangipane ?", "L'amande", "La pistache", "La noix", "La noisette", "C'est elle qui garnit la galette des rois."],
+  ["De quel pays vient le kimchi ?", "La Corée", "Le Japon", "Le Vietnam", "La Chine", "Ce sont des légumes fermentés, le plus souvent du chou, avec du piment."],
+  ["Quel alcool met-on dans un mojito ?", "Du rhum", "De la vodka", "Du gin", "De la tequila", "Le cocktail vient de Cuba : rhum blanc, menthe, citron vert, sucre et eau gazeuse."],
+  ["Avec quel fruit fait-on la tarte Tatin ?", "La pomme", "La poire", "L'abricot", "La prune", "Elle est cuite à l'envers et doit son nom aux sœurs Tatin, hôtelières en Sologne."],
+  ["Avec quel lait fabrique-t-on le roquefort ?", "Le lait de brebis", "Le lait de vache", "Le lait de chèvre", "Le lait de bufflonne", "Il est affiné dans des caves naturelles, à Roquefort-sur-Soulzon, dans l'Aveyron."],
+  ["Quelle épice donne sa couleur jaune au curry ?", "Le curcuma", "Le cumin", "La cannelle", "Le paprika", "C'est une racine de la même famille que le gingembre."],
+  ["De quel pays vient la feta AOP ?", "La Grèce", "La Turquie", "La Bulgarie", "Chypre", "Elle est faite avec du lait de brebis, parfois mélangé à du lait de chèvre."],
+  ["De quel pays vient la poutine, le plat de frites ?", "Le Canada", "La Belgique", "La Russie", "La Suisse", "Frites, fromage en grains et sauce brune : elle est née au Québec dans les années 1950."],
+  ["Quel liquide met-on dans une béchamel ?", "Du lait", "Du vin blanc", "Du bouillon", "De la crème", "On le verse sur un roux, un mélange cuit de beurre et de farine."],
+  ["Avec quelles graines fait-on le tahini ?", "Du sésame", "Du tournesol", "Du pavot", "De la courge", "Cette purée entre dans le houmous et dans le halva."],
+  ["Qu'est-ce que l'umami ?", "La cinquième saveur", "Une algue", "Un couteau japonais", "Une sauce au soja", "Le chimiste japonais Kikunae Ikeda l'a identifiée en 1908. On la trouve dans le parmesan ou les champignons."],
+  ["Que mélange-t-on à la purée pour faire un aligot ?", "De la tomme fraîche", "Du comté", "Du reblochon", "Du chèvre frais", "Ce plat de l'Aubrac doit filer quand on lève la cuillère."]
+]);
+const DEFI_LANGUES = defiSet("Langues", [
+  ["Dans quelle langue dit-on merci « obrigado » ?", "Le portugais", "L'espagnol", "L'italien", "Le roumain", "Une femme dit « obrigada »."],
+  ["Dans quelle langue dit-on merci « kiitos » ?", "Le finnois", "Le grec", "Le hongrois", "Le turc", "Le finnois est plus proche de l'estonien que du suédois."],
+  ["Dans quelle langue dit-on merci « arigatō » ?", "Le japonais", "Le coréen", "Le thaï", "Le vietnamien", "La forme polie est « arigatō gozaimasu »."],
+  ["Que veut dire « hasta mañana » en espagnol ?", "À demain", "Bonne nuit", "À bientôt", "Bon voyage", "« Mañana » veut dire à la fois « demain » et « matin »."],
+  ["Quelle langue compte le plus de locuteurs natifs ?", "Le mandarin", "L'anglais", "L'espagnol", "Le hindi", "L'anglais passe devant si l'on compte aussi ceux qui l'ont appris."],
+  ["Dans quelle langue dit-on merci « spasibo » ?", "Le russe", "Le polonais", "Le tchèque", "Le bulgare", "En ukrainien, on dit plutôt « diakouiou »."],
+  ["Quelle langue parle-t-on en Autriche ?", "L'allemand", "L'autrichien", "Le hongrois", "Le néerlandais", "L'allemand d'Autriche a ses propres mots, surtout en cuisine."],
+  ["Combien la Suisse a-t-elle de langues nationales ?", "4", "2", "3", "5", "L'allemand, le français, l'italien et le romanche."],
+  ["Avec quel alphabet écrit-on le russe ?", "L'alphabet cyrillique", "L'alphabet latin", "L'alphabet grec", "L'alphabet arabe", "Il doit son nom à saint Cyrille et sert aussi en Bulgarie et en Serbie."],
+  ["Dans quelle langue dit-on merci « mahalo » ?", "L'hawaïen", "Le swahili", "Le malgache", "Le tahitien", "L'alphabet hawaïen moderne ne compte que 13 lettres."],
+  ["Dans quelle langue dit-on merci « efcharistó » ?", "Le grec", "L'arabe", "Le croate", "L'albanais", "Le mot est de la même famille qu'« eucharistie »."],
+  ["Au Québec, comment appelle-t-on le week-end ?", "La fin de semaine", "Le repos", "Les deux jours", "La relâche", "La « relâche » existe aussi : ce sont des vacances scolaires."],
+  ["Que veut dire « Schmetterling » en allemand ?", "Papillon", "Orage", "Écureuil", "Cuillère", "En espagnol, on dit « mariposa », et en italien « farfalla »."],
+  ["Que veut dire « gato » en espagnol ?", "Chat", "Gâteau", "Canard", "Cadeau", "Un gâteau se dit « pastel » ou « tarta »."],
+  ["Quelle est la langue officielle de l'Angola ?", "Le portugais", "Le français", "L'anglais", "L'espagnol", "Le pays a été une colonie portugaise jusqu'en 1975."],
+  ["Qu'est-ce que l'espéranto ?", "Une langue inventée", "Un dialecte espagnol", "Une langue morte", "Une langue des signes", "Le médecin Zamenhof l'a publiée en 1887 pour aider les peuples à se comprendre."],
+  ["Que veut dire « kenavo » en breton ?", "Au revoir", "Bonjour", "Santé !", "Merci", "Pour trinquer, on dit « yec'hed mat »."],
+  ["Que veut dire « library » en anglais ?", "Bibliothèque", "Librairie", "Liberté", "Étiquette", "Une librairie se dit « bookshop » ou « bookstore »."]
+]);
+/* Deux questions de chaque catégorie par partie. defi(t) donne la catégorie d'une question. */
+const DEFI_CATS = [
+  { id: "musique", name: "Musique", tracks: [...RETRO.filter(l => l.tier === 1), ...MIX.filter(l => l.id === 1)].flatMap(l => l.tracks.filter(t => t.kind !== "quiz"))
+      .filter((t, i, all) => all.findIndex(x => x.title === t.title && x.artist === t.artist) === i) },
+  { id: "cine", name: "Cinéma & séries", tracks: [...DEFI_CINE, ...MIX.filter(l => l.group === "special").flatMap(l => l.tracks.filter(t => t.kind === "quiz"))] },
+  { id: "culture", name: "Culture générale", tracks: CULTURE.filter(l => l.tier < 3).flatMap(l => l.tracks) },
+  { id: "gastro", name: "Gastronomie", tracks: DEFI_GASTRO },
+  { id: "geo", name: "Géographie & langues", tracks: [...DEFI_LANGUES, ...CARTE.filter(l => l.tier === 1).flatMap(l => l.tracks)] }
+];
+const DEFI_CAT = new Map(DEFI_CATS.flatMap(c => c.tracks.map(t => [t, c])));
+const AUTRES = [
+  { id: 1, game: "moi", name: "On se connaît ?", instrument: "bubbles", color: "#e85fa8", tracks: CONNAIT,
+    blurb: "Goûts, souvenirs, voyages, rêves : à tour de rôle, un joueur répond pour lui et les autres devinent son choix.",
+    rules: ["À chaque question, un joueur répond pour lui, en secret.", "Les autres devinent ce qu'il a choisi.", "1 point par bonne intuition. Tout le monde passe à son tour."] },
+  { id: 2, game: "defi", name: "Le Défi ultime", instrument: "trophy", color: "#f2b134", tracks: DEFI_CATS.flatMap(c => c.tracks),
+    blurb: "10 questions mélangées : 2 de musique, 2 de cinéma et séries, 2 de culture générale, 2 de gastronomie, 2 de géographie ou de langues.",
+    rules: ["10 questions, 15 secondes chacune.", "Tout le monde peut marquer : 2 points sans indice, 1 point avec.", "L'indice retire deux mauvaises réponses."] }
+];
 const THEMES = [
   { id: "jazz", name: "Jazz Club", eyebrow: "Swing, bebop & free", hero: "trumpet", color: "#e0b04f",
     tagline: "Cinq sets de difficulté croissante, de Benny Goodman à Albert Ayler, et des sets par style : manouche, salsa, bossa nova.",
@@ -37737,9 +37926,13 @@ const THEMES = [
   { id: "chute", name: "La Chute", eyebrow: "Phrases à trou · sans musique", hero: "punch", color: "#f08a4b", pun: true,
     tagline: "Une phrase à trou, sept cartes en main : pose la réponse la plus drôle, puis votez pour la meilleure. À partir de 3 joueurs.",
     yearLabel: "", difficulty: false, chip: `${CHUTE.P.length} phrases · ${CHUTE.C.length} réponses`,
-    levels: [{ id: 1, name: "Entre amis", color: "#f08a4b", instrument: "punch", tracks: [] }] }
+    levels: [{ id: 1, name: "Entre amis", color: "#f08a4b", instrument: "punch", tracks: [] }] },
+  { id: "autres", name: "Autres jeux", eyebrow: "Multijoueur uniquement", hero: "dice", color: "#9d8be0", mpOnly: true,
+    tagline: "Deux jeux à plusieurs : devine les réponses des autres, ou relève un défi de 10 questions mélangées.",
+    yearLabel: "", difficulty: false, levels: AUTRES }
 ].filter(th => th.levels.length);
 THEMES.forEach(th => th.levels.forEach(l => l.tracks.forEach(t => { if (t.kind !== "quiz") t.q = `${t.artist.split(" & ")[0]} ${t.title}`; })));
+const SOLO_THEMES = THEMES.filter(th => !th.mpOnly); // les salles visibles en solo
 const PCOLORS = ["#e0b04f", "#5fc4d6"]; // couleur de chaque joueur en Duo
 
 const ROUND_SECONDS = 20, TYPE_SECONDS = 30;
@@ -38252,6 +38445,7 @@ function mpOnPresence(p) {
   }
   if (["lobby", "rank", "pick"].includes(M.view)) mpRender();
   else mpBoard();
+  if (M.view === "q" && otOn()) { const c = document.getElementById("ot-count"); if (c) c.textContent = otCount(); otCheckAll(); }
 }
 function mpCheckHost() {
   if (!M || M.role !== "guest") return;
@@ -38272,10 +38466,10 @@ function mpOnMsg(m) {
     case "lobby": punStop(); M.game = null; M.q = null; mpStopAudio(); M.view = m.pick ? "pickwait" : "lobby"; mpRender(); break;
     case "start": punStop(); mpOnStart(m); break;
     case "state": if (M.role === "guest" && !M.game && m.game) { M.scores = m.scores; M.round = m.round; M.mode = m.mode; mpOnStart(m.game, true); } break;
-    case "q": mpOnQuestion(m.qi); break;
-    case "ans": if (M.role === "host") mpHostAnswer(m); break;
+    case "q": mpOnQuestion(m.qi, m.subj); break;
+    case "ans": if (otOn()) otOnAns(m); else if (M.role === "host") mpHostAnswer(m); break;
     case "reveal": mpOnReveal(m); break;
-    case "rank": punStop(); M.scores = m.scores; M.round = m.round; mpStopAudio(); M.view = "rank"; mpRender(); break;
+    case "rank": punStop(); M.scores = m.scores; M.round = m.round; M.know = m.know; mpStopAudio(); M.view = "rank"; mpRender(); break;
   }
 }
 function mpResolve(g) {
@@ -38296,14 +38490,15 @@ function mpOnStart(g, late) {
 }
 
 /* ---------- Questions ---------- */
-function mpOnQuestion(qi) {
+function mpOnQuestion(qi, subj) {
   if (!M || !M.order) return;
   clearInterval(fadeT); if (!player.paused) player.pause(); stopCrackle();
   const t = M.order[qi], quiz = t.kind === "quiz", ord = M.game.orders[qi];
-  const base = quiz ? [{ title: t.answer, ok: true }, ...t.decoys.map(d => ({ title: d, ok: false }))]
+  const base = t.moi ? t.choices.map(c => ({ title: c })) : quiz ? [{ title: t.answer, ok: true }, ...t.decoys.map(d => ({ title: d, ok: false }))]
     : musicChoices(t);
   M.q = { qi, t, quiz, choices: ord.map(i => base[i]), phase: "wait", picked: null, locked: false, typed: "", msg: "", sent: false,
-    dur: (M.mode === "saisie" ? TYPE_SECONDS : ROUND_SECONDS), start: 0, clip: undefined, img: undefined, rev: null };
+    dur: otOn() ? OT_SECS[otGame()] : (M.mode === "saisie" ? TYPE_SECONDS : ROUND_SECONDS), start: 0, clip: undefined, img: undefined, rev: null,
+    subj: subj || null, hint: false, cut: [], picks: {}, done: new Set(), expect: new Set(Object.keys(M.peers)) };
   M.view = "q"; V.msg = "";
   const q = M.q;
   if (quiz && t.img) getImage(t.img.wiki).then(info => { if (M && M.q === q) { q.img = info; mpRender(); } });
@@ -38328,7 +38523,7 @@ function mpOnQuestion(qi) {
     if (M.role === "host") {
       M.wrong = new Set();
       clearTimeout(M.qTimer);
-      M.qTimer = setTimeout(() => mpHostReveal(qi, null), q.dur * 1000 + 1500);
+      M.qTimer = setTimeout(() => otOn() ? otHostReveal(qi) : mpHostReveal(qi, null), q.dur * 1000 + 1500);
     }
   }, MP_Q_DELAY);
 }
@@ -38346,6 +38541,7 @@ function mpTick() {
   M.raf = requestAnimationFrame(step);
 }
 function mpAnswerChoice(i) {
+  if (otOn()) return otAnswer(i);
   const q = M.q; if (!q || q.phase !== "playing" || q.locked || q.sent) return;
   q.picked = i;
   if (q.choices[i].ok) { q.sent = true; mpSend("ans", { qi: q.qi, ok: true }); }
@@ -38392,6 +38588,7 @@ function mpHostReveal(qi, winner, partial, typed) {
 }
 function mpOnReveal(m) {
   const q = M.q; if (!q || q.qi !== m.qi) return;
+  if (otOn()) return otOnReveal(m);
   M.scores = m.scores; M.round = m.round;
   q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle(); micCancel();
   const mine = m.winner === M.me.id;
@@ -38467,7 +38664,7 @@ function gearHtml(ctx) {
         : `<p class="gm-note">Au-delà d'un joueur, le lien d'invitation est copié.</p>`}`}`;
   } else {
     const host = M.role === "host", n = mpPlayers().length;
-    body = `<div class="gm-row"><span class="gm-l">Mode de réponse</span>${host ? modeSeg(M.mode) : `<strong>${M.mode === "saisie" ? "Saisie" : "QCM"}</strong>`}</div>
+    body = `${otOn() ? "" : `<div class="gm-row"><span class="gm-l">Mode de réponse</span>${host ? modeSeg(M.mode) : `<strong>${M.mode === "saisie" ? "Saisie" : "QCM"}</strong>`}</div>`}
       <div class="gm-row"><label class="gm-l" for="gm-n">Nombre de joueurs</label>${host ? `<select id="gm-n">${opts(M.cap, Math.max(2, n))}</select>` : `<strong>${n} / ${M.cap}</strong>`}</div>
       <button type="button" class="gm-link" id="gm-copy">Copier le lien d'invitation</button>`;
   }
@@ -38684,15 +38881,16 @@ function punRender() {
 }
 function mpHostNext() {
   const qi = M.q ? M.q.qi : -1;
-  if (qi + 1 < M.order.length) { M.game.revealed = -1; mpSend("q", { qi: qi + 1 }); }
-  else mpSend("rank", { scores: M.scores, round: M.round });
+  if (qi + 1 < M.order.length) { M.game.revealed = -1; mpSend("q", { qi: qi + 1, ...otSubject(qi + 1) }); }
+  else mpSend("rank", { scores: M.scores, round: M.round, know: otOn() ? M.know : null });
 }
 function mpHostStart(th, l) {
   if (th.pun) return punHostStart(th);
-  const order = drawOrder(th, l); markSeen(th, l, order);
-  const game = { themeId: th.id, levelId: l.id, keys: order.map(tkey), orders: order.map(() => shuffle([0, 1, 2, 3])), mode: M.mode, revealed: -1 };
+  const order = th.mpOnly ? otDraw(th, l) : drawOrder(th, l); markSeen(th, l, order);
+  M.know = { ok: 0, n: 0 };
+  const game = { themeId: th.id, levelId: l.id, keys: order.map(tkey), orders: order.map(t => t.moi ? [0, 1, 2, 3] : shuffle([0, 1, 2, 3])), mode: M.mode, revealed: -1 };
   mpSend("start", game);
-  setTimeout(() => { if (M && M.game && M.game.keys === game.keys) mpSend("q", { qi: 0 }); }, 1400);
+  setTimeout(() => { if (M && M.game && M.game.keys === game.keys) mpSend("q", { qi: 0, ...otSubject(0) }); }, th.mpOnly ? 6000 : 1400);
 }
 function mpStopAudio() { cancelAnimationFrame(M && M.raf); stopCrackle(); stopClip(); }
 function mpApplyMute() {
@@ -38778,7 +38976,9 @@ function mpRender() {
     $app.innerHTML = `<div class="topbar"><button class="back" id="mp-back">← ${th ? "Salles" : "Salle d'attente"}</button><span class="eyebrow">Partie ${esc(M.code)}</span></div>
       <section class="stack" aria-labelledby="pick-h">
         <div class="section-head"><h2 id="pick-h">${th ? th.name : "Choisis la salle"}</h2><span class="eyebrow">${pl.length} joueurs</span></div>
-        ${th ? groupsOf(th).map(g => `<h3 class="mp-group">${g.title}</h3><ul class="mp-sets">${g.levels.map(l => `<li><button class="btn mp-set" style="--lvl:${l.color}" data-level="${l.id}">${l.tier ? TIER_NAMES[l.tier] : l.name}</button></li>`).join("")}</ul>`).join("")
+        ${th && th.mpOnly ? `<p class="mode-line">Tout le monde répond, puis la réponse s'affiche.</p>
+          <ul class="sets">${th.levels.map(l => `<li><button class="set mp-set" style="--lvl:${l.color}" data-level="${l.id}"><span class="art">${ART[l.instrument](l.color)}</span><span class="txt"><h3>${l.name}</h3><span class="blurb">${l.blurb}</span></span></button></li>`).join("")}</ul>`
+          : th ? groupsOf(th).map(g => `<h3 class="mp-group">${g.title}</h3><ul class="mp-sets">${g.levels.map(l => `<li><button class="btn mp-set" style="--lvl:${l.color}" data-level="${l.id}">${l.tier ? TIER_NAMES[l.tier] : l.name}</button></li>`).join("")}</ul>`).join("")
           : `<ul class="rooms">${THEMES.map(t => `<li><button class="room" style="--lvl:${t.color}" data-theme="${t.id}" ${t.pun && pl.length < PUN_MIN ? "disabled" : ""}><span class="room-art">${ART[t.hero](t.color)}</span><span class="room-txt"><span class="num">${t.pun && pl.length < PUN_MIN ? `À partir de ${PUN_MIN} joueurs` : t.eyebrow}</span><h3>${t.name}</h3></span></button></li>`).join("")}</ul>`}
       </section>`;
     document.getElementById("mp-back").addEventListener("click", () => { if (th) { M.pickTheme = null; } else M.view = "lobby"; mpRender(); });
@@ -38788,8 +38988,9 @@ function mpRender() {
   }
   if (M.view === "starting") {
     $app.innerHTML = `${top(`${M.th.name} · Partie ${esc(M.code)}`)}
-      <div class="level-title"><span class="eyebrow">${M.l.tier ? `Niveau ${M.l.tier}` : `Set ${pad2(M.l.id)}`} · ${M.order.length} manches</span><h2>${M.l.name}</h2></div>
-      <p class="hint" role="status">Préparez-vous, la musique arrive…</p>
+      <div class="level-title"><span class="eyebrow">${M.l.rules ? M.th.name : M.l.tier ? `Niveau ${M.l.tier}` : `Set ${pad2(M.l.id)}`} · ${M.order.length} ${M.l.rules ? "questions" : "manches"}</span><h2>${M.l.name}</h2></div>
+      ${M.l.rules ? `<section class="quiz-card" aria-label="Règles"><span class="eyebrow">Les règles</span><ul class="ot-rules">${M.l.rules.map(x => `<li>${x}</li>`).join("")}</ul></section>` : ""}
+      <p class="hint" role="status">${M.l.rules ? "Préparez-vous, ça commence…" : "Préparez-vous, la musique arrive…"}</p>
       <div class="mp-board" id="mp-board">${mpBoardHtml()}</div>`;
     bindQuit(); return;
   }
@@ -38797,17 +38998,19 @@ function mpRender() {
     const ranked = pl.slice().sort((a, b) => (M.round[b.id] || 0) - (M.round[a.id] || 0) || (M.scores[b.id] || 0) - (M.scores[a.id] || 0));
     let prev = null, rank = 0;
     const rows = ranked.map((p, i) => { const v = M.round[p.id] || 0; if (v !== prev) { rank = i + 1; prev = v; } return { p, rank, v }; });
-    const order = M.th ? playOrder(M.th) : [], nextL = order[order.indexOf(M.l) + 1];
+    const order = M.th ? playOrder(M.th) : [], ot = otOn(), nextL = ot ? order.find(x => x !== M.l) : order[order.indexOf(M.l) + 1];
+    const tie = ot && rows[1] && rows[0].v > 0 && rows[1].v === rows[0].v;
     $app.innerHTML = `${top(`Partie ${esc(M.code)}`)}
       <header class="verdict-head"><p class="eyebrow">${M.th ? `${M.th.name} · ${M.l.name}` : "Manche terminée"}</p>
-        <h1 tabindex="-1" id="verdict">${rows[0] && rows[0].v > 0 ? `${esc(rows[0].p.name)} gagne la manche !` : "Manche terminée"}</h1></header>
+        <h1 tabindex="-1" id="verdict">${tie ? "Égalité !" : rows[0] && rows[0].v > 0 ? `${esc(rows[0].p.name)} gagne la manche !` : "Manche terminée"}</h1>
+        ${ot && M.know && M.know.n ? `<p class="tag">Vous vous connaissez à <strong>${Math.round(100 * M.know.ok / M.know.n)} %</strong> : ${M.know.ok} bonne${M.know.ok > 1 ? "s" : ""} intuition${M.know.ok > 1 ? "s" : ""} sur ${M.know.n}.</p>` : ""}</header>
       <ol class="mp-rank">${rows.map(r => `<li class="${r.rank === 1 && r.v > 0 ? "first" : ""} ${r.p.id === M.me.id ? "me" : ""}">
         <span class="pos mono">${r.rank}</span><span class="av">${avSvg(r.p.av)}</span><span class="nm">${esc(r.p.name)}</span>
         <span class="val mono">${fmtPts(r.v)} pt${r.v > 1 ? "s" : ""}</span><span class="tot mono">Total ${fmtPts(M.scores[r.p.id] || 0)}</span></li>`).join("")}</ol>
-      ${isHost ? `${M.th && M.th.pun ? "" : `<section class="answer-mode" aria-label="Mode de réponse">${modeSeg(M.mode)}</section>`}
+      ${isHost ? `${ot || (M.th && M.th.pun) ? "" : `<section class="answer-mode" aria-label="Mode de réponse">${modeSeg(M.mode)}</section>`}
       <div class="actions">
-        ${nextL ? `<button class="btn primary" id="mp-nextset">Manche suivante : ${esc(nextL.name)} →</button>` : ""}
-        <button class="btn ${nextL ? "" : "primary"}" id="mp-again">${M.th && M.th.pun ? "Rejouer" : "Rejouer ce set"}</button>
+        ${nextL ? `<button class="btn primary" id="mp-nextset">${ot ? "Autre jeu" : "Manche suivante"} : ${esc(nextL.name)} →</button>` : ""}
+        <button class="btn ${nextL ? "" : "primary"}" id="mp-again">${ot || (M.th && M.th.pun) ? "Rejouer" : "Rejouer ce set"}</button>
         <button class="btn" id="mp-room">Changer de salle</button></div>`
       : `<p class="hint" role="status">L'hôte va lancer la manche suivante…</p>`}`;
     bindQuit();
@@ -38821,8 +39024,150 @@ function mpRender() {
     return;
   }
   if (M.view === "pun") return M.pun && punRender();
-  if (M.view === "q") return mpRenderQ();
+  if (M.view === "q") return otOn() ? otRenderQ() : mpRenderQ();
 }
+/* ===================== Autres jeux : règles et affichage =====================
+   Contrairement aux autres salles, tout le monde répond, puis la réponse s'affiche. L'hôte compte les points. */
+const OT_SECS = { moi: 30, defi: 15 };
+const otOn = () => !!(M && M.th && M.th.mpOnly);
+const otGame = () => M.l.game;
+/* Tirage : « On se connaît ? » donne le même nombre de tours à chacun (10 questions environ) ; le Défi prend 2 questions par catégorie. */
+function otDraw(th, l) {
+  const seen = new Set(loadSeen()[th.id + "-" + l.id] || []);
+  const take = (list, n) => { const fresh = shuffle(list.filter(t => !seen.has(tkey(t)))), old = shuffle(list.filter(t => seen.has(tkey(t)))); return [...fresh, ...old].slice(0, n); };
+  if (l.game === "defi") return shuffle(DEFI_CATS.flatMap(c => take(c.tracks, 2)));
+  const n = mpPlayers().length, total = n * Math.max(1, Math.round(10 / n));
+  const cats = shuffle([...new Set(l.tracks.map(t => t.cat))]), per = Math.ceil(total / cats.length);
+  const byCat = cats.map(c => take(l.tracks.filter(t => t.cat === c), per));
+  return Array.from({ length: per }, (_, i) => byCat.map(b => b[i])).flat().slice(0, total);
+}
+/* Qui répond pour lui : le joueur présent qui l'a fait le moins souvent (arrivées et départs compris). */
+function otSubject(qi) {
+  if (!otOn() || otGame() !== "moi") return {};
+  if (qi === 0 || !M.turns) M.turns = {};
+  const p = mpPlayers().sort((a, b) => (M.turns[a.id] || 0) - (M.turns[b.id] || 0))[0];
+  M.turns[p.id] = (M.turns[p.id] || 0) + 1;
+  return { subj: { id: p.id, name: p.name, av: p.av } };
+}
+function otAnswer(i) {
+  const q = M.q; if (!q || q.phase !== "playing" || q.sent || q.cut.includes(i)) return;
+  q.picked = i; q.sent = true;
+  mpSend("ans", { qi: q.qi, i, hint: q.hint });
+  if (M && M.q === q && q.phase !== "revealed") mpRender();
+}
+function otHint() {
+  const q = M.q; if (!q || q.phase !== "playing" || q.sent || q.hint) return;
+  q.hint = true;
+  q.cut = shuffle(q.choices.map((c, i) => c.ok ? -1 : i).filter(i => i >= 0)).slice(0, 2);
+  say("Indice : deux mauvaises réponses en moins. La bonne réponse vaut maintenant 1 point."); mpRender();
+}
+function otOnAns(m) {
+  const q = M.q; if (!q || q.qi !== m.qi || q.phase === "revealed") return;
+  q.done.add(m.from);
+  const el = document.getElementById("ot-count"); if (el) el.textContent = otCount();
+  if (M.role !== "host") return;
+  if (!q.picks[m.from]) q.picks[m.from] = { i: Number.isInteger(m.i) ? m.i : -1, hint: !!m.hint };
+  otCheckAll();
+}
+const otExpected = () => { const q = M.q; return mpPlayers().filter(p => q.expect.has(p.id)); };
+const otCount = () => `${[...M.q.done].filter(id => M.peers[id]).length} / ${Math.max(otExpected().length, 1)} ont répondu`;
+/* L'hôte affiche la réponse dès que tous les joueurs présents au début de la question ont répondu. */
+function otCheckAll() {
+  const q = M.q; if (!q || M.role !== "host" || q.phase === "revealed") return;
+  const subjPassed = q.subj && q.picks[q.subj.id] && q.picks[q.subj.id].i < 0;
+  if (subjPassed || otExpected().every(p => q.picks[p.id])) otHostReveal(q.qi);
+}
+function otHostReveal(qi) {
+  const g = M.game, q = M.q; if (!g || !q || q.qi !== qi || g.revealed === qi) return;
+  g.revealed = qi; clearTimeout(M.qTimer);
+  const right = q.subj ? (q.picks[q.subj.id] || { i: -1 }).i : q.choices.findIndex(c => c.ok);
+  const picks = {};
+  Object.entries(q.picks).forEach(([id, p]) => {
+    const self = !!q.subj && id === q.subj.id, ok = !self && right >= 0 && p.i === right;
+    const pts = !ok ? 0 : q.subj ? 1 : p.hint ? 1 : 2;
+    picks[id] = { ...p, pts };
+    if (pts) { M.scores[id] = (M.scores[id] || 0) + pts; M.round[id] = (M.round[id] || 0) + pts; }
+    if (q.subj && !self && right >= 0 && p.i >= 0) { M.know.n++; if (ok) M.know.ok++; }
+  });
+  mpSend("reveal", { qi, right, picks, scores: M.scores, round: M.round });
+}
+function otOnReveal(m) {
+  const q = M.q;
+  M.scores = m.scores; M.round = m.round;
+  q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle();
+  say(otVerdict().text); mpRender();
+  const fb = document.getElementById("fb-h"); if (fb) { fb.focus({ preventScroll: true }); fb.closest(".feedback").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
+}
+function otVerdict() {
+  const q = M.q, r = q.rev, me = r.picks[M.me.id], pts = me ? me.pts : 0;
+  if (q.subj) {
+    const mine = q.subj.id === M.me.id;
+    if (r.right < 0) return { cls: "", text: mine ? "Tu n'as pas répondu" : `${q.subj.name} n'a pas répondu`, sub: "Question annulée, aucun point." };
+    if (mine) {
+      const others = Object.entries(r.picks).filter(([id]) => id !== M.me.id), ok = others.filter(([, p]) => p.pts).length;
+      return { cls: ok ? "ok" : "ko", text: !ok ? "Personne n'a deviné" : others.length === 1 ? "On te connaît bien !" : `${ok} sur ${others.length} ${ok > 1 ? "ont" : "a"} deviné`, sub: q.t.cat === "Souvenirs" ? "Maintenant, raconte !" : "" };
+    }
+    return pts ? { cls: "ok", text: "Bien vu, +1 point !", sub: "" } : { cls: "ko", text: me && me.i >= 0 ? "Raté !" : "Tu n'as pas répondu", sub: "" };
+  }
+  if (pts) return { cls: "ok", text: `Bien joué, +${pts} point${pts > 1 ? "s" : ""} !`, sub: me.hint ? "Avec l'indice : 1 point au lieu de 2." : "Sans indice : points doublés." };
+  return { cls: "ko", text: me && me.i >= 0 ? "Raté !" : "Pas de réponse", sub: "" };
+}
+function otRenderQ() {
+  const q = M.q, t = q.t, l = M.l, th = M.th, isHost = M.role === "host", moi = !!q.subj;
+  const live = q.phase === "playing", rev = q.phase === "revealed" ? q.rev : null, music = !q.quiz;
+  const mine = moi && q.subj.id === M.me.id, can = live && !q.sent;
+  const left = live ? Math.max(0, q.dur - (performance.now() - q.start) / 1000) : q.phase === "wait" ? q.dur : 0;
+  const timer = `<div class="timer"><div class="row"><span id="ot-count">${otCount()}</span><span class="clock mono" id="clock">00:${pad2(Math.ceil(left))}</span></div>
+      <div class="bar"><i id="bar" style="transform:scaleX(${left / q.dur})"></i></div></div>`;
+  const status = rev ? "" : q.phase === "wait" ? "Préparez-vous…" : q.sent ? (q.picked == null ? "Tu as passé. On attend les autres…" : "C'est noté ! On attend les autres…") : q.phase === "timeup" ? "Temps écoulé…" : "";
+  const cat = moi ? t.cat : (DEFI_CAT.get(t) || {}).name || "";
+  const who = moi ? `<p class="ot-who"><span class="av">${avSvg(q.subj.av)}</span><span>${mine ? "<strong>À toi !</strong> Réponds pour toi, les autres devinent." : `Que répond <strong>${esc(q.subj.name)}</strong> ?`}</span></p>` : "";
+  const v = rev ? otVerdict() : null;
+  const pickers = i => rev ? mpPlayers().filter(p => rev.picks[p.id] && rev.picks[p.id].i === i && !(moi && p.id === q.subj.id)) : [];
+  $app.innerHTML = `
+    <div class="topbar"><button class="back" id="mp-quit">← Quitter</button><div class="top-r">${music ? otMuteBtn() : ""}${gearHtml("mp")}</div></div>
+    <div class="mp-board" id="mp-board" aria-label="Scores">${mpBoardHtml()}</div>
+    <div class="level-title"><span class="eyebrow">${th.name} · Question ${q.qi + 1} sur ${M.order.length}</span><h2>${l.name}</h2></div>
+    ${music ? `<section class="stage" aria-label="Platine"><div class="deck"><div class="disc ${live || rev ? "spinning" : ""}">${vinyl(l.color)}</div><div class="arm ${live || rev ? "down" : ""}">${ARM}</div></div>
+      <div class="controls"><div><span class="eyebrow">${cat}</span><h3 class="ot-q" id="qq">Quel est ce morceau ?</h3></div>${timer}${q.blocked ? `<button class="btn primary" id="mp-unblock">Toucher pour activer le son</button>` : ""}</div></section>`
+    : `<section class="quiz-card" aria-labelledby="qq">${who}<span class="eyebrow">${cat}</span><h3 id="qq">${t.q}</h3>
+      ${t.map ? mapFig(t, !!rev) : ""}<div class="qbar">${timer}</div></section>`}
+    ${status ? `<p class="hint" role="status">${status}</p>` : ""}
+    <ol class="choices ${q.phase === "wait" ? "locked" : ""}" aria-labelledby="qq">
+      ${q.choices.map((c, i) => {
+        const cut = !rev && q.cut.includes(i), ps = pickers(i);
+        const cls = rev && i === rev.right ? "is-ok" : rev && q.picked === i ? "is-ko" : !rev && q.picked === i ? "is-pick" : cut ? "is-cut" : "";
+        return `<li><button class="choice ${cls}" data-i="${i}" ${q.picked === i ? `aria-pressed="true"` : ""} ${can && !cut ? "" : "disabled"}><span class="k">${i + 1}</span><span class="t"><span class="title">${c.title}</span>${c.artist ? `<span class="artist">${c.artist}</span>` : ""}
+          ${ps.length ? `<span class="ot-picks"><span class="sr">Choisi par ${ps.map(p => esc(p.name)).join(", ")}</span>${ps.map(p => `<span class="av" title="${esc(p.name)}">${avSvg(p.av)}</span>`).join("")}</span>` : ""}</span></button></li>`;
+      }).join("")}</ol>
+    ${rev ? "" : `<div class="skip-row ot-row">
+      ${!moi && can ? `<button type="button" class="btn skip" id="ot-hint" ${q.hint ? "disabled" : ""}>${q.hint ? "Indice utilisé · 1 point" : "Indice (−1 point)"}</button>` : ""}
+      ${can ? `<button type="button" class="btn skip" id="ot-pass">Je passe</button>` : ""}
+      ${isHost ? `<button type="button" class="btn skip" id="mp-skip">Suivant →</button>` : ""}</div>`}
+    ${rev ? `<section class="feedback ${v.cls}">
+      <h3 tabindex="-1" id="fb-h">${esc(v.text)}</h3>
+      ${moi && rev.right >= 0 ? `<p class="mp-winner"><span class="av">${avSvg(q.subj.av)}</span><span>${esc(q.subj.name)} : « ${q.choices[rev.right].title} »</span></p>` : ""}
+      ${v.sub ? `<p class="pts">${v.sub}</p>` : ""}
+      ${moi ? "" : q.quiz ? `<p class="answer">${t.answer}</p>` : `<div class="reveal">${q.clip && q.clip.cover ? `<img src="${q.clip.cover}" alt="" width="72" height="72">` : ""}
+        <div class="reveal-t"><p class="answer">${t.title} <span>· ${t.artist}${t.year ? ` · ${t.year}` : ""}</span></p></div></div>`}
+      ${t.fact ? `<p class="fact">${t.fact}</p>` : ""}
+      ${t.src ? `<p class="src">Source : <a href="https://opentdb.com" target="_blank" rel="noopener">${t.src}</a> · CC BY-SA 4.0, traduit de l'anglais</p>` : ""}
+      ${isHost ? `<button class="next" id="next">${q.qi + 1 < M.order.length ? "Question suivante →" : "Voir le classement →"}</button>` : `<p class="mode-line" role="status">L'hôte passe à la suite…</p>`}
+    </section>` : ""}`;
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.addEventListener("click", f); };
+  on("mp-quit", () => mpLeave());
+  on("mp-mute", () => { M.muted = !M.muted; mpApplyMute(); document.getElementById("mp-mute").outerHTML = otMuteBtn(); mpRender(); });
+  on("mp-unblock", () => { unlockAudio(); q.blocked = false; if (q.clip) { const p = playClip(q.clip.url); if (p) p.catch(() => {}); mpApplyMute(); } mpRender(); });
+  $app.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => otAnswer(+b.dataset.i)));
+  on("ot-hint", otHint);
+  on("ot-pass", () => { if (q.phase !== "playing" || q.sent) return; q.sent = true; mpSend("ans", { qi: q.qi, i: -1, hint: q.hint }); if (M && M.q === q && q.phase !== "revealed") mpRender(); });
+  on("next", () => { unlockAudio(); mpHostNext(); });
+  on("mp-skip", () => { unlockAudio(); mpHostSkip(); });
+  bindGear("mp");
+  if (live) mpTick();
+}
+const otMuteBtn = () => `<button type="button" class="icon-btn" id="mp-mute" aria-pressed="${M.muted}" aria-label="${M.muted ? "Remettre le son" : "Couper le son"}">${SOUND_ICO(!M.muted)}<span>${M.muted ? "Son coupé" : "Son"}</span></button>`;
+
 function mpRenderQ() {
   const q = M.q, t = q.t, l = M.l, th = M.th, quiz = q.quiz, isHost = M.role === "host";
   const live = q.phase === "playing", rev = q.phase === "revealed" ? q.rev : null;
@@ -38900,7 +39245,7 @@ function mpRenderQ() {
   if (live) mpTick();
 }
 document.addEventListener("keydown", e => {
-  if (S.screen !== "mpgame" || !M || !M.q || M.mode === "saisie" || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (S.screen !== "mpgame" || !M || !M.q || (M.mode === "saisie" && !otOn()) || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   const n = parseInt(e.key, 10);
   if (n >= 1 && n <= 4) { e.preventDefault(); mpAnswerChoice(n - 1); }
@@ -38928,15 +39273,15 @@ function renderHome() {
         <button class="seg-b" id="m-multi" aria-pressed="false">Multijoueur</button>
         <button class="seg-b" id="m-games" aria-pressed="false">Parties en cours</button>
       </div>
-      <p class="mode-line">Tu joues seul et tes records sont gardés. En multijoueur, jusqu'à ${MP_MAX} joueurs, chacun sur son téléphone : le premier qui trouve marque le point. « Parties en cours » liste les parties ouvertes, qui expirent après 20 minutes.</p>
+      <p class="mode-line">Tu joues seul et tes records sont gardés. En multijoueur, jusqu'à ${MP_MAX} joueurs, chacun sur son téléphone : le premier qui trouve marque le point, et la salle « Autres jeux » s'ouvre. « Parties en cours » liste les parties ouvertes, qui expirent après 20 minutes.</p>
     </section>
     <section aria-labelledby="rooms-h" class="stack">
       <div class="section-head">
         <h2 id="rooms-h">Choisis ta salle</h2>
-        <span class="eyebrow">${THEMES.length} thèmes</span>
+        <span class="eyebrow">${SOLO_THEMES.length} thèmes</span>
       </div>
       <ul class="rooms">
-        ${THEMES.map(th => {
+        ${SOLO_THEMES.map(th => {
           const nTracks = th.levels.reduce((s, l) => s + l.tracks.length, 0);
           const played = th.levels.filter(l => best[bkey(th, l)]);
           const stars = played.reduce((s, l) => { const b = best[bkey(th, l)]; return s + starsFor(b.correct, b.total || 5); }, 0);
@@ -39150,7 +39495,7 @@ function newQuestion() {
    ne reviennent qu'une fois que toute la carte est passée. Le Mix joue les 20 manches de chaque niveau. */
 const SET_SIZE = 10, SEEN_KEY = "blindtest-seen";
 const fullSet = th => th.id === "mix"; // Le Mix joue toutes les manches du niveau (20)
-const tkey = t => t.kind === "quiz" ? "q|" + t.q : t.title + "|" + t.artist;
+const tkey = t => t.kind === "quiz" ? "q|" + t.q + (t.map ? "|" + t.answer : "") : t.title + "|" + t.artist;
 function loadSeen() { try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch (e) { return {}; } }
 function drawOrder(th, l) {
   if (fullSet(th) || l.tracks.length <= SET_SIZE) return shuffle(l.tracks);
@@ -39222,7 +39567,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "22/12/2026 à 11h15";
+const APP_VERSION = "22/12/2026 à 11h30";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
