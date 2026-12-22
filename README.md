@@ -8,6 +8,7 @@ Blind test musical en une page : un extrait de 30 secondes, quatre titres, vingt
 - **Mode Duo** : deux joueurs sur un même appareil, chacun son tour.
 - **Culture G** : 100 questions de culture générale d'[Open Trivia DB](https://opentdb.com), traduites en français (CC BY-SA 4.0), 3 niveaux, 10 questions par partie.
 - **Roi de la carte** : un pays surligné ou une ville épinglée sur la carte, trouve son nom ou sa capitale. 3 épreuves (pays, capitales, villes) de 3 niveaux chacune (270 questions). Fond de carte : [Natural Earth](https://www.naturalearthdata.com/) 1:50m, domaine public, via world-atlas ; il est dans `carte-monde.js` (chargé à la demande) et en SVG autonome dans `carte-monde.svg`.
+- **La Chute** : phrases à trou, en multijoueur à partir de 3 joueurs. Chacun pose une carte, puis tout le monde vote. 40 phrases et 160 réponses, dont 80 cartes traduites ou adaptées de Cards Against Humanity: Family Edition, via [JSON Against Humanity](https://github.com/crhallberg/json-against-humanity). Paquet sous licence CC BY-NC-SA 4.0 (usage non commercial).
 - **Rétro Club** : 3 niveaux (Facile, Moyen, Difficile) par décennie, des années 60 aux années 2000, dont 30 % de titres hispaniques.
 
 Les extraits viennent de l'API publique de Deezer, appelée directement en JSONP : aucun serveur n'est nécessaire. Les records sont gardés dans le navigateur (localStorage).

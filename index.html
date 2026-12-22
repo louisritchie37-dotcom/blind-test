@@ -472,6 +472,30 @@ p { margin: 0; }
   .room { flex-direction: row; align-items: flex-start; }
   .room-art { width: 64px; height: 64px; }
 }
+/* ——— La Chute ——— */
+.blank { display: inline-block; width: 4.5em; max-width: 60%; border-bottom: 3px solid var(--lvl); height: .9em; vertical-align: baseline; }
+.filled { color: var(--lvl); }
+.pcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pcard { width: 100%; height: 100%; min-height: 84px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 14px;
+  border: 3px solid transparent; border-radius: 14px; background: var(--cream); color: var(--night); font-weight: 700; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+.pcard.on { border-color: var(--lvl); box-shadow: 0 0 0 3px var(--night), 0 0 0 5px var(--lvl); }
+.pcard[disabled] { cursor: default; }
+.pcard[disabled]:not(.on) { opacity: .5; }
+.ptag { font-size: 12px; font-weight: 700; }
+.pun-act { position: sticky; bottom: 0; z-index: 5; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); }
+.pun-act .btn { width: 100%; min-height: 48px; }
+.pun-act .btn[disabled] { background: var(--velvet); color: var(--smoke); border-color: var(--line); cursor: default; }
+#pun-h { font-size: 26px; } #pun-h:focus { outline: none; }
+.pun-res { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pun-res li { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--velvet); border: 1px solid var(--line); }
+.pun-res li.first { border: 2px solid var(--lvl); }
+.pun-res li.first > p { font-family: var(--f-display); font-size: 21px; line-height: 1.25; }
+.pun-res .who { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.pun-res .av { width: 28px; height: 28px; } .pun-res .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pun-rules { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.pun-all summary { cursor: pointer; font-weight: 700; color: var(--lvl); min-height: 44px; display: flex; align-items: center; }
+.pun-all h3 { margin: 14px 0 6px; } .pun-all ul { margin: 0; padding-left: 20px; font-size: 15px; }
+.room[disabled] { opacity: .5; cursor: default; transform: none; }
 </style>
 </head>
 <body>
@@ -15772,6 +15796,12 @@ function stopClip() {
 
 /* ===================== Illustrations ===================== */
 const ART = {
+  punch: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
+    <g transform="rotate(-12 46 62)"><rect x="24" y="28" width="46" height="66" rx="7" fill="#0d0c14" stroke="#3a3150" stroke-width="2"/>
+      <rect x="32" y="40" width="30" height="4" rx="2" fill="#f3e6c8"/><rect x="32" y="50" width="20" height="4" rx="2" fill="#f3e6c8"/><rect x="32" y="66" width="30" height="4" rx="2" fill="${c}"/></g>
+    <g transform="rotate(12 78 64)"><rect x="54" y="30" width="46" height="66" rx="7" fill="#f3e6c8"/>
+      <path d="M64 54 q4 -6 8 0 M82 54 q4 -6 8 0" fill="none" stroke="#15131e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M63 64 H91 Q89 82 77 82 Q65 82 63 64 Z" fill="#15131e"/><path d="M69 77 Q77 70 85 77 Q82 82 77 82 Q72 82 69 77 Z" fill="${c}"/></g></svg>`,
   trumpet: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <g transform="rotate(-16 60 60)">
       <rect x="14" y="56" width="66" height="8" rx="4" fill="#e0b04f"/>
@@ -37582,6 +37612,106 @@ const CINE_DECADES = [[1980, "#f2b134"], [1990, "#e85fa8"], [2000, "#45b7c4"], [
       blurb: `${tracks.length} films sortis entre ${d} et ${d + 9}, 10 tirés par partie.` });
   });
 })();
+/* ===================== La Chute : phrases à trou =====================
+   ___ marque le trou. Toutes les réponses sont des groupes nominaux ou des infinitifs, et chaque phrase accepte les deux.
+   phrasesT / cardsT : traduites ou adaptées de « Cards Against Humanity: Family Edition » (CC BY-NC-SA 4.0),
+   via github.com/crhallberg/json-against-humanity. phrases / cards : écrites pour l'app. Paquet sous CC BY-NC-SA 4.0. */
+const CHUTE = {
+  phrasesT: [
+    "Les garçons ? Non. ___ ? Oui !",
+    "Votre attention, s'il vous plaît. Ici la directrice. Je rappelle ce qui est interdit dans les couloirs : ___. Merci.",
+    "ÇA SUFFIT ! Une seule chose menace cette famille : ___ !",
+    "Arrêtez de rire ! Ça n'a rien de drôle, ___.",
+    "Je n'ai jamais compris le métier de ma mère. Je crois que ça se résume à ça : ___.",
+    "J'ai inventé un nouveau sport : ___.",
+    "C'est ÉNORME. C'est TERRIFIANT. C'est ___ !",
+    "Les enfants, papa essaie un nouveau truc cette semaine. Ça s'appelle « ___ ».",
+    "Mesdames et messieurs, j'ai fait une découverte extraordinaire : ___.",
+    "Madame la Présidente, le temps presse. Il ne reste qu'une solution : ___.",
+    "Maman ? Viens me chercher. Ici, la seule animation de la soirée, c'est ___.",
+    "Mon livre préféré ? « ___, tome 1 ».",
+    "Merci d'avoir regardé ! Pour d'autres vidéos sur le thème « ___ », abonnez-vous.",
+    "Ça va être la meilleure soirée pyjama du monde. Dès que les parents dorment : ___ !",
+    "Je mets mon t-shirt préféré, celui où il est écrit « I ♥ ___ ».",
+    "Tu ne m'aimes pas, Samuel. Une seule chose compte pour toi : ___.",
+    "Qu'est-ce qui a eu raison du vieux Jacques ? ___.",
+    "Qu'est-ce qui va faire passer cette école au niveau supérieur ? ___."
+  ],
+  phrases: [
+    "« Mon fils n'a pas pu faire ses devoirs, à cause d'un imprévu : ___. Merci de l'excuser. »",
+    "Votre train est retardé. En cause : ___. Merci de votre compréhension.",
+    "Nouveauté à la cantine : ___, avec ou sans sauce.",
+    "Ordonnance du médecin : ___, trois fois par jour, au moment des repas.",
+    "Météo de demain : quelques nuages le matin, puis ___ en fin de journée.",
+    "Petite annonce : « ___. Très peu servi, à venir chercher sur place. »",
+    "Mon mot de passe ? Facile : ___, tout attaché.",
+    "L'ingrédient secret de la tarte de mamie : ___.",
+    "Au réveillon, tonton a encore lancé son sujet préféré : ___.",
+    "Cette année, ma lettre au Père Noël tient en une ligne : ___.",
+    "Nouvelle épreuve aux Jeux olympiques : ___.",
+    "Avis sur l'hôtel : « Une étoile. Seul point positif : ___. »",
+    "Sur mon profil de rencontre, j'ai tout misé sur ma passion : ___.",
+    "Réunion de copropriété. Premier point à l'ordre du jour : ___.",
+    "Les scientifiques sont formels : le secret du bonheur, c'est ___.",
+    "Ce que le chat a en tête toute la journée : ___.",
+    "Dans mille ans, les archéologues se demanderont pourquoi on aimait tant ___.",
+    "À la une du journal : « ___ : les Français sont inquiets. »",
+    "Prochainement au cinéma : « ___, le film ».",
+    "Mon secret de beauté ? Tous les soirs avant de dormir : ___.",
+    "Pour souder l'équipe, la direction a prévu une activité : ___.",
+    "Ma bonne résolution pour l'an prochain : ___."
+  ],
+  cardsT: [
+    "quatorze cheeseburgers, six grandes frites et un soda light", "un bébé avec une grosse moustache", "un grand dragon triste qui n'a pas d'amis",
+    "un trou noir", "un cow-boy mi-homme, mi-vache", "une montgolfière qui avance aux pets", "une centaine de singes qui hurlent",
+    "un serpent long, mais long", "un papa qui hurle au bord du terrain de foot", "un chat très en colère trouvé dehors", "un géant invisible",
+    "un hibou qui te déteste", "vomir dans un seau de pop-corn", "devenir plus grand et plus fort que papa", "être célèbre sur YouTube",
+    "soulever un cheval à la salle de sport", "envoyer mon prof de maths dans le Soleil", "faire exploser la Lune",
+    "construire un bunker dans le jardin de mes parents", "boire une lampe à lave", "me couvrir de ketchup et de moutarde parce que je suis un hot-dog",
+    "marcher en crabe jusqu'au placard à papier toilette", "pleurer dans les toilettes", "le rôti trop cuit de papa", "faire du karaté",
+    "tomber dans une fosse remplie de gaufres", "les chocolats interdits de papa", "flotter dans le vide de l'espace et du temps",
+    "oublier de mettre un slip", "me faire écraser par un piano", "prendre une gifle de poisson", "renifler les aisselles des gens",
+    "n'avoir aucun os", "avoir une tête énorme", "un pantalon gigantesque", "la mère de Kevin", "écraser une banane dans mon nombril",
+    "la nouvelle coupe de cheveux de maman", "presque tout un cheval", "mon père, qui est un morse", "ma copine, qui est dans une autre école",
+    "rien, absolument rien", "un long poil qui sort d'un grain de beauté", "uniquement des haricots", "jouer de la trompette pour le maire",
+    "foncer dans un mur en courant", "raser le dos de papa", "m'asseoir sur un gâteau", "me transformer lentement en fromage", "de la soupe",
+    "une magnifique pomme de terre", "cette grosse Lune stupide", "la pieuvre collée à mon visage", "l'odeur de papi", "cette chèvre, qui est mon amie",
+    "des triangles", "mettre mon cerveau dans le corps d'un tigre", "apprendre à un poulet à se battre", "essayer d'attraper ce fichu raton laveur",
+    "utiliser mes fesses comme micro-ondes", "un peu d'intimité, bon sang", "des lasers de l'espace"
+  ],
+  cards: [
+    "un pigeon beaucoup trop confiant", "le dernier yaourt du frigo", "une raclette en plein mois d'août", "le fromage oublié dans la voiture",
+    "danser la chenille tout seul", "une chaussette sans sa jumelle", "un tuto de quarante minutes pour ouvrir un bocal",
+    "répondre « vous aussi » au serveur qui dit bon appétit", "un groupe WhatsApp de 84 personnes", "un message vocal de sept minutes",
+    "faire semblant de s'y connaître en vin", "un canard qui a un plan", "applaudir à l'atterrissage", "mon double maléfique, en plus sympa",
+    "une trottinette électrique en pleine montée", "la voix du GPS quand elle est déçue", "un lama en costume trois pièces",
+    "manger des coquillettes à même la casserole", "la machine à café en panne", "un PowerPoint de 117 diapositives", "un petit orteil contre un coin de lit",
+    "chanter faux avec énormément d'assurance", "une sieste de quatre heures", "un clown au chômage", "les photos de vacances des voisins",
+    "un escargot qui a le permis", "parler aux plantes et attendre la réponse", "le bruit suspect de la machine à laver", "un slip sur la tête",
+    "relire mes vieux messages à voix haute", "un karaoké à huit heures du matin", "une armée de canards en plastique",
+    "se cacher derrière un rideau avec les pieds qui dépassent", "une imprimante qui sent la peur", "trois ratons laveurs dans un imperméable",
+    "une perruque de très mauvaise qualité", "envoyer le message à la mauvaise personne", "un marathon, mais assis", "une danse de la victoire beaucoup trop longue",
+    "la dernière part de pizza", "un concombre de mer timide", "une bataille de purée", "une moustache dessinée au feutre indélébile",
+    "l'accordéon de tonton Gérard", "faire la queue sans savoir pourquoi", "un poney dans l'ascenseur", "huit heures de flûte à bec",
+    "des claquettes avec des chaussettes", "un mime qui parle trop", "un fantôme qui a peur du noir", "faire le grand écart par accident",
+    "le rire gênant de mon patron", "une photo floue de mon pouce", "un hamster surdoué", "un sac rempli d'autres sacs",
+    "un nain de jardin qui change de place la nuit", "une discussion passionnée sur les ronds-points", "un vampire végétarien",
+    "rouvrir le frigo toutes les cinq minutes, au cas où", "un gilet tricoté par mamie", "rire à une blague que je n'ai pas comprise",
+    "la vengeance d'une huître", "un stage de poterie qui tourne mal", "éternuer en plein silence", "une baguette déjà à moitié mangée",
+    "un tatouage avec une faute d'orthographe", "un aspirateur qui se pose des questions", "dormir dans un déguisement de homard",
+    "une odeur dont personne ne veut parler", "une licorne en retard sur ses impôts", "cliquer sur « J'accepte » sans rien lire", "un buffet à volonté",
+    "un mariage entre deux cactus", "une vis en trop à la fin du montage", "un poisson rouge qui sait tout", "une doudoune en pleine canicule",
+    "un flan qui tremble sans raison", "une mouette voleuse de frites", "passer trois jours en peignoir", "un robot qui fait des câlins trop forts",
+    "un pull qui gratte", "négocier avec un enfant de trois ans", "un plan en douze étapes, dont onze siestes", "une fondue dans un jacuzzi",
+    "un perroquet qui répète tout", "marcher pieds nus sur une petite brique en plastique", "une réunion qui aurait pu être un mail",
+    "le dentier de papi dans un verre", "des spaghettis dans les poches", "un magicien qui a perdu son lapin", "imiter la baleine",
+    "un mot de passe écrit sur un post-it", "péter dans un ascenseur plein", "une glace tombée au premier coup de langue",
+    "un selfie avec un sanglier", "un slow avec un balai", "un cousin que personne n'a invité", "la belle-famille au complet"
+  ]
+};
+CHUTE.P = [...CHUTE.phrasesT, ...CHUTE.phrases];
+CHUTE.C = [...CHUTE.cardsT, ...CHUTE.cards];
+CHUTE.sig = `${CHUTE.P.length}-${CHUTE.C.length}-1`; // à changer quand le paquet change : les joueurs doivent avoir le même
 const THEMES = [
   { id: "jazz", name: "Jazz Club", eyebrow: "Swing, bebop & free", hero: "trumpet", color: "#e0b04f",
     tagline: "Cinq sets de difficulté croissante, de Benny Goodman à Albert Ayler, et des sets par style : manouche, salsa, bossa nova.",
@@ -37603,7 +37733,11 @@ const THEMES = [
     yearLabel: "", difficulty: false, chip: `3 niveaux · ${CULTURE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CULTURE },
   { id: "carte", name: "Roi de la carte", eyebrow: "Pays & villes du monde", hero: "pin", color: "#4fb38a",
     tagline: "Un pays surligné ou une ville épinglée sur la carte : trouve son nom ou sa capitale. Trois épreuves, pays, capitales et villes, de trois niveaux chacune.",
-    yearLabel: "", difficulty: false, chip: `3 épreuves · ${CARTE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CARTE }
+    yearLabel: "", difficulty: false, chip: `3 épreuves · ${CARTE.reduce((n, l) => n + l.tracks.length, 0)} questions`, levels: CARTE },
+  { id: "chute", name: "La Chute", eyebrow: "Phrases à trou · sans musique", hero: "punch", color: "#f08a4b", pun: true,
+    tagline: "Une phrase à trou, sept cartes en main : pose la réponse la plus drôle, puis votez pour la meilleure. À partir de 3 joueurs.",
+    yearLabel: "", difficulty: false, chip: `${CHUTE.P.length} phrases · ${CHUTE.C.length} réponses`,
+    levels: [{ id: 1, name: "Entre amis", color: "#f08a4b", instrument: "punch", tracks: [] }] }
 ].filter(th => th.levels.length);
 THEMES.forEach(th => th.levels.forEach(l => l.tracks.forEach(t => { if (t.kind !== "quiz") t.q = `${t.artist.split(" & ")[0]} ${t.title}`; })));
 const PCOLORS = ["#e0b04f", "#5fc4d6"]; // couleur de chaque joueur en Duo
@@ -38074,12 +38208,12 @@ function mpExpire() {
   M.expired = true;
   try { M.net && M.net.send({ type: "end", from: M.me.id, reason: "expired" }); } catch (e) {}
   lobbyUnpublish(); try { M.net && M.net.leave(); } catch (e) {} M.net = null;
-  clearTimeout(M.qTimer); cancelAnimationFrame(M.raf); micCancel(); mpStopAudio();
+  clearTimeout(M.qTimer); cancelAnimationFrame(M.raf); micCancel(); mpStopAudio(); punStop();
   M.view = "msg"; M.err = "La partie a expiré : une partie dure 20 minutes au plus."; mpRender();
 }
 function mpLeave(silent) {
   if (!M) return;
-  clearInterval(M.hostTimer); clearTimeout(M.qTimer); clearTimeout(M.expT); cancelAnimationFrame(M.raf); micCancel(); lobbyUnpublish();
+  clearInterval(M.hostTimer); clearTimeout(M.qTimer); clearTimeout(M.expT); cancelAnimationFrame(M.raf); micCancel(); lobbyUnpublish(); punStop();
   if (M.role === "host" && M.net) try { M.net.send({ type: "end", from: M.me.id }); } catch (e) {}
   try { M.net && M.net.leave(); } catch (e) {}
   stopCrackle(); stopClip(); players.forEach(a => { a.muted = false; });
@@ -38106,7 +38240,8 @@ function mpOnPresence(p) {
     const guests = Object.values(p).filter(x => !x.host).sort((a, b) => a.t - b.t);
     guests.slice(M.cap - 1).forEach(g => { try { M.net.send({ type: "full", from: M.me.id, to: g.id }); } catch (e) {} });
     // un nouvel arrivant en cours de partie reçoit l'état
-    if (M.game) try { M.net.send({ type: "state", from: M.me.id, game: M.game, scores: M.scores, round: M.round, mode: M.mode, view: M.view }); } catch (e) {}
+    if (M.pg) { punSync(); punCheck(); }
+    else if (M.game && !M.game.pun) try { M.net.send({ type: "state", from: M.me.id, game: M.game, scores: M.scores, round: M.round, mode: M.mode, view: M.view }); } catch (e) {}
   }
   if (M.view === "bg") {
     const others = Object.values(p).filter(x => x.id !== M.me.id);
@@ -38129,16 +38264,18 @@ function mpOnMsg(m) {
   if (!M || !m) return;
   if (m.to && m.to !== M.me.id) return;
   switch (m.type) {
+    case "pun": punOnState(m); break;
+    case "punplay": case "punvote": if (M.role === "host") punHostMsg(m); break;
     case "full": M.view = "msg"; M.err = "La partie est complète."; try { M.net.leave(); } catch (e) {} M.net = null; mpRender(); break;
-    case "end": if (M.role === "guest") { M.view = "msg"; M.err = m.reason === "expired" ? "La partie a expiré : une partie dure 20 minutes au plus." : "L'hôte a terminé la partie."; mpStopAudio(); mpRender(); } break;
+    case "end": if (M.role === "guest") { M.view = "msg"; punStop(); M.err = m.reason === "expired" ? "La partie a expiré : une partie dure 20 minutes au plus." : "L'hôte a terminé la partie."; mpStopAudio(); mpRender(); } break;
     case "mode": M.mode = m.mode; if (M.game) M.game.mode = m.mode; if (["lobby", "rank", "q"].includes(M.view)) mpRender(); break;
-    case "lobby": M.game = null; M.q = null; mpStopAudio(); M.view = m.pick ? "pickwait" : "lobby"; mpRender(); break;
-    case "start": mpOnStart(m); break;
+    case "lobby": punStop(); M.game = null; M.q = null; mpStopAudio(); M.view = m.pick ? "pickwait" : "lobby"; mpRender(); break;
+    case "start": punStop(); mpOnStart(m); break;
     case "state": if (M.role === "guest" && !M.game && m.game) { M.scores = m.scores; M.round = m.round; M.mode = m.mode; mpOnStart(m.game, true); } break;
     case "q": mpOnQuestion(m.qi); break;
     case "ans": if (M.role === "host") mpHostAnswer(m); break;
     case "reveal": mpOnReveal(m); break;
-    case "rank": M.scores = m.scores; M.round = m.round; mpStopAudio(); M.view = "rank"; mpRender(); break;
+    case "rank": punStop(); M.scores = m.scores; M.round = m.round; mpStopAudio(); M.view = "rank"; mpRender(); break;
   }
 }
 function mpResolve(g) {
@@ -38352,12 +38489,206 @@ function bindGear(ctx) {
 }
 document.addEventListener("click", () => { if (!gearOpen) return; gearOpen = false; const m = document.getElementById("gear-menu"), g = document.getElementById("gear"); if (m) m.hidden = true; if (g) g.setAttribute("aria-expanded", "false"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && gearOpen) { gearOpen = false; const m = document.getElementById("gear-menu"), g = document.getElementById("gear"); if (m) m.hidden = true; if (g) { g.setAttribute("aria-expanded", "false"); g.focus(); } } });
+/* ===================== La Chute : déroulé =====================
+   Multijoueur uniquement. L'hôte tient la partie et diffuse tout l'état (message « pun ») à chaque changement et toutes
+   les 4 s : un joueur qui arrive en cours, ou dont le téléphone s'est réveillé, se recale tout seul.
+   Une manche : play (chacun pose une carte) → vote (anonyme, pas pour la sienne) → res (1 point par vote). */
+const PUN_MIN = 3, PUN_HAND = 7, PUN_ROUNDS = 8, PUN_PLAY = 60, PUN_VOTE = 40, PUN_SEEN = "blindtest-chute-vues";
+const nb = s => s.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+const upFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
+const cardTxt = c => nb(upFirst(CHUTE.C[c]));
+function punPhrase(p, c) {
+  const [a, b] = nb(CHUTE.P[p]).split("___");
+  if (c == null) return `${a}<span class="blank"><span class="sr">(à compléter)</span></span>${b}`;
+  const t = nb(CHUTE.C[c]);
+  return `${a}<span class="filled">${/(^|[«?!.]\s*)$/.test(a) ? upFirst(t) : t}</span>${b}`;
+}
+/* ---------- Page de la salle (hors partie) ---------- */
+function renderPunRoom(th) {
+  S.screen = "theme"; S.theme = th;
+  $app.style.setProperty("--lvl", th.color);
+  const nT = CHUTE.phrasesT.length + CHUTE.cardsT.length;
+  $app.innerHTML = `
+    <div class="topbar"><button class="back" id="back">← Salles</button><span class="eyebrow">${th.eyebrow}</span></div>
+    <header class="room-head"><div><p class="eyebrow">Blind Test</p><h1 class="room-title">${th.name}</h1><p class="tag">${th.tagline}</p></div>
+      <div class="room-art lg">${ART[th.hero](th.color)}</div></header>
+    <section class="stack" aria-labelledby="pr-h"><h2 id="pr-h">Comment on joue</h2>
+      <ol class="pun-rules">
+        <li>Une phrase à trou s'affiche. Tu as ${PUN_HAND} cartes : pose la plus drôle.</li>
+        <li>Les réponses s'affichent sans les noms. Vote pour ta préférée, mais pas pour la tienne.</li>
+        <li>Chaque vote reçu rapporte 1 point. La partie dure ${PUN_ROUNDS} phrases.</li>
+      </ol>
+      <p class="mode-line">Il faut au moins ${PUN_MIN} joueurs, chacun sur son téléphone. Crée la partie, envoie le lien, puis choisis la salle « ${th.name} ».</p>
+      <div class="actions"><button class="btn primary" id="pun-new">Créer une partie →</button></div>
+    </section>
+    <section class="stack" aria-labelledby="pd-h"><h2 id="pd-h">Pour voir</h2>
+      <div class="quiz-card"><h3 id="pun-demo" aria-live="polite"></h3></div>
+      <div class="actions"><button class="btn" id="pun-draw">Autre tirage</button></div>
+    </section>
+    <details class="pun-all"><summary>Toutes les cartes (${CHUTE.P.length} phrases, ${CHUTE.C.length} réponses)</summary>
+      <h3>Phrases</h3><ul>${CHUTE.P.map((_, i) => `<li>${nb(CHUTE.P[i]).replace("___", "…")}</li>`).join("")}</ul>
+      <h3>Réponses</h3><ul>${CHUTE.C.map((_, i) => `<li>${cardTxt(i)}</li>`).join("")}</ul></details>
+    <p class="src">${nT} cartes sur ${CHUTE.P.length + CHUTE.C.length} sont traduites ou adaptées de Cards Against Humanity: Family Edition, via <a href="https://github.com/crhallberg/json-against-humanity" target="_blank" rel="noopener">JSON Against Humanity</a>. Paquet gratuit, sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. Sans lien avec l'éditeur.</p>`;
+  const rnd = n => Math.floor(Math.random() * n);
+  const draw = () => { document.getElementById("pun-demo").innerHTML = punPhrase(rnd(CHUTE.P.length), rnd(CHUTE.C.length)); };
+  draw();
+  document.getElementById("pun-draw").addEventListener("click", draw);
+  document.getElementById("back").addEventListener("click", renderHome);
+  document.getElementById("pun-new").addEventListener("click", renderMpSetup);
+  window.scrollTo({ top: 0 });
+}
+/* ---------- Côté hôte ---------- */
+function punStop() { if (!M) return; clearTimeout(M.pT); clearInterval(M.pHb); clearInterval(M.pTick); M.pg = null; M.pun = null; }
+function punHostStart(th) {
+  if (mpPlayers().length < PUN_MIN) { toast(`Il faut au moins ${PUN_MIN} joueurs.`); return; }
+  punStop(); mpStopAudio();
+  let seen = []; try { seen = JSON.parse(localStorage.getItem(PUN_SEEN)) || []; } catch (e) {}
+  let pool = CHUTE.P.map((_, i) => i).filter(i => !seen.includes(i));
+  if (pool.length < PUN_ROUNDS) { seen = []; pool = CHUTE.P.map((_, i) => i); }
+  const phrases = shuffle(pool).slice(0, PUN_ROUNDS);
+  try { localStorage.setItem(PUN_SEEN, JSON.stringify([...seen, ...phrases])); } catch (e) {}
+  M.round = {}; M.q = null; M.th = th; M.l = th.levels[0]; M.game = { pun: true, themeId: th.id };
+  M.pg = { r: -1, phrases, deck: shuffle(CHUTE.C.map((_, i) => i)), out: [], hands: {}, played: {}, votes: {}, order: [], names: {}, phase: "", end: 0 };
+  M.pHb = setInterval(punSync, 4000);
+  lobbyPublish(); punNext();
+}
+function punPhase(phase, secs) {
+  const g = M.pg; g.phase = phase; g.end = secs ? Date.now() + secs * 1000 : 0;
+  clearTimeout(M.pT);
+  if (secs) M.pT = setTimeout(() => { if (M && M.pg === g) (phase === "play" ? punToVote : punToRes)(); }, secs * 1000 + 700);
+  punSync();
+}
+function punSync() {
+  const g = M && M.pg; if (!g) return;
+  mpSend("pun", { st: { sig: CHUTE.sig, r: g.r, n: g.phrases.length, phase: g.phase, p: g.phrases[g.r], hands: g.hands, played: g.played, order: g.order, votes: g.votes, names: g.names },
+    left: g.end ? Math.max(0, (g.end - Date.now()) / 1000) : 0, scores: M.scores, round: M.round });
+}
+function punNext() {
+  const g = M.pg; if (!g) return;
+  const pl = mpPlayers();
+  if (g.r + 1 >= g.phrases.length || pl.length < 2) { const d = { scores: M.scores, round: M.round }; punStop(); mpSend("rank", d); return; }
+  g.r++;
+  for (const [id, c] of Object.entries(g.played)) { g.out.push(c); if (g.hands[id]) g.hands[id] = g.hands[id].filter(x => x !== c); }
+  const here = new Set(pl.map(p => p.id));
+  Object.keys(g.hands).forEach(id => { if (!here.has(id)) { g.out.push(...g.hands[id]); delete g.hands[id]; } });
+  pl.forEach(p => {
+    const h = g.hands[p.id] = g.hands[p.id] || []; g.names[p.id] = { name: p.name, av: p.av };
+    while (h.length < PUN_HAND) { if (!g.deck.length) { g.deck = shuffle(g.out); g.out = []; if (!g.deck.length) break; } h.push(g.deck.pop()); }
+  });
+  g.played = {}; g.votes = {}; g.order = [];
+  punPhase("play", PUN_PLAY);
+}
+function punToVote() {
+  const g = M.pg; if (!g || g.phase !== "play") return;
+  mpPlayers().forEach(p => { const h = g.hands[p.id]; if (h && h.length && !(p.id in g.played)) g.played[p.id] = h[Math.floor(Math.random() * h.length)]; });
+  g.order = shuffle(Object.keys(g.played));
+  if (g.order.length < 2) { g.phase = "vote"; punToRes(); } else punPhase("vote", PUN_VOTE);
+}
+function punToRes() {
+  const g = M.pg; if (!g || g.phase !== "vote") return;
+  Object.values(g.votes).forEach(id => { M.scores[id] = (M.scores[id] || 0) + 1; M.round[id] = (M.round[id] || 0) + 1; });
+  punPhase("res", 0);
+}
+/* Tout le monde a joué ou voté (les absents ne bloquent pas) : on avance. */
+function punCheck() {
+  const g = M && M.pg; if (!g) return;
+  const pl = mpPlayers(); if (!pl.length) return;
+  if (g.phase === "play" && pl.every(p => !g.hands[p.id] || p.id in g.played)) punToVote();
+  else if (g.phase === "vote" && pl.every(p => p.id in g.votes)) punToRes();
+}
+function punHostMsg(m) {
+  const g = M.pg; if (!g || m.r !== g.r || !M.peers[m.from]) return;
+  if (m.type === "punplay") { if (g.phase !== "play" || !(g.hands[m.from] || []).includes(m.c)) return; g.played[m.from] = m.c; }
+  else { if (g.phase !== "vote" || m.v === m.from || !g.order.includes(m.v)) return; g.votes[m.from] = m.v; }
+  punSync(); punCheck();
+}
+/* ---------- Côté joueurs ---------- */
+function punOnState(m) {
+  const st = m.st, th = THEMES.find(t => t.pun);
+  if (st.sig !== CHUTE.sig) { M.view = "msg"; M.err = "Ta version de l'app n'est pas la même que celle de l'hôte. Recharge la page, puis rouvre le lien."; mpRender(); return; }
+  const key = `${st.r}-${st.phase}`, sig = JSON.stringify([st, m.scores]), fresh = M.pKey !== key || M.view !== "pun";
+  M.scores = m.scores; M.round = m.round; M.pun = JSON.parse(JSON.stringify(st));
+  if (fresh) {
+    if (M.view !== "pun") { mpStopAudio(); M.q = null; M.th = th; M.l = th.levels[0]; if (!M.game || !M.game.pun) M.game = { pun: true, themeId: th.id }; }
+    M.view = "pun"; M.pKey = key; M.pSel = null; M.pSent = null;
+    M.pEnd = performance.now() + m.left * 1000;
+    clearInterval(M.pTick); if (st.phase !== "res") M.pTick = setInterval(punTick, 250);
+  } else if (M.pSent && M.role !== "host") { // envoi perdu : on renvoie
+    const done = st.phase === "play" ? st.played : st.votes;
+    if (!(M.me.id in done)) mpSend(M.pSent.type, M.pSent.data);
+  }
+  if (!fresh && M.pSig === sig) return;
+  M.pSig = sig; punRender();
+  if (fresh) {
+    window.scrollTo({ top: 0 });
+    const h = document.getElementById("pun-h"); if (h) h.focus({ preventScroll: true });
+    say({ play: "Nouvelle phrase. Choisis ta carte.", vote: "Vote pour ta réponse préférée.", res: "Résultat du vote." }[st.phase]);
+  }
+}
+function punTick() {
+  if (!M || M.view !== "pun" || !M.pun) return;
+  const tot = M.pun.phase === "play" ? PUN_PLAY : PUN_VOTE, left = Math.max(0, (M.pEnd - performance.now()) / 1000);
+  const c = document.getElementById("clock"), b = document.getElementById("bar"), s = Math.ceil(left);
+  if (c) c.textContent = `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+  if (b) b.style.transform = `scaleX(${Math.min(1, left / tot)})`;
+}
+function punRender() {
+  $app.style.setProperty("--lvl", M.l.color);
+  const st = M.pun, me = M.me.id, play = st.phase === "play", vote = st.phase === "vote", isHost = M.role === "host";
+  const pl = mpPlayers(), hand = st.hands[me] || [], mine = st.played[me];
+  const done = play ? mine != null : vote ? me in st.votes : true, sent = done || !!M.pSent;
+  const act = document.activeElement, keep = act && act.dataset ? act.dataset.c : null;
+  const shown = play ? (mine != null ? mine : M.pSel) : vote ? st.played[st.votes[me] || M.pSel] : null;
+  const card = (c, key, o = {}) => `<li><button type="button" class="pcard ${o.on ? "on" : ""}" data-c="${key}" aria-pressed="${!!o.on}" ${o.off ? "disabled" : ""}>${cardTxt(c)}${o.tag ? `<span class="ptag">${o.tag}</span>` : ""}</button></li>`;
+  let body = "", title = "";
+  if (play) {
+    title = !hand.length ? "Tu joues à la prochaine phrase" : sent ? "Carte posée" : "Choisis ta carte";
+    const n = Object.keys(st.played).length, tot = pl.filter(p => st.hands[p.id]).length;
+    body = hand.length ? `<ul class="pcards">${hand.map(c => card(c, c, { on: c === (mine != null ? mine : M.pSel), off: sent })).join("")}</ul>` : "";
+    body += sent || !hand.length ? `<p class="hint" role="status">${Math.min(n, tot)} carte${n > 1 ? "s" : ""} posée${n > 1 ? "s" : ""} sur ${tot}. On attend les autres…</p>`
+      : `<div class="pun-act"><button class="btn primary" id="pun-go" ${M.pSel == null ? "disabled" : ""}>Poser cette carte</button></div>`;
+  } else if (vote) {
+    title = sent ? "Vote enregistré" : "Vote pour la meilleure";
+    const pick = st.votes[me] || M.pSel, n = Object.keys(st.votes).length;
+    body = `<ul class="pcards">${st.order.map(id => card(st.played[id], id, { on: id === pick, off: sent || id === me, tag: id === me ? "Ta carte" : "" })).join("")}</ul>`;
+    body += sent ? `<p class="hint" role="status">${n} vote${n > 1 ? "s" : ""} sur ${pl.length}. On attend les autres…</p>`
+      : `<div class="pun-act"><button class="btn primary" id="pun-go" ${M.pSel == null ? "disabled" : ""}>Voter pour cette carte</button></div>`;
+  } else {
+    const cnt = {}; Object.values(st.votes).forEach(id => { cnt[id] = (cnt[id] || 0) + 1; });
+    const rows = st.order.slice().sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0)), top = cnt[rows[0]] || 0;
+    const win = top ? rows.filter(id => cnt[id] === top) : [], nm = id => id === me ? "Toi" : esc((st.names[id] || {}).name || "Joueur parti");
+    title = !top ? "Aucun vote cette fois" : win.length > 1 ? "Égalité !" : win[0] === me ? "Tu fais rire tout le monde !" : `${nm(win[0])} remporte la phrase !`;
+    body = `<ol class="pun-res">${rows.map(id => `<li class="${win.includes(id) ? "first" : ""}"><p>${punPhrase(st.p, st.played[id])}</p>
+        <div class="who"><span class="av">${avSvg((st.names[id] || {}).av)}</span><span class="nm">${nm(id)}</span><span class="val mono">${cnt[id] ? `+${cnt[id]} pt${cnt[id] > 1 ? "s" : ""}` : "0 pt"}</span></div></li>`).join("")}</ol>
+      ${isHost ? `<div class="pun-act"><button class="btn primary" id="pun-next">${st.r + 1 < st.n ? "Phrase suivante →" : "Voir le classement →"}</button></div>`
+        : `<p class="hint" role="status">L'hôte passe à la suite…</p>`}`;
+  }
+  $app.innerHTML = `
+    <div class="topbar"><button class="back" id="mp-quit">← Quitter</button><span class="eyebrow">${M.th.name} · Phrase ${st.r + 1} sur ${st.n}</span></div>
+    <div class="mp-board" id="mp-board" aria-label="Scores">${mpBoardHtml()}</div>
+    ${st.phase === "res" ? "" : `<section class="quiz-card" aria-label="Phrase à compléter"><h3>${punPhrase(st.p, shown)}</h3>
+      <div class="timer"><div class="row"><span>Temps restant</span><span class="clock mono" id="clock"></span></div><div class="bar"><i id="bar"></i></div></div></section>`}
+    <section class="stack"><h2 tabindex="-1" id="pun-h">${title}</h2>${body}</section>`;
+  punTick();
+  document.getElementById("mp-quit").addEventListener("click", () => mpLeave());
+  $app.querySelectorAll(".pcard:not([disabled])").forEach(b => b.addEventListener("click", () => { M.pSel = play ? +b.dataset.c : b.dataset.c; punRender(); }));
+  const go = document.getElementById("pun-go");
+  if (go) go.addEventListener("click", () => {
+    if (M.pSel == null || M.pSent) return;
+    M.pSent = play ? { type: "punplay", data: { r: st.r, c: M.pSel } } : { type: "punvote", data: { r: st.r, v: M.pSel } };
+    const s = M.pSent; mpSend(s.type, s.data);
+    if (M && M.pSent === s) punRender();
+  });
+  const nx = document.getElementById("pun-next"); if (nx) nx.addEventListener("click", punNext);
+  if (keep != null) { const f = [...$app.querySelectorAll(".pcard")].find(b => b.dataset.c === keep); if (f && !f.disabled) f.focus({ preventScroll: true }); }
+}
 function mpHostNext() {
   const qi = M.q ? M.q.qi : -1;
   if (qi + 1 < M.order.length) { M.game.revealed = -1; mpSend("q", { qi: qi + 1 }); }
   else mpSend("rank", { scores: M.scores, round: M.round });
 }
 function mpHostStart(th, l) {
+  if (th.pun) return punHostStart(th);
   const order = drawOrder(th, l); markSeen(th, l, order);
   const game = { themeId: th.id, levelId: l.id, keys: order.map(tkey), orders: order.map(() => shuffle([0, 1, 2, 3])), mode: M.mode, revealed: -1 };
   mpSend("start", game);
@@ -38448,10 +38779,10 @@ function mpRender() {
       <section class="stack" aria-labelledby="pick-h">
         <div class="section-head"><h2 id="pick-h">${th ? th.name : "Choisis la salle"}</h2><span class="eyebrow">${pl.length} joueurs</span></div>
         ${th ? groupsOf(th).map(g => `<h3 class="mp-group">${g.title}</h3><ul class="mp-sets">${g.levels.map(l => `<li><button class="btn mp-set" style="--lvl:${l.color}" data-level="${l.id}">${l.tier ? TIER_NAMES[l.tier] : l.name}</button></li>`).join("")}</ul>`).join("")
-          : `<ul class="rooms">${THEMES.map(t => `<li><button class="room" style="--lvl:${t.color}" data-theme="${t.id}"><span class="room-art">${ART[t.hero](t.color)}</span><span class="room-txt"><span class="num">${t.eyebrow}</span><h3>${t.name}</h3></span></button></li>`).join("")}</ul>`}
+          : `<ul class="rooms">${THEMES.map(t => `<li><button class="room" style="--lvl:${t.color}" data-theme="${t.id}" ${t.pun && pl.length < PUN_MIN ? "disabled" : ""}><span class="room-art">${ART[t.hero](t.color)}</span><span class="room-txt"><span class="num">${t.pun && pl.length < PUN_MIN ? `À partir de ${PUN_MIN} joueurs` : t.eyebrow}</span><h3>${t.name}</h3></span></button></li>`).join("")}</ul>`}
       </section>`;
     document.getElementById("mp-back").addEventListener("click", () => { if (th) { M.pickTheme = null; } else M.view = "lobby"; mpRender(); });
-    $app.querySelectorAll(".room").forEach(b => b.addEventListener("click", () => { M.pickTheme = THEMES.find(t => t.id === b.dataset.theme); mpRender(); window.scrollTo({ top: 0 }); }));
+    $app.querySelectorAll(".room").forEach(b => b.addEventListener("click", () => { const t = THEMES.find(t => t.id === b.dataset.theme); if (t.pun) { unlockAudio(); punHostStart(t); return; } M.pickTheme = t; mpRender(); window.scrollTo({ top: 0 }); }));
     $app.querySelectorAll(".mp-set").forEach(b => b.addEventListener("click", () => { unlockAudio(); mpHostStart(th, th.levels.find(l => l.id === +b.dataset.level)); }));
     return;
   }
@@ -38473,10 +38804,10 @@ function mpRender() {
       <ol class="mp-rank">${rows.map(r => `<li class="${r.rank === 1 && r.v > 0 ? "first" : ""} ${r.p.id === M.me.id ? "me" : ""}">
         <span class="pos mono">${r.rank}</span><span class="av">${avSvg(r.p.av)}</span><span class="nm">${esc(r.p.name)}</span>
         <span class="val mono">${fmtPts(r.v)} pt${r.v > 1 ? "s" : ""}</span><span class="tot mono">Total ${fmtPts(M.scores[r.p.id] || 0)}</span></li>`).join("")}</ol>
-      ${isHost ? `<section class="answer-mode" aria-label="Mode de réponse">${modeSeg(M.mode)}</section>
+      ${isHost ? `${M.th && M.th.pun ? "" : `<section class="answer-mode" aria-label="Mode de réponse">${modeSeg(M.mode)}</section>`}
       <div class="actions">
         ${nextL ? `<button class="btn primary" id="mp-nextset">Manche suivante : ${esc(nextL.name)} →</button>` : ""}
-        <button class="btn ${nextL ? "" : "primary"}" id="mp-again">Rejouer ce set</button>
+        <button class="btn ${nextL ? "" : "primary"}" id="mp-again">${M.th && M.th.pun ? "Rejouer" : "Rejouer ce set"}</button>
         <button class="btn" id="mp-room">Changer de salle</button></div>`
       : `<p class="hint" role="status">L'hôte va lancer la manche suivante…</p>`}`;
     bindQuit();
@@ -38489,6 +38820,7 @@ function mpRender() {
     document.getElementById("verdict").focus();
     return;
   }
+  if (M.view === "pun") return M.pun && punRender();
   if (M.view === "q") return mpRenderQ();
 }
 function mpRenderQ() {
@@ -38616,7 +38948,7 @@ function renderHome() {
               <span class="blurb">${th.tagline}</span>
               <span class="room-meta">
                 <span class="chip">${th.chip || `${th.levels.length} sets · ${nTracks} titres`}</span>
-                <span class="best mono">${played.length ? `★ ${stars} / ${th.levels.length * 3}` : "Pas encore joué"}</span>
+                <span class="best mono">${th.pun ? `${PUN_MIN} à ${MP_MAX} joueurs` : played.length ? `★ ${stars} / ${th.levels.length * 3}` : "Pas encore joué"}</span>
               </span>
             </span>
           </button></li>`;
@@ -38703,6 +39035,7 @@ function groupsOf(th) {
 const playOrder = th => groupsOf(th).flatMap(g => g.levels);
 const TIER_NAMES = ["", "Facile", "Moyen", "Difficile"];
 function renderTheme(th) {
+  if (th.pun) return renderPunRoom(th);
   S.screen = "theme"; S.theme = th;
   $app.style.setProperty("--lvl", th.color);
   const n = th.levels[0].tracks.length;
@@ -38889,7 +39222,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "12/12/2026 à 13h00";
+const APP_VERSION = "22/12/2026 à 11h15";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
