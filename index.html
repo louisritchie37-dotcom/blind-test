@@ -356,6 +356,14 @@ p { margin: 0; }
 .mp-group { margin: 8px 0 0; font-size: 17px; }
 .mp-sets { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .mp-set { border-color: var(--lvl); }
+.mp-res { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.mp-res li { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 12px; border: 1px solid var(--line); }
+.mp-res .av { width: 32px; height: 32px; flex: none; }
+.mp-res .nm { flex: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.mp-res small { display: block; font-size: 13px; font-weight: 400; color: var(--smoke); }
+.mp-res small b { color: var(--brass); }
+.mp-res .val { font-weight: 700; }
+.mp-res li.first { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 14%, var(--velvet)); }
 .mp-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .mp-rank li { display: grid; grid-template-columns: 32px 40px 1fr auto; grid-template-areas: "pos av nm val" "pos av tot tot"; align-items: center; column-gap: 12px;
   padding: 12px 16px; border-radius: 16px; background: var(--velvet); border: 1px solid var(--line); }
@@ -38081,16 +38089,16 @@ const GM_CATS = [GM_PAYS, GM_INGREDIENTS, GM_RECETTES, GM_EPICES];
 const AUTRES = [
   { id: 1, game: "moi", name: "On se connaît ?", instrument: "bubbles", color: "#e85fa8", tracks: CONNAIT,
     blurb: "Goûts, souvenirs, voyages, rêves : à tour de rôle, un joueur répond pour lui et les autres devinent son choix.",
-    rules: ["À chaque question, un joueur répond pour lui, en secret.", "Les autres devinent ce qu'il a choisi.", "1 point par bonne intuition. Tout le monde passe à son tour."] },
+    rules: ["À chaque question, un joueur répond pour lui, en secret.", "Les autres devinent ce qu'il a choisi.", "Plus tu devines vite, plus tu marques. Tout le monde passe à son tour."] },
   { id: 2, game: "defi", name: "Le Défi ultime", instrument: "trophy", color: "#f2b134", tracks: DEFI_CATS.flatMap(c => c.tracks),
     blurb: "10 questions mélangées : 2 de musique, 2 de cinéma et séries, 2 de culture générale, 2 de gastronomie, 2 de géographie ou de langues.",
-    rules: ["10 questions, 15 secondes chacune.", "Tout le monde peut marquer : 2 points sans indice, 1 point avec.", "L'indice retire deux mauvaises réponses."] },
+    rules: ["10 questions, 15 secondes chacune.", "Tout le monde peut marquer : 100 points, plus 5 par seconde restante. Le plus rapide gagne la manche.", "L'indice retire deux mauvaises réponses, mais divise les points par deux."] },
   { id: 3, game: "cine", name: "Ciné à l'aveugle", instrument: "blindcine", color: "#5fa8e8", tracks: AV_CATS.flat(),
     blurb: "Devine le film à partir d'une réplique culte, d'une scène racontée, de sa musique ou de trois indices.",
-    rules: ["12 films à trouver : 3 répliques, 3 scènes, 3 musiques et 3 films en trois indices.", "2 points par bonne réponse, 1 point avec le bouton Indice, qui retire deux mauvaises réponses.", "Films en trois indices : un indice toutes les 8 secondes. 3 points au premier, 2 au deuxième, 1 au troisième."] },
+    rules: ["12 films à trouver : 3 répliques, 3 scènes, 3 musiques et 3 films en trois indices.", "100 points par bonne réponse, plus 5 par seconde restante. Le bouton Indice retire deux mauvaises réponses, mais divise les points par deux.", "Films en trois indices : un indice toutes les 8 secondes. Plus tu trouves tôt, plus tu marques."] },
   { id: 4, game: "gastro", name: "Gastronomie du monde", instrument: "plate", color: "#73c98f", tracks: GM_CATS.flat(),
     blurb: "Le pays d'un plat, ses ingrédients, une recette à deviner ou une épice mystère.",
-    rules: ["12 questions : 3 plats du monde, 3 ingrédients, 3 recettes et 3 épices.", "20 secondes par question. Tout le monde peut marquer : 2 points sans indice, 1 point avec.", "L'indice retire deux mauvaises réponses."] }
+    rules: ["12 questions : 3 plats du monde, 3 ingrédients, 3 recettes et 3 épices.", "20 secondes par question. Tout le monde peut marquer : 100 points, plus 5 par seconde restante.", "L'indice retire deux mauvaises réponses, mais divise les points par deux."] }
 ];
 const THEMES = [
   { id: "jazz", name: "Jazz Club", eyebrow: "Swing, bebop & free", hero: "trumpet", color: "#e0b04f",
@@ -38355,14 +38363,16 @@ function renderDuoSetup() {
 /* ===================== Multijoueur (Supabase Realtime) =====================
    Chacun joue sur son appareil. L'hôte crée la partie et partage un lien ; les invités entrent un prénom
    et choisissent un avatar. L'hôte choisit la salle et le set, puis envoie chaque question : la musique
-   part chez tout le monde, le premier qui trouve gagne le point. Pas de pause, mais chacun peut couper son son.
+   part chez tout le monde, chacun répond et marque selon sa rapidité, le plus rapide gagne la manche. Pas de pause, mais chacun peut couper son son.
    Les messages passent par un canal Supabase Realtime (Broadcast + Presence), sans base de données.
    Sans configuration (ou avec ?local), un canal entre onglets du même navigateur sert aux tests. */
 const SB_URL = "https://wydafhopszhzhhcbfznj.supabase.co", SB_KEY = "sb_publishable_5eK9TMRcHDwBqf6LXRYokQ_gBeN9D8o";
 const MP_MAX = 10, MP_Q_DELAY = 900;
-/* Parties en cours : chaque hôte s'annonce sur un canal commun (Presence). Une partie expire 20 minutes
-   après sa création : elle disparaît de la liste et se termine pour tout le monde. */
-const MP_TTL = 20 * 60 * 1000, MP_LOBBY = "lobby";
+/* Parties en cours : chaque hôte s'annonce sur un canal commun (Presence). Une partie n'a pas de durée limite :
+   elle disparaît de la liste quand l'hôte la quitte ou ferme l'app. */
+const MP_LOBBY = "lobby";
+/* Points : les mêmes qu'en solo (100, plus 5 par seconde restante ; la moitié avec le titre seul ou un indice). */
+const mpPts = (left, half) => { const full = BASE_POINTS + Math.round(left) * BONUS_PER_SEC; return half ? Math.round(full / 2) : full; };
 const AVATARS = [
   { id: "trumpet", name: "Trompette", color: "#e0b04f" },
   { id: "guitar", name: "Guitare", color: "#e85fa8" },
@@ -38481,7 +38491,7 @@ function renderMpSetup() {
     <div class="topbar"><button class="back" id="back">← Accueil</button><span class="eyebrow">Multijoueur</span></div>
     <header class="room-head">
       <div><p class="eyebrow">Blind Test</p><h1 class="room-title">Multijoueur</h1>
-        <p class="tag">Chacun joue sur son téléphone. La musique part chez tout le monde : le premier qui trouve gagne le point.</p></div>
+        <p class="tag">Chacun joue sur son téléphone. La musique part chez tout le monde : plus tu trouves vite, plus tu marques, et le plus rapide gagne la manche.</p></div>
       <div class="room-art lg">${ART.headphones("#45b7c4")}</div>
     </header>
     <form class="duo-form" id="mp-form" novalidate>
@@ -38510,7 +38520,7 @@ function renderMpJoin(code) {
     <div class="topbar"><button class="back" id="back">← Accueil</button><span class="eyebrow">Partie ${esc(code)}</span></div>
     <header class="room-head">
       <div><p class="eyebrow">Invitation</p><h1 class="room-title">Rejoins la partie</h1>
-        <p class="tag">La musique part chez tout le monde en même temps : le premier qui trouve gagne le point. Garde le son de ton téléphone allumé.</p></div>
+        <p class="tag">La musique part chez tout le monde en même temps : plus tu trouves vite, plus tu marques, et le plus rapide gagne la manche. Garde le son de ton téléphone allumé.</p></div>
       <div class="room-art lg">${ART.headphones("#45b7c4")}</div>
     </header>
     <form class="duo-form" id="mp-form" novalidate>
@@ -38555,7 +38565,7 @@ function mpFormErr(id, msg) {
 async function mpEnter({ role, code, cap, name, av, bg }) {
   if (!bg) mpSaveMe({ name, av });
   if (M) mpLeave(true);
-  M = { role, code, cap: cap || MP_MAX, me: { id: mpId(), name, av }, peers: {}, scores: {}, round: {}, mode: MODE,
+  M = { role, code, cap: cap || MP_MAX, me: { id: mpId(), name, av }, peers: {}, scores: {}, round: {}, firsts: {}, mode: MODE,
     view: bg ? "bg" : "connecting", game: null, q: null, muted: false, hostSeen: Date.now(), manche: 0, err: "" };
   mpRender();
   const info = M.info = { id: M.me.id, name, av, host: role === "host", cap: M.cap, ver: APP_VERSION, t: Date.now() };
@@ -38567,7 +38577,7 @@ async function mpEnter({ role, code, cap, name, av, bg }) {
   }
   if (bg) return; // la partie solo continue ; elle passe en multijoueur quand quelqu'un arrive
   if (role === "guest") { M.view = "lobby"; mpRender(); M.hostTimer = setInterval(mpCheckHost, 2000); }
-  else { M.view = "lobby"; mpRender(); M.expT = setTimeout(mpExpire, MP_TTL); lobbyPublish(); }
+  else { M.view = "lobby"; mpRender(); lobbyPublish(); }
 }
 function lobbyInfo() {
   const th = M.th || (M.game && THEMES.find(t => t.id === M.game.themeId));
@@ -38575,29 +38585,21 @@ function lobbyInfo() {
     room: M.game && th ? th.name : "", ver: APP_VERSION };
 }
 async function lobbyPublish() {
-  if (!M || M.role !== "host" || M.view === "bg" || M.expired) return;
+  if (!M || M.role !== "host" || M.view === "bg") return;
   const mine = M;
   try {
     if (M.lobby) { M.lobby.track(lobbyInfo()); return; }
     if (M.lobbyP) return;
     M.lobbyP = mpNet(MP_LOBBY, lobbyInfo(), { msg() {}, presence() {} });
     const net = await M.lobbyP;
-    if (M !== mine || M.expired) { net.leave(); return; }
+    if (M !== mine) { net.leave(); return; }
     M.lobby = net; net.track(lobbyInfo());
   } catch (e) { if (M === mine) M.lobbyP = null; }
 }
 function lobbyUnpublish() { if (!M) return; const l = M.lobby, p = M.lobbyP; M.lobby = null; M.lobbyP = null; try { if (l) l.leave(); else if (p) p.then(n => n.leave()).catch(() => {}); } catch (e) {} }
-function mpExpire() {
-  if (!M || M.role !== "host") return;
-  M.expired = true;
-  try { M.net && M.net.send({ type: "end", from: M.me.id, reason: "expired" }); } catch (e) {}
-  lobbyUnpublish(); try { M.net && M.net.leave(); } catch (e) {} M.net = null;
-  clearTimeout(M.qTimer); cancelAnimationFrame(M.raf); micCancel(); mpStopAudio(); punStop();
-  M.view = "msg"; M.err = "La partie a expiré : une partie dure 20 minutes au plus."; mpRender();
-}
 function mpLeave(silent) {
   if (!M) return;
-  clearInterval(M.hostTimer); clearTimeout(M.qTimer); clearTimeout(M.expT); cancelAnimationFrame(M.raf); micCancel(); lobbyUnpublish(); punStop();
+  clearInterval(M.hostTimer); clearTimeout(M.qTimer); cancelAnimationFrame(M.raf); micCancel(); lobbyUnpublish(); punStop();
   if (M.role === "host" && M.net) try { M.net.send({ type: "end", from: M.me.id }); } catch (e) {}
   try { M.net && M.net.leave(); } catch (e) {}
   stopCrackle(); stopClip(); players.forEach(a => { a.muted = false; });
@@ -38625,7 +38627,7 @@ function mpOnPresence(p) {
     guests.slice(M.cap - 1).forEach(g => { try { M.net.send({ type: "full", from: M.me.id, to: g.id }); } catch (e) {} });
     // un nouvel arrivant en cours de partie reçoit l'état
     if (M.pg) { punSync(); punCheck(); }
-    else if (M.game && !M.game.pun) try { M.net.send({ type: "state", from: M.me.id, game: M.game, scores: M.scores, round: M.round, mode: M.mode, view: M.view }); } catch (e) {}
+    else if (M.game && !M.game.pun) try { M.net.send({ type: "state", from: M.me.id, game: M.game, scores: M.scores, round: M.round, firsts: M.firsts, mode: M.mode, view: M.view }); } catch (e) {}
   }
   if (M.view === "bg") {
     const others = Object.values(p).filter(x => x.id !== M.me.id);
@@ -38636,7 +38638,7 @@ function mpOnPresence(p) {
   }
   if (["lobby", "rank", "pick"].includes(M.view)) mpRender();
   else mpBoard();
-  if (M.view === "q" && otOn()) { const c = document.getElementById("ot-count"); if (c) c.textContent = otCount(); otCheckAll(); }
+  if (M.view === "q" && M.q) { const c = document.getElementById("ot-count"); if (c) c.textContent = otCount(); if (otOn()) otCheckAll(); else mpCheckAll(); }
 }
 function mpCheckHost() {
   if (!M || M.role !== "guest") return;
@@ -38652,15 +38654,15 @@ function mpOnMsg(m) {
     case "pun": punOnState(m); break;
     case "punplay": case "punvote": if (M.role === "host") punHostMsg(m); break;
     case "full": M.view = "msg"; M.err = "La partie est complète."; try { M.net.leave(); } catch (e) {} M.net = null; mpRender(); break;
-    case "end": if (M.role === "guest") { M.view = "msg"; punStop(); M.err = m.reason === "expired" ? "La partie a expiré : une partie dure 20 minutes au plus." : "L'hôte a terminé la partie."; mpStopAudio(); mpRender(); } break;
+    case "end": if (M.role === "guest") { M.view = "msg"; punStop(); M.err = "L'hôte a terminé la partie."; mpStopAudio(); mpRender(); } break;
     case "mode": M.mode = m.mode; if (M.game) M.game.mode = m.mode; if (["lobby", "rank", "q"].includes(M.view)) mpRender(); break;
     case "lobby": punStop(); M.game = null; M.q = null; mpStopAudio(); M.view = m.pick ? "pickwait" : "lobby"; mpRender(); break;
     case "start": punStop(); mpOnStart(m); break;
-    case "state": if (M.role === "guest" && !M.game && m.game) { M.scores = m.scores; M.round = m.round; M.mode = m.mode; mpOnStart(m.game, true); } break;
+    case "state": if (M.role === "guest" && !M.game && m.game) { M.scores = m.scores; M.round = m.round; M.firsts = m.firsts || {}; M.mode = m.mode; mpOnStart(m.game, true); } break;
     case "q": mpOnQuestion(m.qi, m.subj); break;
-    case "ans": if (otOn()) otOnAns(m); else if (M.role === "host") mpHostAnswer(m); break;
+    case "ans": if (otOn()) otOnAns(m); else mpOnAns(m); break;
     case "reveal": mpOnReveal(m); break;
-    case "rank": punStop(); M.scores = m.scores; M.round = m.round; M.know = m.know; mpStopAudio(); M.view = "rank"; mpRender(); break;
+    case "rank": punStop(); M.scores = m.scores; M.round = m.round; M.firsts = m.firsts || {}; M.know = m.know; mpStopAudio(); M.view = "rank"; mpRender(); break;
   }
 }
 function mpResolve(g) {
@@ -38674,7 +38676,7 @@ function mpOnStart(g, late) {
   if (!r) { M.view = "msg"; M.err = "Ta version de l'app n'est pas la même que celle de l'hôte. Recharge la page, puis rouvre le lien."; mpRender(); return; }
   M.game = g; M.th = r.th; M.l = r.l; M.order = r.order; M.mode = g.mode;
   if (M.role === "host") lobbyPublish();
-  if (!late) M.round = {};
+  if (!late) { M.round = {}; M.firsts = {}; }
   M.view = "starting"; M.q = null;
   M.order.forEach((t, i) => { if (i < 3) prefetch(t, i === 0); else prefetch(t); });
   mpRender();
@@ -38712,9 +38714,8 @@ function mpOnQuestion(qi, subj) {
     M.order[qi + 1] && prefetch(M.order[qi + 1], true);
     mpRender(); mpTick();
     if (M.role === "host") {
-      M.wrong = new Set();
       clearTimeout(M.qTimer);
-      M.qTimer = setTimeout(() => otOn() ? otHostReveal(qi) : mpHostReveal(qi, null), q.dur * 1000 + 1500);
+      M.qTimer = setTimeout(() => otOn() ? otHostReveal(qi) : mpHostReveal(qi), q.dur * 1000 + 1500);
     }
   }, MP_Q_DELAY);
 }
@@ -38732,11 +38733,19 @@ function mpTick() {
   };
   M.raf = requestAnimationFrame(step);
 }
+/* Temps restant, mesuré sur l'appareil du joueur : une connexion lente ne coûte pas de points. */
+const mpLeft = q => Math.min(q.dur, Math.max(0, q.dur - (performance.now() - q.start) / 1000));
+function mpGood(q, data = {}) {
+  const left = mpLeft(q);
+  q.sent = true; q.gain = mpPts(left, data.partial);
+  mpSend("ans", { qi: q.qi, ok: true, left, ...data });
+  if (M && M.q === q && q.phase !== "revealed") say(`Bonne réponse, ${q.gain} points. On attend les autres.`);
+}
 function mpAnswerChoice(i) {
   if (otOn()) return otAnswer(i);
   const q = M.q; if (!q || q.phase !== "playing" || q.locked || q.sent) return;
   q.picked = i;
-  if (q.choices[i].ok) { q.sent = true; mpSend("ans", { qi: q.qi, ok: true }); }
+  if (q.choices[i].ok) mpGood(q);
   else { q.locked = true; mpSend("ans", { qi: q.qi, ok: false }); say("Raté. Attends les autres."); }
   if (M && M.q === q && q.phase !== "revealed") mpRender();
 }
@@ -38751,8 +38760,8 @@ function mpAnswerTyped(v) {
   const q = M.q; if (!q || q.phase !== "playing" || q.sent) return;
   q.typed = v; if (!v.trim()) return;
   const t = q.t;
-  if (typedMatch(v, t)) { q.sent = true; mpSend("ans", { qi: q.qi, ok: true, typed: v }); }
-  else if (!q.quiz && titleMatch(v, t.title)) { q.sent = true; mpSend("ans", { qi: q.qi, ok: true, partial: true, typed: v }); }
+  if (typedMatch(v, t)) mpGood(q, { typed: v });
+  else if (!q.quiz && titleMatch(v, t.title)) mpGood(q, { partial: true, typed: v });
   else {
     q.msg = "Pas ça. Essaie encore.";
     const msg = document.getElementById("type-msg"), row = document.querySelector(".type-row"), inp = document.getElementById("type-in");
@@ -38763,39 +38772,71 @@ function mpAnswerTyped(v) {
   }
   if (M && M.q === q && q.phase !== "revealed") mpRender();
 }
-/* L'hôte arbitre : la première bonne réponse reçue gagne. */
-function mpHostAnswer(m) {
-  const g = M.game; if (!g || g.revealed === m.qi || !M.q || M.q.qi !== m.qi) return;
-  if (m.ok) return mpHostReveal(m.qi, m.from, !!m.partial, m.typed);
-  M.wrong.add(m.from);
-  const active = Object.keys(M.peers).length;
-  if (M.wrong.size >= active) mpHostReveal(m.qi, null);
+/* L'hôte note la réponse de chacun, puis affiche le résultat quand tous les joueurs ont répondu ou que le temps est écoulé. */
+function mpOnAns(m) {
+  const q = M.q; if (!q || q.qi !== m.qi || q.phase === "revealed") return;
+  q.done.add(m.from);
+  const el = document.getElementById("ot-count"); if (el) el.textContent = otCount();
+  if (M.role !== "host" || M.game.revealed === m.qi) return;
+  if (!q.picks[m.from]) q.picks[m.from] = { ok: !!m.ok, pass: !!m.pass, partial: !!m.partial, typed: String(m.typed || "").slice(0, 80), left: ansLeft(q, m) };
+  mpCheckAll();
 }
-function mpHostReveal(qi, winner, partial, typed) {
-  const g = M.game; if (!g || g.revealed === qi) return;
+const ansLeft = (q, m) => Number.isFinite(m.left) ? Math.min(q.dur, Math.max(0, m.left)) : mpLeft(q);
+function mpCheckAll() {
+  const q = M.q; if (!q || M.role !== "host" || q.phase !== "playing" && q.phase !== "timeup") return;
+  if (otExpected().every(p => q.picks[p.id])) mpHostReveal(q.qi);
+}
+/* Le plus rapide parmi les bonnes réponses gagne la manche. Le titre seul ne gagne que si personne n'a la réponse complète. */
+const mpBeats = (a, b) => !!a.partial === !!b.partial ? a.left > b.left : !a.partial;
+function mpFirst(picks) {
+  let first = null;
+  for (const [id, p] of Object.entries(picks)) if (p.pts && (!first || mpBeats(p, picks[first]))) first = id;
+  if (first) M.firsts[first] = (M.firsts[first] || 0) + 1;
+  return first;
+}
+function mpGive(id, pts) { if (pts) { M.scores[id] = (M.scores[id] || 0) + pts; M.round[id] = (M.round[id] || 0) + pts; } }
+function mpHostReveal(qi) {
+  const g = M.game, q = M.q; if (!g || !q || q.qi !== qi || g.revealed === qi) return;
   g.revealed = qi; clearTimeout(M.qTimer);
-  if (winner) { const pts = partial ? 0.5 : 1; M.scores[winner] = (M.scores[winner] || 0) + pts; M.round[winner] = (M.round[winner] || 0) + pts; }
-  const w = winner && M.peers[winner];
-  mpSend("reveal", { qi, winner, wname: w ? w.name : "", wav: w ? w.av : "", partial: !!partial, typed: typed || "", scores: M.scores, round: M.round });
+  const picks = {};
+  for (const [id, p] of Object.entries(q.picks)) { const pts = p.ok ? mpPts(p.left, p.partial) : 0; picks[id] = { ...p, pts }; mpGive(id, pts); }
+  mpSend("reveal", { qi, picks, first: mpFirst(picks), scores: M.scores, round: M.round, firsts: M.firsts });
+}
+/* Résultat de la manche, joueur par joueur, du plus rapide au plus lent. */
+const mpSecs = (q, p) => `${(q.dur - p.left).toFixed(1).replace(".", ",")} s`;
+function mpResList(q, rev, skip) {
+  const picks = rev.picks || {}, rows = mpPlayers().filter(p => p.id !== skip)
+    .map(p => ({ p, a: picks[p.id] })).sort((x, y) => (y.p.id === rev.first) - (x.p.id === rev.first) || (y.a ? y.a.pts : 0) - (x.a ? x.a.pts : 0));
+  return `<ol class="mp-res" aria-label="Points de la manche">${rows.map(({ p, a }) => {
+    const won = p.id === rev.first, good = a && a.pts;
+    const note = good ? `${mpSecs(q, a)}${a.partial ? " · titre seul" : a.hint ? " · avec l'indice" : ""}` : !a ? "Pas de réponse" : a.pass || a.i === -1 ? "A passé" : "Raté";
+    return `<li class="${won ? "first" : ""}"><span class="av">${avSvg(p.av)}</span><span class="nm">${esc(p.name)}${p.id === M.me.id ? " (toi)" : ""}<small>${note}${won ? " · <b>gagne la manche</b>" : ""}</small></span><span class="val mono">+${a ? a.pts : 0}</span></li>`; }).join("")}</ol>`;
+}
+function mpVerdict(rev) {
+  const me = (rev.picks || {})[M.me.id], many = mpPlayers().length > 1;
+  if (me && me.pts) return { cls: "ok", text: rev.first === M.me.id && many ? `Tu gagnes la manche, +${me.pts} points !` : `Bonne réponse, +${me.pts} points !` };
+  if (!rev.first) return { cls: "ko", text: "Personne n'a trouvé" };
+  return { cls: "ko", text: !me ? "Pas de réponse" : me.pass ? "Tu as passé" : "Raté !" };
 }
 function mpOnReveal(m) {
   const q = M.q; if (!q || q.qi !== m.qi) return;
   if (otOn()) return otOnReveal(m);
-  M.scores = m.scores; M.round = m.round;
-  q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle(); micCancel();
-  const mine = m.winner === M.me.id;
-  say(m.winner ? (mine ? (mpPlayers().length > 1 ? "Tu as trouvé le premier !" : "Bonne réponse !") : `${m.wname} a trouvé.`) + ` C'était ${q.quiz ? q.t.answer : answerName(q.t)}.` : `Personne n'a trouvé. C'était ${q.quiz ? q.t.answer : answerName(q.t)}.`);
+  M.scores = m.scores; M.round = m.round; M.firsts = m.firsts || {};
+  q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle(); micCancel(); clearTimeout(M.titleT);
+  const w = m.first && m.first !== M.me.id && M.peers[m.first];
+  say(`${mpVerdict(m).text}${w ? ` ${w.name} gagne la manche.` : ""} C'était ${q.quiz ? q.t.answer : answerName(q.t)}.`);
   mpRender();
   const fb = document.getElementById("fb-h"); if (fb) { fb.focus({ preventScroll: true }); fb.closest(".feedback").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
 }
-/* L'hôte passe la question pour tout le monde. */
+/* L'hôte passe la question pour tout le monde. Si quelqu'un a déjà répondu, on affiche le résultat : ses points sont gardés. */
 function mpHostSkip() {
   if (!M || !M.q || !M.game) return;
+  if (M.q.phase !== "revealed" && Object.values(M.q.picks).some(p => otOn() ? p.i >= 0 : p.ok)) { otOn() ? otHostReveal(M.q.qi) : mpHostReveal(M.q.qi); return; }
   clearTimeout(M.qTimer); clearTimeout(M.titleT); micCancel();
   M.game.revealed = M.q.qi;
   mpHostNext();
 }
-/* Un invité passe : compte comme une réponse ratée ; si tout le monde a raté ou passé, la réponse s'affiche. */
+/* Un invité passe : compte comme une réponse ratée ; quand tout le monde a répondu ou passé, la réponse s'affiche. */
 function mpPass() {
   const q = M && M.q; if (!q || q.phase !== "playing" || q.sent || q.locked) return;
   clearTimeout(M.titleT); micCancel();
@@ -38830,7 +38871,7 @@ function soloRoom(cap) {
 const soloRoomBusy = () => !!(M && M.view === "bg" && mpPlayers().length > 1);
 function soloToMp(startAt) {
   const th = S.theme, l = S.level, mode = S.mode, rest = S.order.slice(startAt);
-  const pts = S.results.reduce((a, r) => a + (r.ok ? (r.partial ? 0.5 : 1) : 0), 0);
+  const pts = S.score; // mêmes points en solo et en multijoueur
   stopRound(); S.token++; S.phase = "idle"; clearTimeout(titleT); clearInterval(fadeT); if (!player.paused) player.pause();
   unlockAudio();
   M.mode = mode; M.view = "lobby"; gearOpen = false;
@@ -38881,7 +38922,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && gearOpen) 
 /* ===================== La Chute : déroulé =====================
    Multijoueur uniquement. L'hôte tient la partie et diffuse tout l'état (message « pun ») à chaque changement et toutes
    les 4 s : un joueur qui arrive en cours, ou dont le téléphone s'est réveillé, se recale tout seul.
-   Une manche : play (chacun pose une carte) → vote (anonyme, pas pour la sienne) → res (1 point par vote). */
+   Une manche : play (chacun pose une carte) → vote (anonyme, pas pour la sienne) → res (100 points par vote). */
 const PUN_MIN = 3, PUN_HAND = 7, PUN_ROUNDS = 8, PUN_PLAY = 60, PUN_VOTE = 40, PUN_SEEN = "blindtest-chute-vues";
 const nb = s => s.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 const upFirst = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -38905,7 +38946,7 @@ function renderPunRoom(th) {
       <ol class="pun-rules">
         <li>Une phrase à trou s'affiche. Tu as ${PUN_HAND} cartes : pose la plus drôle.</li>
         <li>Les réponses s'affichent sans les noms. Vote pour ta préférée, mais pas pour la tienne.</li>
-        <li>Chaque vote reçu rapporte 1 point. La partie dure ${PUN_ROUNDS} phrases.</li>
+        <li>Chaque vote reçu rapporte 100 points. La partie dure ${PUN_ROUNDS} phrases.</li>
       </ol>
       <p class="mode-line">Il faut au moins ${PUN_MIN} joueurs, chacun sur son téléphone. Crée la partie, envoie le lien, puis choisis la salle « ${th.name} ».</p>
       <div class="actions"><button class="btn primary" id="pun-new">Créer une partie →</button></div>
@@ -38936,7 +38977,7 @@ function punHostStart(th) {
   if (pool.length < PUN_ROUNDS) { seen = []; pool = CHUTE.P.map((_, i) => i); }
   const phrases = shuffle(pool).slice(0, PUN_ROUNDS);
   try { localStorage.setItem(PUN_SEEN, JSON.stringify([...seen, ...phrases])); } catch (e) {}
-  M.round = {}; M.q = null; M.th = th; M.l = th.levels[0]; M.game = { pun: true, themeId: th.id };
+  M.round = {}; M.firsts = {}; M.q = null; M.th = th; M.l = th.levels[0]; M.game = { pun: true, themeId: th.id };
   M.pg = { r: -1, phrases, deck: shuffle(CHUTE.C.map((_, i) => i)), out: [], hands: {}, played: {}, votes: {}, order: [], names: {}, phase: "", end: 0 };
   M.pHb = setInterval(punSync, 4000);
   lobbyPublish(); punNext();
@@ -38975,7 +39016,7 @@ function punToVote() {
 }
 function punToRes() {
   const g = M.pg; if (!g || g.phase !== "vote") return;
-  Object.values(g.votes).forEach(id => { M.scores[id] = (M.scores[id] || 0) + 1; M.round[id] = (M.round[id] || 0) + 1; });
+  Object.values(g.votes).forEach(id => { mpGive(id, BASE_POINTS); });
   punPhase("res", 0);
 }
 /* Tout le monde a joué ou voté (les absents ne bloquent pas) : on avance. */
@@ -39048,7 +39089,7 @@ function punRender() {
     const win = top ? rows.filter(id => cnt[id] === top) : [], nm = id => id === me ? "Toi" : esc((st.names[id] || {}).name || "Joueur parti");
     title = !top ? "Aucun vote cette fois" : win.length > 1 ? "Égalité !" : win[0] === me ? "Tu fais rire tout le monde !" : `${nm(win[0])} remporte la phrase !`;
     body = `<ol class="pun-res">${rows.map(id => `<li class="${win.includes(id) ? "first" : ""}"><p>${punPhrase(st.p, st.played[id])}</p>
-        <div class="who"><span class="av">${avSvg((st.names[id] || {}).av)}</span><span class="nm">${nm(id)}</span><span class="val mono">${cnt[id] ? `+${cnt[id]} pt${cnt[id] > 1 ? "s" : ""}` : "0 pt"}</span></div></li>`).join("")}</ol>
+        <div class="who"><span class="av">${avSvg((st.names[id] || {}).av)}</span><span class="nm">${nm(id)}</span><span class="val mono">${cnt[id] ? `+${cnt[id] * BASE_POINTS} pts` : "0 pt"}</span></div></li>`).join("")}</ol>
       ${isHost ? `<div class="pun-act"><button class="btn primary" id="pun-next">${st.r + 1 < st.n ? "Phrase suivante →" : "Voir le classement →"}</button></div>`
         : `<p class="hint" role="status">L'hôte passe à la suite…</p>`}`;
   }
@@ -39074,7 +39115,7 @@ function punRender() {
 function mpHostNext() {
   const qi = M.q ? M.q.qi : -1;
   if (qi + 1 < M.order.length) { M.game.revealed = -1; mpSend("q", { qi: qi + 1, ...otSubject(qi + 1) }); }
-  else mpSend("rank", { scores: M.scores, round: M.round, know: otOn() ? M.know : null });
+  else mpSend("rank", { scores: M.scores, round: M.round, firsts: M.firsts, know: otOn() ? M.know : null });
 }
 function mpHostStart(th, l) {
   if (th.pun) return punHostStart(th);
@@ -39151,7 +39192,7 @@ function mpRender() {
           <button class="seg-b ${M.mode === "qcm" ? "on" : ""}" id="am-qcm" aria-pressed="${M.mode === "qcm"}">QCM</button>
           <button class="seg-b ${M.mode === "saisie" ? "on" : ""}" id="am-saisie" aria-pressed="${M.mode === "saisie"}">Saisie</button>
         </div>
-        <p class="mode-line">${M.mode === "saisie" ? "Chacun tape l'artiste (le titre seul vaut un demi-point). Plusieurs essais permis." : "Quatre propositions, un seul essai par morceau."}</p>
+        <p class="mode-line">${M.mode === "saisie" ? "Chacun tape l'artiste (le titre seul vaut la moitié des points). Plusieurs essais permis." : "Quatre propositions, un seul essai par morceau."}</p>
       </section>
       <div class="actions"><button class="btn primary" id="mp-pick" ${pl.length < 2 ? "disabled" : ""}>Choisir la salle →</button></div>
       ${pl.length < 2 ? `<p class="mode-line">Il faut au moins deux joueurs.</p>` : ""}`
@@ -39187,24 +39228,25 @@ function mpRender() {
     bindQuit(); return;
   }
   if (M.view === "rank") {
-    const ranked = pl.slice().sort((a, b) => (M.round[b.id] || 0) - (M.round[a.id] || 0) || (M.scores[b.id] || 0) - (M.scores[a.id] || 0));
+    const ranked = pl.slice().sort((a, b) => (M.round[b.id] || 0) - (M.round[a.id] || 0) || (M.firsts[b.id] || 0) - (M.firsts[a.id] || 0) || (M.scores[b.id] || 0) - (M.scores[a.id] || 0));
     let prev = null, rank = 0;
     const rows = ranked.map((p, i) => { const v = M.round[p.id] || 0; if (v !== prev) { rank = i + 1; prev = v; } return { p, rank, v }; });
     const order = M.th ? playOrder(M.th) : [], ot = otOn(), nextL = ot ? order[(order.indexOf(M.l) + 1) % order.length] : order[order.indexOf(M.l) + 1];
-    const tie = ot && rows[1] && rows[0].v > 0 && rows[1].v === rows[0].v;
+    const set = ot || (M.th && M.th.pun) ? "la partie" : "le set", over = set === "le set" ? "Set terminé" : "Partie terminée";
+    const tie = rows[1] && rows[0].v > 0 && rows[1].v === rows[0].v;
     $app.innerHTML = `${top(`Partie ${esc(M.code)}`)}
-      <header class="verdict-head"><p class="eyebrow">${M.th ? `${M.th.name} · ${M.l.name}` : "Manche terminée"}</p>
-        <h1 tabindex="-1" id="verdict">${tie ? "Égalité !" : rows[0] && rows[0].v > 0 ? `${esc(rows[0].p.name)} gagne la manche !` : "Manche terminée"}</h1>
+      <header class="verdict-head"><p class="eyebrow">${M.th ? `${M.th.name} · ${M.l.name}` : over}</p>
+        <h1 tabindex="-1" id="verdict">${tie ? "Égalité !" : rows[0] && rows[0].v > 0 ? `${esc(rows[0].p.name)} gagne ${set} !` : over}</h1>
         ${ot && M.know && M.know.n ? `<p class="tag">Vous vous connaissez à <strong>${Math.round(100 * M.know.ok / M.know.n)} %</strong> : ${M.know.ok} bonne${M.know.ok > 1 ? "s" : ""} intuition${M.know.ok > 1 ? "s" : ""} sur ${M.know.n}.</p>` : ""}</header>
       <ol class="mp-rank">${rows.map(r => `<li class="${r.rank === 1 && r.v > 0 ? "first" : ""} ${r.p.id === M.me.id ? "me" : ""}">
         <span class="pos mono">${r.rank}</span><span class="av">${avSvg(r.p.av)}</span><span class="nm">${esc(r.p.name)}</span>
-        <span class="val mono">${fmtPts(r.v)} pt${r.v > 1 ? "s" : ""}</span><span class="tot mono">Total ${fmtPts(M.scores[r.p.id] || 0)}</span></li>`).join("")}</ol>
+        <span class="val mono">${fmtPts(r.v)} pt${r.v > 1 ? "s" : ""}</span><span class="tot mono">${M.firsts[r.p.id] ? `${M.firsts[r.p.id]} manche${M.firsts[r.p.id] > 1 ? "s" : ""} gagnée${M.firsts[r.p.id] > 1 ? "s" : ""} · ` : ""}Total ${fmtPts(M.scores[r.p.id] || 0)}</span></li>`).join("")}</ol>
       ${isHost ? `${ot || (M.th && M.th.pun) ? "" : `<section class="answer-mode" aria-label="Mode de réponse">${modeSeg(M.mode)}</section>`}
       <div class="actions">
-        ${nextL ? `<button class="btn primary" id="mp-nextset">${ot ? "Autre jeu" : "Manche suivante"} : ${esc(nextL.name)} →</button>` : ""}
+        ${nextL ? `<button class="btn primary" id="mp-nextset">${ot ? "Autre jeu" : "Set suivant"} : ${esc(nextL.name)} →</button>` : ""}
         <button class="btn ${nextL ? "" : "primary"}" id="mp-again">${ot || (M.th && M.th.pun) ? "Rejouer" : "Rejouer ce set"}</button>
         <button class="btn" id="mp-room">Changer de salle</button></div>`
-      : `<p class="hint" role="status">L'hôte va lancer la manche suivante…</p>`}`;
+      : `<p class="hint" role="status">L'hôte va lancer la suite…</p>`}`;
     bindQuit();
     if (isHost) {
       const nb = document.getElementById("mp-nextset"); if (nb) nb.addEventListener("click", () => { unlockAudio(); mpHostStart(M.th, nextL); });
@@ -39219,7 +39261,7 @@ function mpRender() {
   if (M.view === "q") return otOn() ? otRenderQ() : mpRenderQ();
 }
 /* ===================== Autres jeux : règles et affichage =====================
-   Contrairement aux autres salles, tout le monde répond, puis la réponse s'affiche. L'hôte compte les points. */
+   Contrairement aux autres salles, un joueur peut avoir à répondre pour lui, et les indices comptent. Les points sont les mêmes. */
 const OT_SECS = { moi: 30, defi: 15, cine: 20, gastro: 20 }, CLUE_SECS = 8;
 const otDur = t => t.clues ? CLUE_SECS * t.clues.length : OT_SECS[otGame()];
 const otOn = () => !!(M && M.th && M.th.mpOnly);
@@ -39248,7 +39290,7 @@ function otSubject(qi) {
 }
 /* Films en trois indices : un nouvel indice toutes les 8 secondes, sans redessiner la page. */
 const clueLi = (q, i, all) => { const on = all || i <= q.clue; return `<li class="${on ? "" : "off"}" data-c="${i}"><b class="mono">${i + 1}</b><span>${on ? q.t.clues[i] : "Indice à venir…"}</span></li>`; };
-const cluePts = q => `${3 - q.clue} point${q.clue < 2 ? "s" : ""} si tu trouves maintenant`;
+const cluePts = q => q.clue < 2 ? "Trouve avant le prochain indice pour marquer plus" : "Dernier indice : chaque seconde compte";
 function otClueTick(q, elapsed) {
   const n = Math.min(q.t.clues.length - 1, Math.floor(elapsed / CLUE_SECS));
   if (n <= q.clue) return;
@@ -39259,21 +39301,21 @@ function otClueTick(q, elapsed) {
 function otAnswer(i) {
   const q = M.q; if (!q || q.phase !== "playing" || q.sent || q.cut.includes(i)) return;
   q.picked = i; q.sent = true;
-  mpSend("ans", { qi: q.qi, i, hint: q.hint, clue: q.clue });
+  mpSend("ans", { qi: q.qi, i, hint: q.hint, clue: q.clue, left: mpLeft(q) });
   if (M && M.q === q && q.phase !== "revealed") mpRender();
 }
 function otHint() {
   const q = M.q; if (!q || q.phase !== "playing" || q.sent || q.hint) return;
   q.hint = true;
   q.cut = shuffle(q.choices.map((c, i) => c.ok ? -1 : i).filter(i => i >= 0)).slice(0, 2);
-  say("Indice : deux mauvaises réponses en moins. La bonne réponse vaut maintenant 1 point."); mpRender();
+  say("Indice : deux mauvaises réponses en moins. La bonne réponse vaut maintenant la moitié des points."); mpRender();
 }
 function otOnAns(m) {
   const q = M.q; if (!q || q.qi !== m.qi || q.phase === "revealed") return;
   q.done.add(m.from);
   const el = document.getElementById("ot-count"); if (el) el.textContent = otCount();
   if (M.role !== "host") return;
-  if (!q.picks[m.from]) q.picks[m.from] = { i: Number.isInteger(m.i) ? m.i : -1, hint: !!m.hint, clue: Math.min(2, Math.max(0, m.clue | 0)) };
+  if (!q.picks[m.from]) q.picks[m.from] = { i: Number.isInteger(m.i) ? m.i : -1, hint: !!m.hint, clue: Math.min(2, Math.max(0, m.clue | 0)), left: ansLeft(q, m) };
   otCheckAll();
 }
 const otExpected = () => { const q = M.q; return mpPlayers().filter(p => q.expect.has(p.id)); };
@@ -39291,16 +39333,16 @@ function otHostReveal(qi) {
   const picks = {};
   Object.entries(q.picks).forEach(([id, p]) => {
     const self = !!q.subj && id === q.subj.id, ok = !self && right >= 0 && p.i === right;
-    const pts = !ok ? 0 : q.subj ? 1 : q.t.clues ? 3 - p.clue : p.hint ? 1 : 2;
+    const pts = ok ? mpPts(p.left, p.hint) : 0;
     picks[id] = { ...p, pts };
-    if (pts) { M.scores[id] = (M.scores[id] || 0) + pts; M.round[id] = (M.round[id] || 0) + pts; }
+    mpGive(id, pts);
     if (q.subj && !self && right >= 0 && p.i >= 0) { M.know.n++; if (ok) M.know.ok++; }
   });
-  mpSend("reveal", { qi, right, picks, scores: M.scores, round: M.round });
+  mpSend("reveal", { qi, right, picks, first: mpFirst(picks), scores: M.scores, round: M.round, firsts: M.firsts });
 }
 function otOnReveal(m) {
   const q = M.q;
-  M.scores = m.scores; M.round = m.round;
+  M.scores = m.scores; M.round = m.round; M.firsts = m.firsts || {};
   q.phase = "revealed"; q.rev = m; cancelAnimationFrame(M.raf); stopCrackle();
   say(otVerdict().text); mpRender();
   const fb = document.getElementById("fb-h"); if (fb) { fb.focus({ preventScroll: true }); fb.closest(".feedback").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" }); }
@@ -39314,9 +39356,9 @@ function otVerdict() {
       const others = Object.entries(r.picks).filter(([id]) => id !== M.me.id), ok = others.filter(([, p]) => p.pts).length;
       return { cls: ok ? "ok" : "ko", text: !ok ? "Personne n'a deviné" : others.length === 1 ? "On te connaît bien !" : `${ok} sur ${others.length} ${ok > 1 ? "ont" : "a"} deviné`, sub: q.t.cat === "Souvenirs" ? "Maintenant, raconte !" : "" };
     }
-    return pts ? { cls: "ok", text: "Bien vu, +1 point !", sub: "" } : { cls: "ko", text: me && me.i >= 0 ? "Raté !" : "Tu n'as pas répondu", sub: "" };
+    return pts ? { cls: "ok", text: r.first === M.me.id && mpPlayers().length > 2 ? `Tu gagnes la manche, +${pts} points !` : `Bien vu, +${pts} points !`, sub: "" } : { cls: "ko", text: me && me.i >= 0 ? "Raté !" : "Tu n'as pas répondu", sub: "" };
   }
-  if (pts) return { cls: "ok", text: `Bien joué, +${pts} point${pts > 1 ? "s" : ""} !`, sub: q.t.clues ? `Trouvé avec ${me.clue + 1} indice${me.clue ? "s" : ""}.` : me.hint ? "Avec l'indice : 1 point au lieu de 2." : "Sans indice : points doublés." };
+  if (pts) return { cls: "ok", text: r.first === M.me.id && mpPlayers().length > 1 ? `Tu gagnes la manche, +${pts} points !` : `Bien joué, +${pts} points !`, sub: q.t.clues ? `Trouvé avec ${me.clue + 1} indice${me.clue ? "s" : ""}.` : me.hint ? "Avec l'indice : moitié des points." : "" };
   return { cls: "ko", text: me && me.i >= 0 ? "Raté !" : "Pas de réponse", sub: "" };
 }
 function otRenderQ() {
@@ -39349,13 +39391,14 @@ function otRenderQ() {
           ${ps.length ? `<span class="ot-picks"><span class="sr">Choisi par ${ps.map(p => esc(p.name)).join(", ")}</span>${ps.map(p => `<span class="av" title="${esc(p.name)}">${avSvg(p.av)}</span>`).join("")}</span>` : ""}</span></button></li>`;
       }).join("")}</ol>
     ${rev ? "" : `<div class="skip-row ot-row">
-      ${!moi && !t.clues && can ? `<button type="button" class="btn skip" id="ot-hint" ${q.hint ? "disabled" : ""}>${q.hint ? "Indice utilisé · 1 point" : "Indice (−1 point)"}</button>` : ""}
+      ${!moi && !t.clues && can ? `<button type="button" class="btn skip" id="ot-hint" ${q.hint ? "disabled" : ""}>${q.hint ? "Indice utilisé · moitié des points" : "Indice (moitié des points)"}</button>` : ""}
       ${can ? `<button type="button" class="btn skip" id="ot-pass">Je passe</button>` : ""}
       ${isHost ? `<button type="button" class="btn skip" id="mp-skip">Suivant →</button>` : ""}</div>`}
     ${rev ? `<section class="feedback ${v.cls}">
       <h3 tabindex="-1" id="fb-h">${esc(v.text)}</h3>
       ${moi && rev.right >= 0 ? `<p class="mp-winner"><span class="av">${avSvg(q.subj.av)}</span><span>${esc(q.subj.name)} : « ${q.choices[rev.right].title} »</span></p>` : ""}
       ${v.sub ? `<p class="pts">${v.sub}</p>` : ""}
+      ${rev.right >= 0 ? mpResList(q, rev, moi ? q.subj.id : null) : ""}
       ${moi ? "" : q.quiz ? `<p class="answer">${t.answer}</p>` : `<div class="reveal">${q.clip && q.clip.cover ? `<img src="${q.clip.cover}" alt="" width="72" height="72">` : ""}
         <div class="reveal-t"><p class="answer">${t.movie ? `${t.movie} <span>· ${t.title}` : `${t.title} <span>`} · ${t.artist}${t.year ? ` · ${t.year}` : ""}</span></p></div></div>`}
       ${t.fact ? `<p class="fact">${t.fact}</p>` : ""}
@@ -39382,13 +39425,13 @@ function mpRenderQ() {
   const typeMode = M.mode === "saisie";
   const typeFocused = document.activeElement && document.activeElement.id === "type-in";
   const left = live ? Math.max(0, q.dur - (performance.now() - q.start) / 1000) : q.phase === "wait" ? q.dur : 0;
-  const status = q.phase === "wait" ? "Préparez-vous…" : rev ? "" : q.sent ? (mpPlayers().length > 1 ? "Réponse envoyée… on attend de savoir si tu es le premier." : "")
+  const status = q.phase === "wait" ? "Préparez-vous…" : rev ? "" : q.sent ? `Bonne réponse, +${q.gain} points ! On attend les autres…`
     : q.locked ? "Tu as passé ou raté ce morceau. Attends les autres." : q.phase === "timeup" ? "Temps écoulé…" : "";
-  const timer = `<div class="timer"><div class="row"><span>Temps restant</span><span class="clock mono" id="clock">00:${pad2(Math.ceil(left))}</span></div>
+  const timer = `<div class="timer"><div class="row"><span id="ot-count">${otCount()}</span><span class="clock mono" id="clock">00:${pad2(Math.ceil(left))}</span></div>
       <div class="bar"><i id="bar" style="transform:scaleX(${left / q.dur})"></i></div></div>`;
   const muteBtn = `<button type="button" class="icon-btn" id="mp-mute" aria-pressed="${M.muted}" aria-label="${M.muted ? "Remettre le son" : "Couper le son"}">${SOUND_ICO(!M.muted)}<span>${M.muted ? "Son coupé" : "Son"}</span></button>`;
   const canAnswer = live && !q.sent && !q.locked;
-  const res = rev ? { ok: rev.winner === M.me.id } : null;
+  const res = rev ? { ok: !!((rev.picks || {})[M.me.id] || {}).pts } : null, v = rev ? mpVerdict(rev) : null;
   $app.innerHTML = `
     <div class="topbar"><button class="back" id="mp-quit">← Quitter</button><div class="top-r">${muteBtn}${gearHtml("mp")}</div></div>
     <div class="mp-board" id="mp-board" aria-label="Scores">${mpBoardHtml()}</div>
@@ -39410,18 +39453,18 @@ function mpRenderQ() {
       <div class="type-row"><input id="type-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"
         placeholder="${quiz ? quizPh(t) : t.movie ? "Titre du film" : "Nom de l'artiste ou du groupe"}" value="${esc(q.typed)}" ${canAnswer ? "" : "disabled"} aria-describedby="type-msg">
         ${rev ? "" : micInBtn()}</div>
-      <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Tape ta réponse : elle est reconnue toute seule. Ou maintiens le micro. Le premier qui trouve gagne le point."}</p>
+      <p class="type-msg ${q.msg ? "ko" : ""}" id="type-msg">${rev || !canAnswer ? "" : q.msg || "Tape ta réponse : elle est reconnue toute seule. Ou maintiens le micro. Plus tu trouves vite, plus tu marques."}</p>
     </form>`
     : `<ol class="choices ${q.phase === "wait" ? "locked" : ""}" aria-label="${quiz ? "Quelle est la bonne réponse ?" : "Quel est ce morceau ?"}">
       ${q.choices.map((c, i) => {
-        const cls = rev && c.ok ? "is-ok" : q.picked === i && !c.ok ? "is-ko" : "";
+        const cls = c.ok && (rev || q.picked === i) ? "is-ok" : q.picked === i && !c.ok ? "is-ko" : "";
         return `<li><button class="choice ${cls}" data-i="${i}" ${canAnswer ? "" : "disabled"}><span class="k">${i + 1}</span><span class="t"><span class="title">${c.title}</span>${c.artist ? `<span class="artist">${c.artist}</span>` : ""}</span></button></li>`;
       }).join("")}</ol>`}
     ${rev ? "" : isHost ? `<div class="skip-row"><button type="button" class="btn skip" id="mp-skip">Suivant →</button></div>`
       : canAnswer ? `<div class="skip-row"><button type="button" class="btn skip" id="mp-pass">Je passe</button></div>` : ""}
-    ${rev ? `<section class="feedback ${res.ok ? "ok" : rev.winner ? "" : "ko"}">
-      <h3 tabindex="-1" id="fb-h">${rev.winner ? (res.ok ? (rev.partial ? "Bon titre, tu marques un demi-point !" : mpPlayers().length > 1 ? "Tu as trouvé le premier !" : "Bien joué !") : `${esc(rev.wname)} a trouvé${rev.partial ? " le titre" : ""} !`) : "Personne n'a trouvé"}</h3>
-      ${rev.winner ? `<p class="mp-winner"><span class="av">${avSvg(rev.wav)}</span><span>${esc(rev.wname)} · +${fmtPts(rev.partial ? 0.5 : 1)} point${rev.typed ? ` · « ${esc(rev.typed)} »` : ""}</span></p>` : ""}
+    ${rev ? `<section class="feedback ${v.cls}">
+      <h3 tabindex="-1" id="fb-h">${v.text}</h3>
+      ${mpResList(q, rev)}
       ${quiz ? `<p class="answer">${t.answer}</p>` : `<div class="reveal">
         ${q.clip && q.clip.cover ? `<img src="${q.clip.cover}" alt="Pochette de l'album ${q.clip.album || ""}" width="72" height="72">` : ""}
         <div class="reveal-t"><p class="answer">${t.movie ? `${t.movie} <span>· ${t.title} · ${t.artist}${t.year ? ` · ${t.year}` : ""}</span>` : `${t.title} <span>· ${t.artist}${t.year ? ` · ${th.yearLabel} ${t.year}` : ""}</span>`}</p></div></div>`}
@@ -39481,7 +39524,7 @@ function renderHome() {
         <button class="seg-b" id="m-multi" aria-pressed="false">Multijoueur</button>
         <button class="seg-b" id="m-games" aria-pressed="false">Parties en cours</button>
       </div>
-      <p class="mode-line">Tu joues seul et tes records sont gardés. En multijoueur, jusqu'à ${MP_MAX} joueurs, chacun sur son téléphone : le premier qui trouve marque le point, et la salle « Autres jeux » s'ouvre. « Parties en cours » liste les parties ouvertes, qui expirent après 20 minutes.</p>
+      <p class="mode-line">Tu joues seul et tes records sont gardés. En multijoueur, jusqu'à ${MP_MAX} joueurs, chacun sur son téléphone : plus tu trouves vite, plus tu marques, le plus rapide gagne la manche, et la salle « Autres jeux » s'ouvre. « Parties en cours » liste les parties ouvertes.</p>
     </section>
     <section aria-labelledby="rooms-h" class="stack">
       <div class="section-head">
@@ -39535,16 +39578,16 @@ function renderMpGames() {
   const draw = () => {
     if (S.screen !== "games") { stopGamesPeek(); return; }
     const now = Date.now();
-    const list = games && Object.values(games).filter(g => g.code && now - g.t < MP_TTL).sort((a, b) => b.t - a.t);
+    const list = games && Object.values(games).filter(g => g.code).sort((a, b) => b.t - a.t);
     const box = document.getElementById("games-list"); if (!box) return;
     const hadFocus = box.contains(document.activeElement) ? document.activeElement.dataset.code : null;
     box.innerHTML = !list ? `<p class="hint" role="status">Recherche des parties…</p>`
       : !list.length ? `<p class="mode-line">Aucune partie en cours pour le moment.</p>
         <div class="actions"><button class="btn primary" id="games-new">Créer une partie →</button></div>`
       : `<ul class="mp-list">${list.map(g => {
-          const left = Math.max(1, Math.ceil((MP_TTL - (now - g.t)) / 60000)), full = g.n >= g.cap, mine = M && M.code === g.code;
+          const since = Math.max(0, Math.floor((now - g.t) / 60000)), full = g.n >= g.cap, mine = M && M.code === g.code;
           return `<li class="mp-pl ${mine ? "me" : ""}"><span class="av">${avSvg(g.av)}</span>
-            <span class="nm">Partie de ${esc(g.name)}<span class="games-meta">${g.n}/${g.cap} joueurs · ${g.room ? `en jeu : ${esc(g.room)}` : "en attente"} · expire dans ${left} min</span></span>
+            <span class="nm">Partie de ${esc(g.name)}<span class="games-meta">${g.n}/${g.cap} joueurs · ${g.room ? `en jeu : ${esc(g.room)}` : "en attente"} · ${since < 1 ? "vient d'ouvrir" : `ouverte depuis ${since < 60 ? `${since} min` : `${Math.floor(since / 60)} h ${pad2(since % 60)}`}`}</span></span>
             ${mine ? `<button class="btn" data-code="${g.code}" data-mine="1">Y retourner</button>`
               : `<button class="btn primary" data-code="${g.code}" ${full ? "disabled" : ""}>${full ? "Complète" : "Rejoindre"}</button>`}</li>`;
         }).join("")}</ul>`;
@@ -39561,7 +39604,7 @@ function renderMpGames() {
     <div class="topbar"><button class="back" id="back">← Accueil</button><span class="eyebrow">Parties en cours</span></div>
     <header class="room-head">
       <div><p class="eyebrow">Multijoueur</p><h1 class="room-title">Parties en cours</h1>
-        <p class="tag">Les parties ouvertes en ce moment. Rejoins-en une : chacun joue sur son téléphone. Une partie expire 20 minutes après sa création.</p></div>
+        <p class="tag">Les parties ouvertes en ce moment. Rejoins-en une : chacun joue sur son téléphone.</p></div>
       <div class="room-art lg">${ART.headphones("#45b7c4")}</div>
     </header>
     <section class="stack" aria-live="polite" id="games-list"></section>`;
@@ -39775,7 +39818,7 @@ players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "22/12/2026 à 11h36";
+const APP_VERSION = "28/12/2026 à 22h30";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
