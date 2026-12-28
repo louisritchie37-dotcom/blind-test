@@ -131,20 +131,10 @@ p { margin: 0; }
 .dots span.ko { background: var(--ko); }
 .dots span.cur { background: var(--lvl); }
 
-.stage {
-  position: relative; border-radius: 22px; padding: 20px;
-  background: linear-gradient(160deg, #2b2340, #1a1626);
-  border: 1px solid var(--line);
-  display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center;
-}
-.deck { position: relative; width: clamp(130px, 36vw, 180px); aspect-ratio: 1; max-width: 100%; }
-.deck .disc { width: 100%; height: 100%; display: block; }
-.deck .disc.spinning { animation: spin 1.8s linear infinite; }
-.deck .arm { position: absolute; width: 46%; right: -10%; top: -6%; transform-origin: 78% 12%;
-  transform: rotate(-26deg); transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
-.deck .arm.down { transform: rotate(0deg); }
 @keyframes spin { to { transform: rotate(360deg); } }
-.controls { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.tune { display: flex; flex-direction: column; gap: 10px; }
+.tune.solo { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: center; }
+.tune.solo .sim { grid-column: 1 / -1; }
 .play {
   align-self: flex-start;
   display: inline-flex; align-items: center; gap: 10px;
@@ -249,8 +239,6 @@ p { margin: 0; }
 
 @media (max-width: 560px) {
   .choices { grid-template-columns: 1fr; }
-  .stage { grid-template-columns: 1fr; justify-items: center; }
-  .controls { width: 100%; }
   .play { align-self: center; }
   .set { grid-template-columns: 56px 1fr; }
   .set .art { width: 56px; height: 56px; }
@@ -324,16 +312,10 @@ p { margin: 0; }
 .answer-mode { display: flex; flex-direction: column; gap: 8px; }
 /* Multijoueur */
 .field select { font: inherit; color: var(--cream); background: var(--velvet); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-.avatars { border: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; }
-.avatars legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
-.av-opt { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 16px;
-  border: 1px solid var(--line); background: var(--velvet); cursor: pointer; text-align: center; font-size: 13px; }
-.av-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.av-opt .av-pic { width: 56px; height: 56px; display: block; }
-.av-opt:has(input:checked) { border-color: var(--ac); box-shadow: 0 0 0 2px var(--ac); }
-.av-opt:has(input:focus-visible) { outline: 3px solid var(--cream); outline-offset: 2px; }
 .av { width: 34px; height: 34px; flex: none; display: inline-block; }
-.av svg { width: 100%; height: 100%; display: block; }
+.av { container-type: inline-size; }
+.ini { width: 100%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #15131e; font-weight: 700; line-height: 1; font-size: 52cqw; }
+.ini[data-n="2"] { font-size: 44cqw; } .ini[data-n="3"] { font-size: 36cqw; }
 .mp-link { display: flex; flex-direction: column; gap: 6px; }
 .mp-link-row { display: flex; gap: 8px; }
 .mp-link-row input { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--cream); background: var(--velvet); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
@@ -364,6 +346,20 @@ p { margin: 0; }
 .mp-res small b { color: var(--brass); }
 .mp-res .val { font-weight: 700; }
 .mp-res li.first { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 14%, var(--velvet)); }
+.mp-res .pos { width: 1.6em; text-align: center; font-size: 17px; font-weight: 700; }
+.mp-res li.miss { opacity: .75; }
+/* Téléphone : pendant une question, tout tient à l'écran sans défiler. */
+@media (max-width: 560px) {
+  #app:has(#clock):has(.choices, .type-ans) { gap: 12px; padding-block: 12px 16px; }
+  #app:has(#clock) .level-title h2 { font-size: 22px; line-height: 1.15; }
+  #app:has(#clock) .level-title { gap: 2px; }
+  #app:has(#clock) .hint.pre { display: none; }
+  #app:has(#clock) .choices { gap: 8px; }
+  #app:has(#clock) .choice { padding: 9px 12px; align-items: center; }
+  #app:has(#clock):has(.choices, .type-ans) .mp-board { gap: 6px; }
+  #app:has(#clock):has(.choices, .type-ans) .mp-chip { font-size: 13px; padding-right: 9px; }
+  #app:has(#clock):has(.choices, .type-ans) .mp-chip .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
 .mp-rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .mp-rank li { display: grid; grid-template-columns: 32px 40px 1fr auto; grid-template-areas: "pos av nm val" "pos av tot tot"; align-items: center; column-gap: 12px;
   padding: 12px 16px; border-radius: 16px; background: var(--velvet); border: 1px solid var(--line); }
@@ -454,7 +450,7 @@ p { margin: 0; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 8px transparent; } }
 .turn-lbl { color: var(--smoke); font-size: 15px; }
 .turn strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 7vw, 34px); line-height: 1; color: var(--pc); }
-.stage.duo, .quiz-card.duo { border: 2px solid var(--pc); }
+.quiz-card.duo { border: 2px solid var(--pc); }
 .duo-score .pl.on { background: var(--pc); border-color: var(--pc); }
 .duo-score .pl.on .nm, .duo-score .pl.on .val { color: #15131e; }
 .quiz-card { border-radius: 22px; padding: 20px; background: linear-gradient(160deg, #2b2340, #1a1626); border: 1px solid var(--line);
@@ -15887,11 +15883,6 @@ function vinyl(c) {
     <rect x="86" y="111" width="28" height="3" rx="1.5" fill="#15131e" opacity=".45"/>
     <circle cx="100" cy="100" r="3.5" fill="#15131e"/></svg>`;
 }
-const ARM = `<svg viewBox="0 0 90 120" aria-hidden="true">
-  <circle cx="70" cy="14" r="12" fill="#3a3150"/><circle cx="70" cy="14" r="5" fill="#e0b04f"/>
-  <path d="M70 14 L64 84 L44 104" fill="none" stroke="#cfc6dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="32" y="98" width="20" height="12" rx="3" fill="#e0b04f" transform="rotate(42 42 104)"/></svg>`;
-
 Object.assign(ART, {
   dice: c => `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="${c}" opacity=".22"/>
     <g transform="rotate(-12 46 66)"><rect x="22" y="42" width="48" height="48" rx="10" fill="#f3e6c8"/>
@@ -38362,7 +38353,7 @@ function renderDuoSetup() {
 
 /* ===================== Multijoueur (Supabase Realtime) =====================
    Chacun joue sur son appareil. L'hôte crée la partie et partage un lien ; les invités entrent un prénom
-   et choisissent un avatar. L'hôte choisit la salle et le set, puis envoie chaque question : la musique
+   et reçoivent une couleur. L'hôte choisit la salle et le set, puis envoie chaque question : la musique
    part chez tout le monde, chacun répond et marque selon sa rapidité, le plus rapide gagne la manche. Pas de pause, mais chacun peut couper son son.
    Les messages passent par un canal Supabase Realtime (Broadcast + Presence), sans base de données.
    Sans configuration (ou avec ?local), un canal entre onglets du même navigateur sert aux tests. */
@@ -38373,20 +38364,27 @@ const MP_MAX = 10, MP_Q_DELAY = 900;
 const MP_LOBBY = "lobby";
 /* Points : les mêmes qu'en solo (100, plus 5 par seconde restante ; la moitié avec le titre seul ou un indice). */
 const mpPts = (left, half) => { const full = BASE_POINTS + Math.round(left) * BONUS_PER_SEC; return half ? Math.round(full / 2) : full; };
-const AVATARS = [
-  { id: "trumpet", name: "Trompette", color: "#e0b04f" },
-  { id: "guitar", name: "Guitare", color: "#e85fa8" },
-  { id: "discoball", name: "Boule disco", color: "#45b7c4" },
-  { id: "headphones", name: "Casque", color: "#9d8be0" },
-  { id: "sax", name: "Saxophone", color: "#f08a4b" },
-  { id: "piano", name: "Piano", color: "#73c98f" },
-  { id: "drums", name: "Batterie", color: "#ee6b73" },
-  { id: "maracas", name: "Maracas", color: "#c9d65f" },
-  { id: "congas", name: "Congas", color: "#d9a066" },
-  { id: "cassette", name: "Cassette", color: "#6f8ff0" }
-];
-const avOf = id => AVATARS.find(a => a.id === id) || AVATARS[0];
-const avSvg = id => { const a = avOf(id); return ART[a.id](a.color); };
+/* Une couleur par joueur, attribuée automatiquement (champ « av »). */
+const COULEURS = [["trumpet", "#e0b04f"], ["guitar", "#e85fa8"], ["discoball", "#45b7c4"], ["headphones", "#9d8be0"], ["sax", "#f08a4b"],
+  ["piano", "#73c98f"], ["drums", "#ee6b73"], ["maracas", "#c9d65f"], ["congas", "#d9a066"], ["cassette", "#6f8ff0"]].map(([id, color]) => ({ id, color }));
+const avColor = id => (COULEURS.find(a => a.id === id) || COULEURS[0]).color;
+const avLetters = name => { const l = Array.from(String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "")); return l.length ? l : ["?"]; };
+const avPrefix = (name, n) => { const l = avLetters(name); return l[0].toUpperCase() + l.slice(1, n).join("").toLowerCase(); };
+/* Pastille : la première lettre du prénom. Même première lettre : on ajoute la deuxième. Même prénom (ou encore identique) : un numéro. */
+function mpLabels(peers) {
+  const list = Object.values(peers).map(x => ({ ...x })).sort((a, b) => (b.host ? 1 : 0) - (a.host ? 1 : 0) || a.t - b.t);
+  const full = x => avLetters(x.name).join("").toLowerCase(), same = (x, f) => list.filter(y => f(y) === f(x));
+  list.forEach(x => { x.pre = avPrefix(x.name, list.some(y => full(y) !== full(x) && avPrefix(y.name, 1) === avPrefix(x.name, 1)) ? 2 : 1); });
+  const names = new Map();
+  list.forEach(x => {
+    const twins = same(x, y => y.pre), homo = same(x, full);
+    x.ini = x.pre + (twins.length > 1 ? twins.indexOf(x) + 1 : "");
+    if (homo.length > 1) names.set(x, `${x.name} ${homo.indexOf(x) + 1}`);
+  });
+  names.forEach((n, x) => { x.name = n; });
+  return Object.fromEntries(list.map(x => [x.id, x]));
+}
+const avDot = p => { p = p || {}; const t = p.ini || avPrefix(p.name, 1); return `<span class="ini" style="--c:${avColor(p.av)}" data-n="${t.length}" aria-hidden="true">${esc(t)}</span>`; };
 const MP_ME_KEY = "blindtest-mp-me";
 const COPY_ICO = `<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const SOUND_ICO = on => on
@@ -38395,7 +38393,7 @@ const SOUND_ICO = on => on
 const fmtPts = n => String(Math.round(n * 10) / 10).replace(".", ",");
 let M = null;
 
-function mpLoadMe() { try { const m = JSON.parse(localStorage.getItem(MP_ME_KEY)); if (m && m.name) return m; } catch (e) {} return { name: "", av: AVATARS[0].id }; }
+function mpLoadMe() { try { const m = JSON.parse(localStorage.getItem(MP_ME_KEY)); if (m && m.name) return m; } catch (e) {} return { name: "", av: COULEURS[0].id }; }
 function mpSaveMe(m) { try { localStorage.setItem(MP_ME_KEY, JSON.stringify({ name: m.name, av: m.av })); } catch (e) {} }
 function mpId() {
   try { let id = sessionStorage.getItem("blindtest-mp-id"); if (!id) { id = Math.random().toString(36).slice(2, 10); sessionStorage.setItem("blindtest-mp-id", id); } return id; }
@@ -38447,7 +38445,7 @@ function mpLocalNet(code, info, on) {
     leave: () => { clearInterval(hb); bc.postMessage({ kind: "bye", id: me.id }); bc.close(); }
   });
 }
-/* Observer une salle sans y entrer (pour connaître les avatars déjà pris). */
+/* Observer une salle sans y entrer (pour connaître les couleurs déjà prises). */
 async function mpPeek(code, onPresence) {
   if (mpLocal()) {
     const bc = new BroadcastChannel("blindtest-" + code), seen = {};
@@ -38475,15 +38473,6 @@ function mpSend(type, data = {}) {
 }
 
 /* ---------- Entrée : création ou invitation ---------- */
-function avatarPicker(sel, taken = new Set()) {
-  const free = AVATARS.filter(a => !taken.has(a.id));
-  if (!free.some(a => a.id === sel)) sel = free.length ? free[0].id : sel;
-  return `<fieldset class="avatars" id="av-set"><legend>Ton avatar</legend>
-    ${free.map(a => `<label class="av-opt" style="--ac:${a.color}">
-      <input type="radio" name="av" value="${a.id}" ${a.id === sel ? "checked" : ""}>
-      <span class="av-pic">${avSvg(a.id)}</span><span class="av-name">${a.name}</span></label>`).join("")}
-  </fieldset>`;
-}
 function renderMpSetup() {
   S.screen = "mp"; const me = mpLoadMe();
   $app.style.setProperty("--lvl", "#45b7c4");
@@ -38498,14 +38487,13 @@ function renderMpSetup() {
       <div class="field"><label for="mp-cap">Nombre de joueurs</label>
         <select id="mp-cap">${Array.from({ length: MP_MAX - 1 }, (_, i) => i + 2).map(n => `<option value="${n}" ${n === 4 ? "selected" : ""}>${n} joueurs</option>`).join("")}</select></div>
       <div class="field"><label for="mp-name">Ton prénom</label><input id="mp-name" maxlength="20" autocomplete="off" value="${esc(me.name)}" placeholder="Prénom"></div>
-      ${avatarPicker(me.av)}
       <p class="err" id="mp-err" role="alert" hidden></p>
       <div class="actions"><button class="btn primary" type="submit">Créer la partie →</button></div>
     </form>`;
   $app.querySelector("#back").addEventListener("click", renderHome);
   $app.querySelector("#mp-form").addEventListener("submit", e => {
     e.preventDefault();
-    const name = document.getElementById("mp-name").value.trim(), av = (document.querySelector('input[name="av"]:checked') || {}).value || AVATARS[0].id;
+    const name = document.getElementById("mp-name").value.trim(), av = me.av;
     if (!name) return mpFormErr("mp-name", "Donne ton prénom.");
     unlockAudio();
     const code = Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[^A-Z0-9]/g, "X");
@@ -38525,33 +38513,26 @@ function renderMpJoin(code) {
     </header>
     <form class="duo-form" id="mp-form" novalidate>
       <div class="field"><label for="mp-name">Ton prénom</label><input id="mp-name" maxlength="20" autocomplete="off" value="${esc(me.name)}" placeholder="Prénom"></div>
-      ${avatarPicker(me.av)}
       <p class="mode-line" id="av-note" role="status"></p>
       <p class="err" id="mp-err" role="alert" hidden></p>
       <div class="actions"><button class="btn primary" type="submit">Rejoindre →</button></div>
     </form>`;
-  /* On observe la salle avant d'entrer : les avatars déjà pris disparaissent de la liste. */
+  /* On observe la salle avant d'entrer : on sait si elle est complète et quelles couleurs sont prises. */
   let taken = new Set(), full = false;
   const peek = mpPeek(code, p => {
     const list = Object.values(p), host = list.find(x => x.host);
     taken = new Set(list.map(x => x.av));
     full = !!host && list.length >= (host.cap || MP_MAX);
-    const fs = document.getElementById("av-set"); if (!fs) return;
-    const cur = (document.querySelector('input[name="av"]:checked') || {}).value || me.av;
-    const hadFocus = fs.contains(document.activeElement);
-    fs.outerHTML = avatarPicker(cur, taken);
     const note = document.getElementById("av-note");
-    if (note) note.textContent = full ? "La partie est complète." : taken.size ? `${taken.size} joueur${taken.size > 1 ? "s" : ""} déjà dans la partie : leurs avatars ne sont plus proposés.` : "";
-    if (hadFocus) { const c = document.querySelector('input[name="av"]:checked'); if (c) c.focus(); }
+    if (note) note.textContent = full ? "La partie est complète." : taken.size ? `${taken.size} joueur${taken.size > 1 ? "s" : ""} déjà dans la partie.` : "";
   });
   const stopPeek = () => peek.then(x => x && x.leave()).catch(() => {});
   $app.querySelector("#back").addEventListener("click", () => { stopPeek(); history.replaceState(null, "", location.pathname); renderHome(); });
   $app.querySelector("#mp-form").addEventListener("submit", e => {
     e.preventDefault();
-    const name = document.getElementById("mp-name").value.trim(), av = (document.querySelector('input[name="av"]:checked') || {}).value || AVATARS[0].id;
+    const name = document.getElementById("mp-name").value.trim(), av = taken.has(me.av) ? (COULEURS.find(c => !taken.has(c.id)) || COULEURS[0]).id : me.av;
     if (!name) return mpFormErr("mp-name", "Donne ton prénom.");
     if (full) return mpFormErr("mp-name", "La partie est complète.");
-    if (taken.has(av)) return mpFormErr("mp-name", "Cet avatar vient d'être pris. Choisis-en un autre.");
     unlockAudio();
     stopPeek();
     mpEnter({ role: "guest", code, name, av });
@@ -38610,15 +38591,15 @@ function mpLeave(silent) {
 /* ---------- Présence ---------- */
 function mpOnPresence(p) {
   if (!M) return;
-  M.peers = p;
+  M.peers = p = mpLabels(p);
   Object.keys(p).forEach(id => { if (!(id in M.scores)) M.scores[id] = 0; });
   if (Object.values(p).some(x => x.host)) M.hostSeen = Date.now();
-  // deux joueurs avec le même avatar (arrivés en même temps) : le dernier arrivé en change
+  // deux joueurs avec la même couleur (arrivés en même temps) : le dernier arrivé en change
   const mine = p[M.me.id];
   if (mine && M.info && Object.values(p).some(x => x.id !== M.me.id && x.av === M.me.av && (x.host || x.t < M.info.t))) {
     const used = new Set(Object.values(p).filter(x => x.id !== M.me.id).map(x => x.av));
-    const free = AVATARS.find(a => !used.has(a.id));
-    if (free) { M.me.av = free.id; M.info = { ...M.info, av: free.id }; try { M.net.track(M.info); } catch (e) {} mpSaveMe(M.me); say(`Ton avatar était déjà pris : tu es maintenant ${free.name}.`); }
+    const free = COULEURS.find(a => !used.has(a.id));
+    if (free) { M.me.av = free.id; M.info = { ...M.info, av: free.id }; try { M.net.track(M.info); } catch (e) {} mpSaveMe(M.me); }
   }
   if (M.role === "host") {
     lobbyPublish();
@@ -38746,7 +38727,7 @@ function mpAnswerChoice(i) {
   const q = M.q; if (!q || q.phase !== "playing" || q.locked || q.sent) return;
   q.picked = i;
   if (q.choices[i].ok) mpGood(q);
-  else { q.locked = true; mpSend("ans", { qi: q.qi, ok: false }); say("Raté. Attends les autres."); }
+  else { q.locked = true; mpSend("ans", { qi: q.qi, ok: false, left: mpLeft(q) }); say("Raté. Attends les autres."); }
   if (M && M.q === q && q.phase !== "revealed") mpRender();
 }
 function mpAutoTyped(v) {
@@ -38805,12 +38786,16 @@ function mpHostReveal(qi) {
 /* Résultat de la manche, joueur par joueur, du plus rapide au plus lent. */
 const mpSecs = (q, p) => `${(q.dur - p.left).toFixed(1).replace(".", ",")} s`;
 function mpResList(q, rev, skip) {
-  const picks = rev.picks || {}, rows = mpPlayers().filter(p => p.id !== skip)
-    .map(p => ({ p, a: picks[p.id] })).sort((x, y) => (y.p.id === rev.first) - (x.p.id === rev.first) || (y.a ? y.a.pts : 0) - (x.a ? x.a.pts : 0));
-  return `<ol class="mp-res" aria-label="Points de la manche">${rows.map(({ p, a }) => {
-    const won = p.id === rev.first, good = a && a.pts;
-    const note = good ? `${mpSecs(q, a)}${a.partial ? " · titre seul" : a.hint ? " · avec l'indice" : ""}` : !a ? "Pas de réponse" : a.pass || a.i === -1 ? "A passé" : "Raté";
-    return `<li class="${won ? "first" : ""}"><span class="av">${avSvg(p.av)}</span><span class="nm">${esc(p.name)}${p.id === M.me.id ? " (toi)" : ""}<small>${note}${won ? " · <b>gagne la manche</b>" : ""}</small></span><span class="val mono">+${a ? a.pts : 0}</span></li>`; }).join("")}</ol>`;
+  // Du premier qui a trouvé au dernier, puis ceux qui ont raté, passé, ou pas répondu.
+  const picks = rev.picks || {}, grp = a => !a ? 3 : a.pts ? 0 : a.pass || a.i === -1 ? 2 : 1;
+  const rows = mpPlayers().filter(p => p.id !== skip).map(p => ({ p, a: picks[p.id] })).sort((x, y) => {
+    const d = grp(x.a) - grp(y.a); if (d || !x.a) return d;
+    return d || (x.p.id === rev.first ? -1 : y.p.id === rev.first ? 1 : mpBeats(x.a, y.a) ? -1 : mpBeats(y.a, x.a) ? 1 : 0);
+  });
+  return `<ol class="mp-res" aria-label="Classement de la manche">${rows.map(({ p, a }, i) => {
+    const won = p.id === rev.first, good = grp(a) === 0;
+    const note = good ? `${mpSecs(q, a)}${a.partial ? " · titre seul" : a.hint ? " · avec l'indice" : ""}` : ["", a && a.left != null ? `Faux, en ${mpSecs(q, a)}` : "Faux", "A passé", "Pas de réponse"][grp(a)];
+    return `<li class="${won ? "first" : good ? "" : "miss"}"><span class="pos mono">${good ? i + 1 : `<span aria-hidden="true">–</span>`}</span><span class="av">${avDot(p)}</span><span class="nm">${esc(p.name)}${p.id === M.me.id ? " (toi)" : ""}<small>${note}${won ? " · <b>gagne la manche</b>" : ""}</small></span><span class="val mono">+${a ? a.pts : 0}</span></li>`; }).join("")}</ol>`;
 }
 function mpVerdict(rev) {
   const me = (rev.picks || {})[M.me.id], many = mpPlayers().length > 1;
@@ -39002,7 +38987,7 @@ function punNext() {
   const here = new Set(pl.map(p => p.id));
   Object.keys(g.hands).forEach(id => { if (!here.has(id)) { g.out.push(...g.hands[id]); delete g.hands[id]; } });
   pl.forEach(p => {
-    const h = g.hands[p.id] = g.hands[p.id] || []; g.names[p.id] = { name: p.name, av: p.av };
+    const h = g.hands[p.id] = g.hands[p.id] || []; g.names[p.id] = { name: p.name, av: p.av, ini: p.ini };
     while (h.length < PUN_HAND) { if (!g.deck.length) { g.deck = shuffle(g.out); g.out = []; if (!g.deck.length) break; } h.push(g.deck.pop()); }
   });
   g.played = {}; g.votes = {}; g.order = [];
@@ -39089,7 +39074,7 @@ function punRender() {
     const win = top ? rows.filter(id => cnt[id] === top) : [], nm = id => id === me ? "Toi" : esc((st.names[id] || {}).name || "Joueur parti");
     title = !top ? "Aucun vote cette fois" : win.length > 1 ? "Égalité !" : win[0] === me ? "Tu fais rire tout le monde !" : `${nm(win[0])} remporte la phrase !`;
     body = `<ol class="pun-res">${rows.map(id => `<li class="${win.includes(id) ? "first" : ""}"><p>${punPhrase(st.p, st.played[id])}</p>
-        <div class="who"><span class="av">${avSvg((st.names[id] || {}).av)}</span><span class="nm">${nm(id)}</span><span class="val mono">${cnt[id] ? `+${cnt[id] * BASE_POINTS} pts` : "0 pt"}</span></div></li>`).join("")}</ol>
+        <div class="who"><span class="av">${avDot(st.names[id])}</span><span class="nm">${nm(id)}</span><span class="val mono">${cnt[id] ? `+${cnt[id] * BASE_POINTS} pts` : "0 pt"}</span></div></li>`).join("")}</ol>
       ${isHost ? `<div class="pun-act"><button class="btn primary" id="pun-next">${st.r + 1 < st.n ? "Phrase suivante →" : "Voir le classement →"}</button></div>`
         : `<p class="hint" role="status">L'hôte passe à la suite…</p>`}`;
   }
@@ -39134,7 +39119,7 @@ function mpApplyMute() {
 
 /* ---------- Affichage ---------- */
 function mpPlayerChip(p, extra = "") {
-  return `<li class="mp-pl ${p.id === M.me.id ? "me" : ""}"><span class="av">${avSvg(p.av)}</span><span class="nm">${esc(p.name)}${p.id === M.me.id ? " (toi)" : ""}</span>${p.host ? `<span class="tag-host">Hôte</span>` : ""}${extra}</li>`;
+  return `<li class="mp-pl ${p.id === M.me.id ? "me" : ""}"><span class="av">${avDot(p)}</span><span class="nm">${esc(p.name)}${p.id === M.me.id ? " (toi)" : ""}</span>${p.host ? `<span class="tag-host">Hôte</span>` : ""}${extra}</li>`;
 }
 function mpBoard() {
   const el = document.getElementById("mp-board"); if (!el || !M) return;
@@ -39142,7 +39127,7 @@ function mpBoard() {
 }
 function mpBoardHtml() {
   return mpPlayers().slice().sort((a, b) => (M.scores[b.id] || 0) - (M.scores[a.id] || 0))
-    .map(p => `<span class="mp-chip ${p.id === M.me.id ? "me" : ""}"><span class="av">${avSvg(p.av)}</span><span class="nm">${esc(p.name)}</span><span class="val mono">${fmtPts(M.scores[p.id] || 0)}</span></span>`).join("");
+    .map(p => `<span class="mp-chip ${p.id === M.me.id ? "me" : ""}"><span class="av">${avDot(p)}</span><span class="nm">${esc(p.name)}</span><span class="val mono">${fmtPts(M.scores[p.id] || 0)}</span></span>`).join("");
 }
 function mpLinkRow() {
   return `<div class="mp-link">
@@ -39239,7 +39224,7 @@ function mpRender() {
         <h1 tabindex="-1" id="verdict">${tie ? "Égalité !" : rows[0] && rows[0].v > 0 ? `${esc(rows[0].p.name)} gagne ${set} !` : over}</h1>
         ${ot && M.know && M.know.n ? `<p class="tag">Vous vous connaissez à <strong>${Math.round(100 * M.know.ok / M.know.n)} %</strong> : ${M.know.ok} bonne${M.know.ok > 1 ? "s" : ""} intuition${M.know.ok > 1 ? "s" : ""} sur ${M.know.n}.</p>` : ""}</header>
       <ol class="mp-rank">${rows.map(r => `<li class="${r.rank === 1 && r.v > 0 ? "first" : ""} ${r.p.id === M.me.id ? "me" : ""}">
-        <span class="pos mono">${r.rank}</span><span class="av">${avSvg(r.p.av)}</span><span class="nm">${esc(r.p.name)}</span>
+        <span class="pos mono">${r.rank}</span><span class="av">${avDot(r.p)}</span><span class="nm">${esc(r.p.name)}</span>
         <span class="val mono">${fmtPts(r.v)} pt${r.v > 1 ? "s" : ""}</span><span class="tot mono">${M.firsts[r.p.id] ? `${M.firsts[r.p.id]} manche${M.firsts[r.p.id] > 1 ? "s" : ""} gagnée${M.firsts[r.p.id] > 1 ? "s" : ""} · ` : ""}Total ${fmtPts(M.scores[r.p.id] || 0)}</span></li>`).join("")}</ol>
       ${isHost ? `${ot || (M.th && M.th.pun) ? "" : `<section class="answer-mode" aria-label="Mode de réponse">${modeSeg(M.mode)}</section>`}
       <div class="actions">
@@ -39286,7 +39271,7 @@ function otSubject(qi) {
   if (qi === 0 || !M.turns) M.turns = {};
   const p = mpPlayers().sort((a, b) => (M.turns[a.id] || 0) - (M.turns[b.id] || 0))[0];
   M.turns[p.id] = (M.turns[p.id] || 0) + 1;
-  return { subj: { id: p.id, name: p.name, av: p.av } };
+  return { subj: { id: p.id, name: p.name, av: p.av, ini: p.ini } };
 }
 /* Films en trois indices : un nouvel indice toutes les 8 secondes, sans redessiner la page. */
 const clueLi = (q, i, all) => { const on = all || i <= q.clue; return `<li class="${on ? "" : "off"}" data-c="${i}"><b class="mono">${i + 1}</b><span>${on ? q.t.clues[i] : "Indice à venir…"}</span></li>`; };
@@ -39370,15 +39355,14 @@ function otRenderQ() {
       <div class="bar"><i id="bar" style="transform:scaleX(${left / q.dur})"></i></div></div>`;
   const status = rev ? "" : q.phase === "wait" ? "Préparez-vous…" : q.sent ? (q.picked == null ? "Tu as passé. On attend les autres…" : "C'est noté ! On attend les autres…") : q.phase === "timeup" ? "Temps écoulé…" : "";
   const cat = l.game === "defi" ? (DEFI_CAT.get(t) || {}).name || "" : t.cat || "Bande originale";
-  const who = moi ? `<p class="ot-who"><span class="av">${avSvg(q.subj.av)}</span><span>${mine ? "<strong>À toi !</strong> Réponds pour toi, les autres devinent." : `Que répond <strong>${esc(q.subj.name)}</strong> ?`}</span></p>` : "";
+  const who = moi ? `<p class="ot-who"><span class="av">${avDot(q.subj)}</span><span>${mine ? "<strong>À toi !</strong> Réponds pour toi, les autres devinent." : `Que répond <strong>${esc(q.subj.name)}</strong> ?`}</span></p>` : "";
   const v = rev ? otVerdict() : null;
   const pickers = i => rev ? mpPlayers().filter(p => rev.picks[p.id] && rev.picks[p.id].i === i && !(moi && p.id === q.subj.id)) : [];
   $app.innerHTML = `
     <div class="topbar"><button class="back" id="mp-quit">← Quitter</button><div class="top-r">${music ? otMuteBtn() : ""}${gearHtml("mp")}</div></div>
     <div class="mp-board" id="mp-board" aria-label="Scores">${mpBoardHtml()}</div>
     <div class="level-title"><span class="eyebrow">${th.name} · Question ${q.qi + 1} sur ${M.order.length}</span><h2>${l.name}</h2></div>
-    ${music ? `<section class="stage" aria-label="Platine"><div class="deck"><div class="disc ${live || rev ? "spinning" : ""}">${vinyl(l.color)}</div><div class="arm ${live || rev ? "down" : ""}">${ARM}</div></div>
-      <div class="controls"><div><span class="eyebrow">${cat}</span><h3 class="ot-q" id="qq">${t.movie ? "De quel film vient cette musique ?" : "Quel est ce morceau ?"}</h3></div>${timer}${q.blocked ? `<button class="btn primary" id="mp-unblock">Toucher pour activer le son</button>` : ""}</div></section>`
+    ${music ? `<section class="tune" aria-label="Extrait"><div><span class="eyebrow">${cat}</span><h3 class="ot-q" id="qq">${t.movie ? "De quel film vient cette musique ?" : "Quel est ce morceau ?"}</h3></div>${timer}${q.blocked ? `<button class="btn primary" id="mp-unblock">Toucher pour activer le son</button>` : ""}</section>`
     : `<section class="quiz-card" aria-labelledby="qq">${who}<span class="eyebrow">${cat}</span><h3 id="qq">${t.clues ? t.ask : t.q}</h3>
       ${t.clues ? `<ol class="ot-clues" aria-live="polite">${t.clues.map((c, i) => clueLi(q, i, !!rev)).join("")}</ol>${can ? `<p class="ot-ask" id="clue-pts">${cluePts(q)}</p>` : ""}` : t.ask ? `<p class="ot-ask">${t.ask}</p>` : ""}
       ${t.map ? mapFig(t, !!rev) : ""}<div class="qbar">${timer}</div></section>`}
@@ -39388,7 +39372,7 @@ function otRenderQ() {
         const cut = !rev && q.cut.includes(i), ps = pickers(i);
         const cls = rev && i === rev.right ? "is-ok" : rev && q.picked === i ? "is-ko" : !rev && q.picked === i ? "is-pick" : cut ? "is-cut" : "";
         return `<li><button class="choice ${cls}" data-i="${i}" ${q.picked === i ? `aria-pressed="true"` : ""} ${can && !cut ? "" : "disabled"}><span class="k">${i + 1}</span><span class="t"><span class="title">${c.title}</span>${c.artist ? `<span class="artist">${c.artist}</span>` : ""}
-          ${ps.length ? `<span class="ot-picks"><span class="sr">Choisi par ${ps.map(p => esc(p.name)).join(", ")}</span>${ps.map(p => `<span class="av" title="${esc(p.name)}">${avSvg(p.av)}</span>`).join("")}</span>` : ""}</span></button></li>`;
+          ${ps.length ? `<span class="ot-picks"><span class="sr">Choisi par ${ps.map(p => esc(p.name)).join(", ")}</span>${ps.map(p => `<span class="av" title="${esc(p.name)}">${avDot(p)}</span>`).join("")}</span>` : ""}</span></button></li>`;
       }).join("")}</ol>
     ${rev ? "" : `<div class="skip-row ot-row">
       ${!moi && !t.clues && can ? `<button type="button" class="btn skip" id="ot-hint" ${q.hint ? "disabled" : ""}>${q.hint ? "Indice utilisé · moitié des points" : "Indice (moitié des points)"}</button>` : ""}
@@ -39396,7 +39380,7 @@ function otRenderQ() {
       ${isHost ? `<button type="button" class="btn skip" id="mp-skip">Suivant →</button>` : ""}</div>`}
     ${rev ? `<section class="feedback ${v.cls}">
       <h3 tabindex="-1" id="fb-h">${esc(v.text)}</h3>
-      ${moi && rev.right >= 0 ? `<p class="mp-winner"><span class="av">${avSvg(q.subj.av)}</span><span>${esc(q.subj.name)} : « ${q.choices[rev.right].title} »</span></p>` : ""}
+      ${moi && rev.right >= 0 ? `<p class="mp-winner"><span class="av">${avDot(q.subj)}</span><span>${esc(q.subj.name)} : « ${q.choices[rev.right].title} »</span></p>` : ""}
       ${v.sub ? `<p class="pts">${v.sub}</p>` : ""}
       ${rev.right >= 0 ? mpResList(q, rev, moi ? q.subj.id : null) : ""}
       ${moi ? "" : q.quiz ? `<p class="answer">${t.answer}</p>` : `<div class="reveal">${q.clip && q.clip.cover ? `<img src="${q.clip.cover}" alt="" width="72" height="72">` : ""}
@@ -39444,8 +39428,7 @@ function mpRenderQ() {
       ${t.img ? (q.img ? `<figure class="qimg"><img src="${q.img.src}" alt="${esc(t.img.clue)}"><figcaption>${rev ? imgCredit(q.img) : "Image : Wikimedia Commons · crédit complet après la réponse"}</figcaption></figure>`
         : q.img === null ? `<p class="clue"><strong>Indice :</strong> ${t.img.clue}</p>` : `<div class="qimg wait">Chargement de l'image…</div>`) : ""}
       <div class="qbar">${timer}</div></section>`
-    : `<section class="stage" aria-label="Platine"><div class="deck"><div class="disc ${live || rev ? "spinning" : ""}">${vinyl(l.color)}</div><div class="arm ${live || rev ? "down" : ""}">${ARM}</div></div>
-      <div class="controls">${timer}${q.blocked ? `<button class="btn primary" id="mp-unblock">Toucher pour activer le son</button>` : ""}</div></section>`}
+    : `<section class="tune" aria-label="Extrait">${timer}${q.blocked ? `<button class="btn primary" id="mp-unblock">Toucher pour activer le son</button>` : ""}</section>`}
     ${status ? `<p class="hint" role="status">${status}</p>` : ""}
     ${rev || typeMode ? "" : voiceBar()}
     ${typeMode ? `<form class="type-ans ${rev ? (res.ok ? "is-ok" : "is-ko") : canAnswer ? "" : "locked"}" id="type-form" novalidate>
@@ -39558,7 +39541,7 @@ function renderHome() {
         <p>${installEvt ? "Ajoute l'app sur cet appareil : elle s'ouvre dans sa propre fenêtre, avec l'icône du vinyle." : "Sur iPhone : touche Partager, puis « Sur l'écran d'accueil »."}</p></div>
       ${installEvt ? `<button class="btn primary" id="install">Installer l'app</button>` : ""}
     </section>` : ""}
-    <p class="foot-note"><span class="chip">Deezer</span><span>Extraits de 30 secondes fournis par Deezer. Si un morceau est introuvable, la platine tourne quand même et grésille.</span></p>
+    <p class="foot-note"><span class="chip">Deezer</span><span>Extraits de 30 secondes fournis par Deezer. Si un morceau est introuvable, un grésillement de vinyle le remplace.</span></p>
     <p class="app-version mono">Version du ${APP_VERSION}</p>`;
   $app.querySelectorAll(".room").forEach(b => b.addEventListener("click", () => { unlockAudio(); renderTheme(THEMES.find(t => t.id === b.dataset.theme)); }));
   $app.querySelector("#m-solo").addEventListener("click", () => { DUO = null; });
@@ -39586,7 +39569,7 @@ function renderMpGames() {
         <div class="actions"><button class="btn primary" id="games-new">Créer une partie →</button></div>`
       : `<ul class="mp-list">${list.map(g => {
           const since = Math.max(0, Math.floor((now - g.t) / 60000)), full = g.n >= g.cap, mine = M && M.code === g.code;
-          return `<li class="mp-pl ${mine ? "me" : ""}"><span class="av">${avSvg(g.av)}</span>
+          return `<li class="mp-pl ${mine ? "me" : ""}"><span class="av">${avDot(g)}</span>
             <span class="nm">Partie de ${esc(g.name)}<span class="games-meta">${g.n}/${g.cap} joueurs · ${g.room ? `en jeu : ${esc(g.room)}` : "en attente"} · ${since < 1 ? "vient d'ouvrir" : `ouverte depuis ${since < 60 ? `${since} min` : `${Math.floor(since / 60)} h ${pad2(since % 60)}`}`}</span></span>
             ${mine ? `<button class="btn" data-code="${g.code}" data-mine="1">Y retourner</button>`
               : `<button class="btn primary" data-code="${g.code}" ${full ? "disabled" : ""}>${full ? "Complète" : "Rejoindre"}</button>`}</li>`;
@@ -39809,16 +39792,13 @@ function syncDeck() {
   if (S.screen !== "game" || !canReplay()) return;
   const b = document.getElementById("play"), on = !player.paused, [lbl, ico] = deckLabel();
   if (b) { b.classList.toggle("is-pause", on); b.setAttribute("aria-label", lbl); b.innerHTML = `<span class="ico">${ico}</span>${lbl}`; }
-  const d = document.querySelector(".deck .disc"), a = document.querySelector(".deck .arm");
-  if (d) d.classList.toggle("spinning", on);
-  if (a) a.classList.toggle("down", on);
 }
 players.forEach(a => ["play", "pause", "ended"].forEach(ev => a.addEventListener(ev, e => { if (e.target === player) syncDeck(); })));
 
 /* ===================== Mises à jour =====================
    L'app installée peut garder une ancienne version en mémoire. Au retour sur l'app (et toutes les 10 minutes),
    on regarde si le site a changé ; si oui, un bandeau propose de recharger. */
-const APP_VERSION = "28/12/2026 à 22h30";
+const APP_VERSION = "28/12/2026 à 22h45";
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol) || document.getElementById("update-bar")) return;
   try {
@@ -40150,18 +40130,12 @@ function renderGame() {
         : `<div class="qimg wait">Chargement de l'image…</div>`) : ""}
       <div class="qbar">${playBtn}${timer}</div>
     </section>` : `
-    <section class="stage ${S.players ? "duo" : ""}" aria-label="Platine">
-      <div class="deck">
-        <div class="disc ${ph === "playing" || musicOn ? "spinning" : ""}">${vinyl(l.color)}</div>
-        <div class="arm ${live || musicOn ? "down" : ""}">${ARM}</div>
-      </div>
-      <div class="controls">
-        ${playBtn}
-        ${timer}
-        <p class="sim" id="sim">${S.simMsg}</p>
-      </div>
+    <section class="tune solo" aria-label="Extrait">
+      ${playBtn}
+      ${timer}
+      ${S.simMsg && (ph === "idle" || S.simulated) ? `<p class="sim" id="sim">${S.simMsg}</p>` : ""}
     </section>`}
-    ${!quiz && !live && !answered ? `<p class="hint">${ph === "loading" ? "L'extrait démarre tout seul." : "Lance l'extrait pour débloquer les réponses."}${typeMode ? "" : " Raccourcis : 1 à 4 pour répondre, P pour la pause."}</p>` : ""}
+    ${!quiz && !live && !answered ? `<p class="hint pre">${ph === "loading" ? "L'extrait démarre tout seul." : "Lance l'extrait pour débloquer les réponses."}${typeMode ? "" : " Raccourcis : 1 à 4 pour répondre, P pour la pause."}</p>` : ""}
     ${answered || typeMode ? "" : voiceBar()}
     ${typeMode ? `
     <form class="type-ans ${answered ? (res.ok ? "is-ok" : "is-ko") : live ? "" : "locked"}" id="type-form" novalidate>
